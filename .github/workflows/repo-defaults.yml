@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+# Checks this repository against the working rules it has adopted (repo-defaults).
+
+name: repo-defaults
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          fetch-depth: 0          # the branch rules need the full history
+          persist-credentials: false
+      - uses: promptware-works/repo-defaults@d9610ebfc233d7f69416f4201e7e066f4cbd07ec   # v0.4.0

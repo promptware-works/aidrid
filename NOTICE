@@ -1,0 +1,11 @@
+aidrid
+Copyright 2026 D. Maxios and aidrid contributors
+
+This repository uses two licences:
+
+- Text: Creative Commons Attribution 4.0 International (LICENSE-docs).
+  Covers docs/ and the Markdown files at the root, except as listed below.
+
+- Code: Apache License 2.0 (LICENSE).
+  Covers programs, tests, workflows, configuration files, and skills, agents and prompts
+  that a model carries out.
