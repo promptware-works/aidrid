@@ -1,8 +1,8 @@
 ---
 title: Channels, surfaces, conversations and commands
-status: Proposed
+status: Accepted
 created: 2026-12-29
-accepted:
+accepted: 2026-12-29
 supersedes:
 superseded_by:
 ---
@@ -21,7 +21,8 @@ over many tools, without a remark becoming an order, and without being flooded b
 
 There is one medium and many **surfaces**, and no surface holds truth. **Channels** such as chat and tickets are
 connected through one **exchange gateway** that makes no judgments. Talking changes nothing; only a confirmed outcome
-does. Seven fixed **commands** operate the system. An agent starts contact only with a record.
+does. Seven fixed **commands** operate the system. An agent starts contact only with a record. Each person has an
+**inbox** with what needs them; only what blocks others is pushed.
 
 | # | Decision |
 | --- | --- |
@@ -33,16 +34,16 @@ does. Seven fixed **commands** operate the system. An agent starts contact only 
 | D50 | A surface assistant acts for the human, drafts only, never signs or answers without confirmation, and is distinct from the AI counterpart, also in a direct session with that discipline's skills (D87) |
 | D52 | Phasing: IDE/CLI assistant plus chat notifications first, git host web UI as interim web view, dedicated web view later |
 | D76 | The Exchange Space consists of channels, connected through one exchange gateway with an adapter per channel; channels carry conversation, truth stays in the medium; the record wins over later edits in a channel; the gateway makes no judgments, and posts go out only through checked code |
-| D85 | A conversation between a person and an agent is one run per thread; it can read and reply but changes nothing; only its confirmed outcome becomes a record |
+| D85 | A conversation between a person and an agent is one run per thread, and in a change each discipline has one thread; the agent can read and reply but changes nothing; only the confirmed outcome becomes a record. An agent never starts a conversation: it starts contact only with a record |
 | D86 | Seven commands operate the system from any channel, by exact match and without an agent: answer, confirm, decline, pause, request, status, help |
-| D87 | A direct session is the person's assistant with a discipline's skills, always a new instance and started by the person; what it helps to write is the person's draft; nobody can talk to a run that works on a request |
+| D87 | A direct session is the person's assistant with a discipline's skills, always a new instance and started by the person; what it helps to write is the person's draft; it records the external content that it opens, and the draft is then tainted; nobody can talk to a run that works on a request |
 
 ## Options turned down
 
 - **Keeping a ticket and its record in step in both directions.** The record wins. A later edit in the ticket becomes
   a new interaction.
-- **The gateway works out what a message means.** It may not judge content. It looks only at who wrote, in which
-  thread, and whether it is a fixed command.
+- **The gateway works out what a message means.** Injected text could then steer it. It looks only at who wrote, in
+  which thread, and whether it is a fixed command.
 - **One run per message.** Each would read everything again, start slowly and lose the reasoning behind earlier
   replies. One run holds the whole conversation.
 - **Commands in free text.** A confirmation must be exact. Commands must also work when no agent is available or the
@@ -55,19 +56,24 @@ does. Seven fixed **commands** operate the system. An agent starts contact only 
 - **One thread per discipline, or one per change.** The first mixes changes, the second mixes disciplines. So there is
   one for each discipline in a change. No outside evidence supports this choice.
 - **Pushing everything.** Only blocking questions, escalations and reviews that others wait for are pushed.
-- **A web view of our own first.** The assistant in the IDE and chat notifications come first. The web view of the git
-  host serves in the meantime.
 
 ## Cost
 
 - Each channel needs an adapter, and each channel identity a verified link to a team member.
+- A conversation in a channel is a run: it needs a provider, and its replies count towards the budget of the change or
+  the team. When the budget is used up, only commands and direct sessions still work.
 - An outcome needs one more step, the confirmation. If it is forgotten, the outcome is not recorded.
-- Until there is a web view, people outside development work with the git host's pages.
-- The team does not see a direct session, and the provider map and the budget of the change do not apply to it.
-- Signing, closing and changes to governance are not possible in chat, only through a link.
+- Until there is a web view, people outside development have the git host's pages and chat, where the inbox is only a
+  summary with links.
+- The team does not see a direct session, and the provider map and the budget of the change do not apply to it. It
+  keeps the rights of the person, also after it has opened external content (concept section 2.18).
+- In chat nobody can sign, resume, close or abandon a change, set its mode or owner, replace, take over or withdraw a
+  request, or change governance; there is only a link. A new change can only be proposed.
 
 ## Related
 
 - [Concept](../concept/vision.md), sections 2.1 and 2.14
 - [How it works](../concept/how-it-works.md): section 2, HUC-02 and HUC-03
+- [DDR-003](DDR-003-independent-review-a-human-signs.md): why nobody signs in chat (D46)
+- [DDR-011](DDR-011-trust-boundary-and-residual-risk.md): trust levels and tainted drafts
 - [DDR-013](DDR-013-audiences-who-may-see-what.md): what an agent may say in a public channel

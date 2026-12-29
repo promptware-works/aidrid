@@ -1,8 +1,8 @@
 ---
 title: Versions, inputs and stale
-status: Proposed
+status: Accepted
 created: 2026-12-29
-accepted:
+accepted: 2026-12-29
 supersedes:
 superseded_by:
 ---
@@ -21,7 +21,8 @@ drafts written by people and for items from other tools.
 
 Every artifact names the exact versions it was built on. Work may start from drafts, but acceptance follows the order
 of the inputs. When an accepted input gets a new accepted version, what was built on the old one is **stale** until it
-is checked again and signed. Items from other tools are accepted as snapshots.
+is checked again and signed. Items from other tools are accepted as **snapshots**, copies taken into the repository at
+the review. If the tool moves on later (**drift**), that becomes a new draft.
 
 | # | Decision |
 | --- | --- |
@@ -51,15 +52,18 @@ is checked again and signed. Items from other tools are accepted as snapshots.
 
 - The change that alters an input carries the consequences and can grow beyond its plan. The owner then decides
   whether to go on.
-- People sign more often, also when nothing has to be altered. They may confirm several "still holds" in one go.
+- Each stale artifact costs a run and a signature, also when nothing has to be altered. By default a person may
+  confirm several "still holds" in one go. An artifact that names a whole document as its input, not a single item,
+  becomes stale with every new version of it.
 - Authors have to declare their inputs. An input that was used but not declared is found only if the review notices
   it.
 - Content that was there before Aidrid has no recorded inputs, so it never becomes stale. The review screen shows
   "inputs unknown".
-- Each external tool needs a way to capture snapshots and to notice drift.
+- Each external tool needs a way to capture snapshots and to notice drift. Between two checks, drift goes unnoticed.
+  How often to check is open (concept OP5).
 
 ## Related
 
-- [Concept](../concept/vision.md), sections 2.7 and 2.8
+- [Concept](../concept/vision.md), sections 2.7, 2.8 and 2.14
 - [How it works](../concept/how-it-works.md): SUC-03
 - [DDR-005](DDR-005-closing-and-concurrent-changes.md): stale artifacts keep a change from closing

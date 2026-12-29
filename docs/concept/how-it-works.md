@@ -1,8 +1,9 @@
 # Aidrid — how it works
 
-- Status: accepted by the maintainer on 2026-12-29, together with [concept 2.1](vision.md). It describes the processes
-  of the concept step by step. The concept says what holds and lists the decisions (D-numbers); this document shows how
-  it plays out. If they ever differ, the concept wins.
+- Status: accepted by the maintainer on 2026-12-29, together with [concept 2.1](vision.md), and amended the same day
+  with the [decision records](../decisions/README.md). It describes the processes of the concept step by step. The
+  records and the concept say what holds (D-numbers); this document shows how it plays out. If they ever differ, the
+  records win, then the concept.
 - Terms: [glossary](glossary.md). How it is built: [implementation notes](../implementation/implementation-notes.md).
 - Figures: pages of [concept.drawio](figures/concept.drawio); [how the figures are drawn](figures/README.md).
 - Disciplines, days and names in the use cases are examples. Starting values are not based on evidence; use will
@@ -23,9 +24,9 @@ is how a customer works. It appears here only as an example, and marked as one.
 | For example | hand out a run, review and sign, close a change | intake of an order, new feature, security approval |
 | Changed by | a new version of Aidrid | the customer, with settings in `.aidrid/` and the skills of the disciplines |
 
-A technical process knows no business step, no phase and no discipline by name. Where a role is needed, the settings
-name it. A business process adds no mechanism; if one cannot be built from the technical ones, a building block is
-missing.
+A technical process knows no business step, no phase, and no discipline by name except the coordinator and, in the
+security rules, sec. Where a role is needed, the settings name it. A business process adds no mechanism; if one cannot
+be built from the technical ones, a building block is missing.
 
 **Example only:** "Requirements start only after the intake is approved, and every design needs a security approval":
 
@@ -113,9 +114,10 @@ From here on, any team member can open a change (D12). Nothing starts by itself.
 **An existing code base.** The same three steps apply. The differences are small:
 
 - The setup changes no existing file. It only adds `.aidrid/` and names what it could not find out.
-- What is on `develop` at that moment becomes the starting state, recorded with its exact commit. It is marked
-  `inherited`: valid as an input, but never reviewed. Otherwise either nothing could start, because no input is
-  accepted, or old content would look as if someone had signed it.
+- What is on `develop` at that moment becomes the starting state, recorded with its exact commit. It is scanned and
+  marked `inherited`: valid as an input and internal, but never reviewed. What the scan blocks is quarantined.
+  Otherwise either nothing could start, because no input is accepted, or old content would look as if someone had
+  signed it.
 - `inherited` goes away piece by piece, when a change touches something and it is reviewed.
 
 **The intake is a business process, not setup.** Technically it is an ordinary change, often the first one. Its
@@ -269,12 +271,16 @@ a channel must be translated into the medium.
 - To continue a chat conversation in the terminal, the person starts a direct session that reads the thread.
 - It has the rights of the person, never more, and it is not the discipline's AI counterpart.
 - What it helps to write is the person's draft. So the AI counterpart reviews it in a separate run that has not seen
-  the session, and the author resolves the findings and signs (D15). This needs no new rule.
+  the session, and the author resolves the findings. Who signs follows from the coverage map: the author, if they hold
+  the discipline or stand in for it; otherwise its holder or stand-in, after a review of their own (D15).
 - It cannot start another discipline. For that, the person commits a request, and the dispatcher takes over.
 - The rule that only the dispatcher starts an agent of another discipline (D78) concerns runs. It does not stop a
   person from opening a session.
 - The price: the team does not see the session, and the provider map and the budget of the change do not apply to it.
 - Which tools and models may be used for it, because content leaves through them: section 6.
+- The session records the external content that it opens, such as a customer's ticket. The draft is then tainted like
+  any other (D54, D70). The session itself keeps the rights of the person; this is part of the residual risk (concept
+  section 2.18).
 
 **How a direct session starts, and how it relates to a change.**
 
@@ -451,7 +457,9 @@ Figure 7: HUC-05, review and sign a draft.
    (D38).
 2. The person sees the delta, its inputs and the findings, for one exact version (D10, D25).
 3. They sign, ask for changes, which becomes a request to the discipline, or edit the draft themselves.
-4. Signing writes the signature record and merges into the change branch with a `Reviewed-by:` trailer (D63).
+4. Signing writes the signature record and merges into the change branch with a `Reviewed-by:` trailer. If the merge
+   would bring in anything that the signature does not name, such as another draft on the same branch, it is refused
+   (D63).
 
 Chat can link to the review but cannot sign (concept section 2.14).
 
@@ -645,13 +653,17 @@ An agent reviews a draft and writes findings. It never alters the draft and neve
 
 | Occasion | Reviewer | Who signs |
 | --- | --- | --- |
-| a person wrote the draft (D15) | agent of the same discipline | the author |
+| a person wrote the draft for a discipline that they hold or stand in for (D15) | agent of the same discipline | the author |
+| any other person wrote it (D15) | agent of the same discipline, then the holder or stand-in | the holder or stand-in |
 | an agent wrote it, and the discipline has no holder (D14) | another instance of the same discipline | the stand-in |
 | a draft with external content touches security (D70) | agent of sec, in addition | in addition the holder of sec, or the stand-in |
 | an agent wrote it, and the holder asked for it (HUC-05) | another instance of the same discipline | the holder |
 | an agent wrote it, and an agent or another person asked for it | none; the holder reviews | the holder |
 
 A customer may demand a review by an agent in the last case too, or switch it off in the case before (HUC-05).
+
+**Whether a draft touches security** (D70) is decided by tooling, with a list of paths and kinds of content in
+`.aidrid/`. An agent or a person can also mark a draft, but nobody can remove a mark that the list set.
 
 **The review is isolated (D38).** The reviewer is a new instance. It gets the draft, the request and the inputs, but
 not the author's plan, assumptions or own checks. Otherwise it would follow the author's line of thought and overlook
@@ -672,7 +684,8 @@ it as one.
 
 1. A finding of high severity goes to the holder of the discipline first, one relevant to security to the holder of sec
    (SUC-02, section 6).
-2. If a person wrote the draft, they get all findings and decide.
+2. If a person wrote the draft, they get all findings. They decide, if they sign; otherwise the holder or stand-in
+   decides (D15).
 3. If an agent wrote it, its discipline gets the other findings first, **once and without a person**. A new run fixes
    what is right and gives a reason for the rest. Then the reviewer checks the difference and the open findings.
 4. The person gets the improved version with all findings and their history. Before signing, each one is fixed,
@@ -1050,8 +1063,8 @@ clearly as a report.
 
 1. **Find.** An agent marks a finding as relevant to security. The tooling then puts it into the restricted repository;
    the agent does not choose. The public record gets only an entry "content withheld", and the run ends.
-2. **Judge.** The holder of sec gets a blocking question. The message in the channel says only that something waits.
-   There are three answers:
+2. **Judge.** The holder of sec, or the stand-in where there is no holder, gets a blocking question. The answer is the
+   disposition of the finding. The message in the channel says only that something waits. There are three answers:
 
    | Answer | What happens |
    | --- | --- |
@@ -1061,7 +1074,8 @@ clearly as a report.
 
    In all three cases the public change goes on. Unless the finding is published, its next run learns only that it may.
 3. **Fix.** A restricted change works like any other (HUC-05, HUC-07), but all its branches and records are in the
-   restricted repository. Changes on the public `develop` are merged into it as usual (SUC-04).
+   restricted repository. So whoever signs in it must be allowed to see that repository. Changes on the public
+   `develop` are merged into it as usual (SUC-04).
 4. **Close.** The fix reaches the public `develop` in one merge. From then on it shows the weakness, so the owner
    closes only when the release is ready.
 5. **Publish.** A person writes a description for the public. The restricted records stay where they are. When and how
@@ -1176,8 +1190,9 @@ access. An entry says:
 - a reference to the credentials, never the credentials themselves;
 - if wanted, the disciplines that may use it, and a limit on the number of calls.
 
-An entry needs two signatures, as all governance settings do (D39); for a new one, the holder of sec is one of the two.
-After that no run needs a separate permission.
+An entry needs two signatures, as all governance settings do (D39); for a new one, the holder of sec is one of the
+two, or the stand-in where there is no holder. This is also the go-ahead for writing to a test system (D56). After
+that no run needs a separate permission.
 
 **How it works:**
 

@@ -1,8 +1,8 @@
 ---
 title: Autonomy, escalation, bounds and intervention
-status: Proposed
+status: Accepted
 created: 2026-12-29
-accepted:
+accepted: 2026-12-29
 supersedes:
 superseded_by:
 ---
@@ -19,14 +19,15 @@ itself, points at which it stops, and a way to step in.
 
 ## Decision
 
-By default, runs start on their own, within limits. The change owner can choose a stricter mode. **Escalation points**
-and **bounds** pause the affected chain and tell a person why; nothing stops silently. People step in with exact,
-recorded actions.
+By default, runs start on their own, within limits. The change owner can choose a stricter mode, and a team policy can
+set a minimum for each discipline. **Escalation points** and **bounds** pause the affected chain and tell a person
+why; a used-up budget pauses all new runs of the change. Nothing stops silently. People step in with exact, recorded
+actions.
 
 | # | Decision |
 | --- | --- |
 | D34 | Each change has an autonomy mode chosen by its owner: auto (default), approve or manual; team policy may set a stricter minimum per discipline |
-| D35 | Escalation points (baseline plus team additions) pause the affected chain in every mode and send a blocking question or proposal to the responsible human; findings relevant to security go to the holder of sec |
+| D35 | Escalation points (baseline plus team additions) pause the affected chain in every mode and send a blocking question or proposal to the responsible human; findings relevant to security go to the holder of sec, or to its stand-in where there is no holder |
 | D37 | Bounds: a per-change budget set by the owner, reserved per run before it starts; a cap on agent-triggered chains; a limit on rounds between two disciplines, where going back to the asker is allowed; hitting a bound pauses and notifies the owner |
 | D59 | Escalation is evaluated by tooling on structured signals; a run can raise but never lower or suppress an escalation |
 | D89 | People intervene by pausing or abandoning a change and by replacing, taking over or withdrawing a request, always as an exact, recorded action. Any team member may pause, only the owner resumes; a deputy, or a role named in the settings, steps in for an absent owner |
@@ -35,11 +36,11 @@ recorded actions.
 
 - **Approving every plan by default,** as in SpecOrigin v1. It remains as the mode `approve`. Runs only write drafts,
   and a person signs those anyway.
-- **Forbidding every cycle,** as in concept 2.0. The way back from a question to its asker is a cycle and is needed. A
-  limit on rounds takes its place.
+- **Forbidding every cycle,** as in concept 2.0. This would also stop the way back from a question to its asker, which
+  is needed and no longer counts as a cycle. A limit on rounds takes its place.
 - **Counting the cost after a run.** The budget would be overspent before anyone notices. It is reserved in advance.
 - **Stopping in the middle of a run** when a limit is reached. The dispatcher checks before each run; running ones
-  finish.
+  finish. Only a run that has used up its own budget ends early, and it hands in its draft so far.
 - **Pausing the whole change at each escalation.** Only the request and what comes from it are affected.
 - **Letting a run judge whether to escalate.** Injected text could tell it not to. A run can raise an escalation,
   never lower one.
@@ -52,6 +53,12 @@ recorded actions.
 
 - In `auto`, work and money can go into a wrong direction until the next limit or review.
 - A paused chain waits for a person. If the owner is absent, a deputy has to be named or a role has to step in.
+- When the budget is used up, no new run of the change starts, not even a conversation, until the owner raises it.
+- Any team member can pause a change. A pause does not end by itself: until the owner or whoever steps in resumes it,
+  no new run on a request starts and the change cannot close.
+- Cancelling a request stops its running runs, and their result does not count.
+- Some escalation points depend on what an agent writes, such as the severity of a finding. If it rates one too low,
+  the chain goes on, and only the review before the signature can catch it.
 - Reserved budgets make a change pause earlier than its real spending would.
 - An abandoned change cannot be reopened. A new one starts from its archive, and its drafts are reviewed again.
 - The limits (ten requests in a chain, three rounds between two disciplines) are starting values without evidence.

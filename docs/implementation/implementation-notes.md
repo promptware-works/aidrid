@@ -256,3 +256,8 @@ harder there.
 6. Priority inversion: whether a blocking run in a low-priority change inherits the higher priority.
 7. Ordering across projects, if one platform serves several: a priority per project, a fair share, or capacity reserved
    per project. Not needed while each project has its own installation.
+8. How a review merge brings in only what was signed (D63). One working branch per counterpart moves forward with
+   every finished run (section 6), so a later commit contains earlier drafts that nobody has signed. One branch for
+   each request would avoid it (OP16).
+9. How content that must not be kept is removed from a record, although git keeps old versions and signatures point to
+   commits (D83, OP16).

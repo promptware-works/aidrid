@@ -1,8 +1,8 @@
 ---
 title: Changes, runs and attempts
-status: Proposed
+status: Accepted
 created: 2026-12-29
-accepted:
+accepted: 2026-12-29
 supersedes:
 superseded_by:
 ---
@@ -22,7 +22,10 @@ what an agent may do beyond what it was asked for.
 A **change** is the unit of work, with exactly one human owner. It holds many **runs**. A run is one sealed cycle of
 one discipline's AI, done by a fresh instance that ends with it. What later work needs is in the medium. Each try at a
 run is an **attempt** with a branch of its own. Its records and its completion go in with one final commit, so it has
-done either everything or nothing.
+done either everything or nothing. This holds for runs on a request. A conversation is a run too, but it writes
+nothing and is not repeated (DDR-010).
+
+A run on a request does only what the request asks, and reports what else it notices.
 
 | # | Decision |
 | --- | --- |
@@ -38,10 +41,11 @@ done either everything or nothing.
 
 ## Options turned down
 
-- **Agents that live as long as the change.** State in the medium keeps context, taint and cost from leaking from one
-  piece of work into another.
-- **All attempts on the counterpart's working branch,** as in concept 2.0. Pushes to several repositories do not land
-  together, so a lost attempt can leave half of its work behind.
+- **Long-lived agents.** The memory of a change is the medium, not an agent. This keeps context, cost and taint (the
+  mark of external content) from leaking between changes.
+- **Runs write directly to the counterpart's working branch,** as in concept 2.0. Pushes to several repositories do
+  not land together, so a lost attempt can leave half of its work there. With a branch for each attempt the next one
+  starts clean, also with a single repository.
 - **Going on from what a lost attempt left.** Nobody knows how complete it is, so it is never read.
 - **Records first, completion later.** A lost attempt could then have started other work, although it never counts.
 - **Repairing on the way what the agent notices.** The reviewer would find alterations that nobody asked for. The
@@ -52,7 +56,8 @@ done either everything or nothing.
 
 ## Cost
 
-- A lost run starts from the beginning. Saving intermediate states is still open (concept OP12).
+- A lost run starts from the beginning, and lost attempts count towards the budget of the change. Saving intermediate
+  states is still open (concept OP12).
 - A new run has to rebuild its context from the medium.
 - Attempts leave branches behind. When they are removed is open, and so is what happens when two runs of the same
   counterpart overlap ([implementation notes](../implementation/implementation-notes.md), section 13).
@@ -61,5 +66,6 @@ done either everything or nothing.
 ## Related
 
 - [Concept](../concept/vision.md), sections 2.5 and 2.10
-- [How it works](../concept/how-it-works.md): AUC-01, AUC-05 and SUC-01
+- [How it works](../concept/how-it-works.md): HUC-02, AUC-01, AUC-05 and SUC-01
 - [DDR-008](DDR-008-autonomy-escalation-bounds-and-intervention.md): how the owner steers and stops a change
+- [DDR-010](DDR-010-channels-surfaces-conversations-and-commands.md): conversations, the runs without a request

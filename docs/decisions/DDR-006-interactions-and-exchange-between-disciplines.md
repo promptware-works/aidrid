@@ -1,8 +1,8 @@
 ---
 title: Interactions and exchange between disciplines
-status: Proposed
+status: Accepted
 created: 2026-12-29
-accepted:
+accepted: 2026-12-29
 supersedes:
 superseded_by:
 ---
@@ -20,8 +20,9 @@ recorded, how agents of different disciplines reach each other, and what happens
 ## Decision
 
 Exchange between roles is recorded as one of five kinds of **interaction**. Agents of different disciplines exchange
-only through these records, and the asking run ends. Talk itself is not recorded, only its confirmed outcome. Most
-questions do not block: the run goes on with a stated assumption.
+only through these records, and no run stays alive to wait for an answer. Talk itself is not recorded, only its
+confirmed outcome. Most questions do not block: the run goes on with a stated assumption. If a question blocks, the
+run ends, and a new one goes on when the answer is there.
 
 | # | Decision |
 | --- | --- |
@@ -36,8 +37,9 @@ questions do not block: the run goes on with a stated assumption.
 
 - **A consultation:** a question inside the asking run, answered at once by a read-only instance of the other
   discipline. It was decided on 2026-12-28 and withdrawn a day later. It started agents past the dispatcher, so the
-  provider map, the other discipline's autonomy mode and the limits did not apply, and it left no record. It also
-  added little, because the answering agent knew only accepted artifacts, which the asking run can read itself.
+  provider map, the other discipline's autonomy mode and the cap on parallel runs did not apply, and it left no
+  record. It also added little, because the answering agent knew only accepted artifacts, which the asking run can
+  read itself.
 - **A dialog between two running agents.** No case was found that questions and an amended draft do not cover. It is
   not cheaper either, because a live instance also sends its whole conversation with every turn. If a case appears, a
   dialog needs limits on turns, time and budget, its transcript in the medium, and a guard against deadlock.
@@ -52,7 +54,7 @@ questions do not block: the run goes on with a stated assumption.
 ## Cost
 
 - More runs, and each has to rebuild its context from the medium. A question that blocks takes two further runs: one
-  that answers and one that goes on.
+  that answers and one that goes on. If a person answers, it takes only the second.
 - Work done on a wrong assumption has to be done again.
 - A question that nobody answers keeps the change from closing, even if it does not block the work.
 - Someone has to confirm the outcome of a conversation. If nobody does, it is not recorded.
@@ -61,7 +63,7 @@ questions do not block: the run goes on with a stated assumption.
 
 ## Related
 
-- [Concept](../concept/vision.md), section 2.10
+- [Concept](../concept/vision.md), sections 2.10 and 2.11
 - [How it works](../concept/how-it-works.md): AUC-02, AUC-03 and HUC-04
 - [DDR-007](DDR-007-dispatcher-providers-and-configuration.md): what happens to a request once it is recorded
 - [DDR-010](DDR-010-channels-surfaces-conversations-and-commands.md): conversations between a person and an agent

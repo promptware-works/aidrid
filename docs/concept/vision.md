@@ -5,8 +5,9 @@ on [SpecOrigin](https://github.com/promptware-works/SpecOrigin), an earlier fram
 here), but it is a new concept, not a rename: it uses what we have learned since about how AI and people actually work
 together on software.
 
-- Status: version 2.1, accepted by the maintainer on 2026-12-29. It replaces version 2.0 of 2026-12-28. Nothing here is
-  binding until it becomes a design decision record (DDR); later amendments are dated.
+- Status: version 2.1, accepted by the maintainer on 2026-12-29 and amended the same day, when its decisions were
+  accepted as [design decision records](../decisions/README.md) (DDR; what changed is in section 3). It replaces
+  version 2.0 of 2026-12-28. If this text and a record differ, the record wins. Later amendments are dated.
 - How it plays out, with use cases and figures: [how it works](how-it-works.md). Terms: [glossary](glossary.md). How it
   is built: [implementation](../implementation/README.md).
 - Open points: section 5.
@@ -131,9 +132,10 @@ a human approves the plan first depends on the change's autonomy mode (D34).
   change's working zone. In git, a run's sealed output is a commit, with its run-lock, on the branch of its attempt,
   which then becomes the counterpart's working branch; the reference is that commit.
 - **Review accepts one exact version.** When a reviewer accepts a draft, that version is copied byte for byte into the
-  change's accepted zone. This keeps v1's rule that accepted bytes equal attested bytes. In git, the reviewed commit is
-  merged into the change branch with its contents unchanged. Reviewing "the latest draft" is not possible; a review
-  always names the version it saw.
+  change's accepted zone. This keeps v1's rule that accepted bytes equal attested bytes. In git, the reviewed commit
+  is merged into the change branch with its contents unchanged. Reviewing "the latest draft" is not possible; a review
+  always names the version it saw. The merge may bring in nothing that the signature does not name; otherwise it is
+  refused.
 - **Loose runs are allowed but cannot be accepted directly.** The AI layer may run outside any change, for exploration
   or a standalone skill. Its outputs reach the accepted zone only after the run is attached to a change and reviewed
   there.
@@ -149,8 +151,9 @@ a human approves the plan first depends on the change's autonomy mode (D34).
 - **A lost run is repeated safely.** Each attempt has a branch of its own and hands in all its records with its
   completion in one commit, so it has done either everything or nothing. The completion that is first in the medium
   counts. After a limit on attempts (starting value three) the change owner gets a notice.
-- **An existing code base starts as `inherited`.** What is on `develop` when the project is connected is valid as an
-  input but marked as never reviewed. The mark goes away piece by piece, as changes touch and review it.
+- **An existing code base starts as `inherited`.** What is on `develop` when the project is connected is scanned, is
+  valid as an input and counts as internal, but is marked as never reviewed. What the scan blocks is quarantined. The
+  mark goes away piece by piece, as changes touch and review it.
 
 ```text
 run-03 (arch) ──┐
@@ -170,11 +173,13 @@ One rule decides what must happen before a draft becomes truth:
 | AI | present | human counterpart reviews | the human counterpart |
 | AI, asked for by the person who signs | present | an isolated AI cross-review first (D38), then the human counterpart | the human counterpart |
 | AI | absent | an isolated AI cross-review first (D38) | a human stand-in from the coverage map |
-| Human | (the author) | AI counterpart reviews | the human author |
+| Human, who holds the discipline or stands in for it | (the author) | AI counterpart reviews | the human author |
+| Human, anyone else | present or absent | AI counterpart reviews, then the holder or stand-in | the holder or stand-in |
 
-- **Review runs both ways.** Humans review their AI counterpart's drafts, and AI counterparts review human drafts. With
-  a human author, the AI review produces findings; the author addresses them and then signs. The review record shows
-  each finding and how it was resolved.
+- **Review runs both ways.** Humans review their AI counterpart's drafts, and AI counterparts review human drafts.
+  With a human author, the AI review produces findings; the author addresses them and then signs, if they hold the
+  discipline or stand in for it. Otherwise its holder or stand-in also reviews the draft, and signs. The review record
+  shows each finding and how it was resolved.
 - **The person who asked for a draft may sign it,** but an isolated agent reviews it first, because whoever asked tends
   to see what they expected. The signature record says that the same person asked and signed. A team policy may switch
   this review off for a discipline, or demand a second person instead.
@@ -309,7 +314,7 @@ Interactions are the records of roles talking to each other. There are five kind
 
 | Kind | Purpose | Created by | Resolved when |
 | --- | --- | --- | --- |
-| question | asks for information | any role, either layer | answered |
+| question | asks for information | any role, either layer | answered or withdrawn |
 | request | asks a role to produce or change an artifact (a handoff) | any role, either layer | done, declined, superseded or withdrawn |
 | proposal | suggests opening a change or changing scope | any role, either layer | a human confirms or declines |
 | decision | records an agreement between roles | humans (AI may draft) | recorded, with participants |
@@ -399,11 +404,12 @@ How other decisions map onto these kinds:
   A team policy may set a stricter minimum mode per discipline (the D19 pattern), for example `sec: approve`. Whatever
   the mode, runs only write drafts, and code reaches the product only through governed integration (PRs).
 - **Escalation points pause automation in every mode.** At an escalation point the affected chain pauses, meaning the
-  request and everything that comes from it, and a blocking question or proposal goes to a person. The chain resumes by
-  itself when it is answered. Baseline escalation points: a high-severity finding and an answer that needs human
-  judgment (to the discipline's human or stand-in), a security-relevant finding (to the holder of sec), a scope change
-  and a conflict between disciplines (to the change owner). A team policy may add more. Escalation is an early warning,
-  not a gate: if an AI misjudges severity, review (D13, D18) still catches it before anything becomes truth.
+  request and everything that comes from it, and a blocking question or proposal goes to a person. The chain resumes
+  by itself when it is answered. Baseline escalation points: a high-severity finding and an answer that needs human
+  judgment (to the discipline's human or stand-in), a security-relevant finding (to the holder of sec, or its stand-in
+  where there is no holder), a scope change and a conflict between disciplines (to the change owner). A team policy
+  may add more. Escalation is an early warning, not a gate: if an AI misjudges severity, review (D13, D18) still
+  catches it before anything becomes truth.
 - **Bounds stop runaway chains.** Each change has a budget that the owner sets and can raise. The dispatcher sets the
   budget of a run aside before the run starts, so the change cannot be overspent. A chain of agent-triggered runs is
   capped in length, and the rounds between two disciplines are limited (starting values ten and three). Going back from
@@ -431,11 +437,13 @@ CH-042 (mode: auto)
   inputs, never the authoring run's reasoning, so it judges the result rather than repeating the author's path. A
   review says what was checked and what was not; "no findings" is not an approval. A team policy may require a
   different model for cross-reviews.
-- **Governance artifacts are changed only through a change.** The coverage map, the review policy, the minimum autonomy
-  modes, the escalation points and the lists of channels, AI services and external systems live in `.aidrid/`. They
-  change like any other truth, through a change, but need two human signatures; a team with only one human signs alone.
-  The other settings in `.aidrid/`, such as budgets and waiting times, need one signature. A change that loosens a
-  policy (while staying above the baseline) also sends a notice to every human in the team. The first version is an
+- **Governance artifacts are changed only through a change.** The coverage map, the review policy, the minimum
+  autonomy modes, the escalation points, the lists of channels, AI services and external systems, and the list of
+  security-relevant content (D70) live in `.aidrid/`. They change like any other truth, through a change, but need two
+  human signatures: one from a person who may merge into the collecting branch, the other from any other person in the
+  coverage map. A team with only one human signs alone. The other settings in `.aidrid/`, such as budgets and waiting
+  times, need one signature, because they change often and do not decide who signs. A change that loosens a policy
+  (while staying above the baseline) also sends a notice to every human in the team. The first version is an
   exception, because no coverage map exists yet: whoever may merge into the collecting branch on the git host approves
   it.
 
@@ -469,7 +477,7 @@ never open git. The design rests on one principle: **one medium, many surfaces.*
   *them*, across all changes. It is computed, never stored. It lists, in this order:
   1. blocking escalations (D35);
   2. reviews to sign that other work is waiting on (input order, D17);
-  3. other reviews to sign, as counterpart or stand-in (D4, D14);
+  3. other reviews to sign, as holder or stand-in (D4, D14);
   4. questions and requests addressed to them, proposals to confirm (D29, D36);
   5. for changes they own: the close-gate status and notices (D26, D29).
 - **Surface families, chosen by how people work:**
@@ -505,8 +513,9 @@ never open git. The design rests on one principle: **one medium, many surfaces.*
   an agent. There are seven: `answer`, `confirm`, `decline`, `pause`, `request`, `status` and `help`. They work also
   when no agent is available or the budget is used up.
 - **A direct session is the person's assistant,** loaded with the skills of a discipline. The person starts it, in a
-  change or stand-alone, and always gets a new instance. It has the rights of the person and is not the AI counterpart,
-  so what it helps to write is the person's draft, which the counterpart reviews. Nobody can talk to a run that is
+  change or stand-alone, and always gets a new instance. It has the rights of the person and is not the AI
+  counterpart, so what it helps to write is the person's draft, which the counterpart reviews. The session records the
+  external content that it opens, and the draft is then tainted (section 2.15). Nobody can talk to a run that is
   working on a request.
 - **An agent never starts by talking.** It starts with a record: a question, a proposal or a draft. The gateway
   delivers it to the channel that the person prefers, in one thread per discipline and change, under the discipline's
@@ -529,9 +538,9 @@ never open git. The design rests on one principle: **one medium, many surfaces.*
   drafts answers. It acts *for the human*, in the human layer, and is not the discipline's AI counterpart, also when it
   uses that discipline's skills in a direct session. It never signs and never answers on a person's behalf without
   their confirmation.
-- **One person, several roles.** A person may hold several roles, and in a solo team holds all of them. Surfaces know a
-  person's roles from the coverage map (D16). Every signature records the role it was given in: counterpart, stand-in
-  or owner.
+- **One person, several roles.** A person may hold several roles, and in a solo team holds all of them. Surfaces know
+  a person's roles from the coverage map (D16). Every signature records the role it was given in: holder, stand-in or
+  owner.
 - **Phasing.** First, the assistant in IDE/CLI (extending v1) plus chat notifications. Meanwhile the git host's web UI
   (rendered markdown, comments) serves as an interim web view. A dedicated web view comes after.
 
@@ -566,7 +575,7 @@ second question (section 2.20).
 
   | Level | Origin |
   | --- | --- |
-  | internal | written or confirmed by a team member on a surface; or an accepted version (see below) |
+  | internal | written or confirmed by a team member on a surface, unless it is tainted; an accepted version (see below); or `inherited` content that passed the scan (section 2.5) |
   | agent | output of a run that read only internal or agent content; a run that read external content produces external output |
   | external | tool snapshots under review, quoted chat evidence, items filed by outsiders, stakeholder content, third-party content |
 
@@ -578,8 +587,8 @@ second question (section 2.20).
   from an outside request.
 - **Tainted runs still start automatically, with narrowed capabilities.** A run with external content among its inputs
   may still auto-start, so automation is preserved, but it:
-  - has no access to secrets and no network egress beyond the medium, with two exceptions: the call to its AI service,
-    and external systems that its request names, through the outbound proxy (section 2.21);
+  - has no access to secrets and no network egress beyond the medium, except the call to its AI service, the external
+    systems that its request names, through the outbound proxy, and the two cases without a list in section 2.21;
   - makes no external writes (integration, opening PRs, posting to chat or trackers) without a human go-ahead;
   - cannot change governance or raise a budget (like every run, it can only propose a change, D12);
   - reads only its declared inputs and the interactions addressed to it (v1's allowed read set).
@@ -642,8 +651,10 @@ follows repo-defaults DEF-004: `main` holds only released states, and work colle
 | concurrent changes | merge of the collecting branch into the change branch, then the comparison for stale artifacts (D20); reviewed commits are never rewritten |
 
 - **Records stay out of the product tree.** Interactions, review records and notices are committed directly to the
-  records branch by authenticated surfaces and tooling, so every contributor sees them at once. They are never moved or
-  deleted, and never merge into the collecting branch or `main`. Drafts reach the change branch only as review merges.
+  records branch by authenticated surfaces and tooling, so every contributor sees them at once. They are never moved
+  or deleted, with one exception: a person may remove content that must not be kept, such as a password or personal
+  data. The record itself stays, with its id and a note of who removed what kind of content and why. Records never
+  merge into the collecting branch or `main`. Drafts reach the change branch only as review merges.
 - **Branch protection enforces who writes where.** A working branch accepts pushes only from its owner: the person, or
   the AI counterpart's identity. The change branch accepts only review merges and merges from the collecting branch.
   The records branches accept only commits of authenticated surfaces and tooling. The collecting branch accepts only
@@ -679,7 +690,8 @@ medium, most measures need no extra instrumentation beyond v1's run telemetry.
 | Are reviews meaningful? | findings dismissed vs fixed; cross-review agreement with the stand-in's decision |
 | Is the residual risk under control? (D73) | defects found after acceptance that trace back to tainted inputs; share of findings dismissed on tainted drafts; review time relative to delta size on tainted drafts |
 
-The first comparison is against v1 runs on the same kind of work.
+The first comparisons are against v1 runs, and against one coding agent with a pull request, on the same kind of work.
+The second one shows whether an agent for each discipline is worth its price, and it does not need the whole platform.
 
 ### 2.18 Residual risk: injected content in drafts
 
@@ -707,7 +719,7 @@ especially in large deltas. AI summaries meant to help reviewers can themselves 
 | Control | Effect on this risk |
 | --- | --- |
 | Authority from structured fields only (D53) | injected text cannot approve, sign, or escalate on anyone's behalf |
-| Narrowed capabilities for tainted runs (D56) | no secrets, no external writes without a person; damage is confined to drafts, except what a run sends to an AI service or a named external system |
+| Narrowed capabilities for tainted runs (D56) | no secrets, no external writes without a person; damage is confined to drafts, except what a run sends to an AI service, a named external system or, if it has read only public content, the open web |
 | Named external systems only, through a proxy (D96) | a run can send out only what that system may see anyway, and only there; the credentials stay with the proxy |
 | One audience per run (D92) | a run has read nothing that those who see its results may not see |
 | Scanning at entry and between runs (D57) | known injection patterns are quarantined |
@@ -720,17 +732,18 @@ especially in large deltas. AI summaries meant to help reviewers can themselves 
 
 **Additional controls.**
 
-1. **Security-relevant tainted drafts get a second look (D70).** A tainted draft that touches security-relevant content
-   (sec artifacts, security requirements, authentication, authorization, cryptography, secrets handling, permissions)
-   needs, in addition to its normal review: an isolated cross-review by the sec review capability (D38), and a
-   signature from the sec human or the sec stand-in. This becomes part of the **baseline**, so team policies can add to
-   it but not remove it (D19).
+1. **Security-relevant tainted drafts get a second look (D70).** A tainted draft that touches security-relevant
+   content (sec artifacts, security requirements, authentication, authorization, cryptography, secrets handling,
+   permissions) needs, in addition to its normal review: an isolated cross-review by the sec review capability (D38),
+   and a signature from the sec human or the sec stand-in. This becomes part of the **baseline**, so team policies can
+   add to it but not remove it (D19). Tooling recognizes such content by a list of paths and kinds of content in
+   `.aidrid/`. An agent or a person can also mark a draft, but nobody can remove a mark that the list set.
 2. **Taint is cleared for running, not forgotten (D71).** An accepted version runs as internal (D55), but its
    provenance keeps a permanent "derived from external source X" marker. When a source later turns out to be malicious,
    everything derived from it can be found by following `consumes:`.
 3. **A defined response when injected content is found in truth (D72).** The source is quarantined (D57). Owners of
    every artifact derived from it get a notice. A corrective change is opened. Everything built on the affected
-   versions is marked stale (D20) and re-reviewed.
+   versions becomes stale (D20) and is re-reviewed.
 4. **The risk is monitored (D73).** These signals are added to the measures in section 2.17: defects found after
    acceptance that trace back to tainted inputs; the share of findings dismissed on tainted drafts; and review time
    relative to delta size on tainted drafts. Very fast sign-offs on large tainted deltas suggest rubber-stamping. These
@@ -747,6 +760,14 @@ especially in large deltas. AI summaries meant to help reviewers can themselves 
 | Other artifacts (uxui, qa, pm, documentation) | medium | low | **low**: accepted |
 
 **Statement for acceptance.**
+
+*Amended on 2026-12-29 with the acceptance of the decision records. The maintainer decided to name two more parts of
+the risk; the rating above was not assessed again for them:*
+
+- **Existing content** is only scanned when a project is connected, and then counts as internal (D98). A scan can miss
+  injected text in new wording.
+- **A direct session** keeps the rights of the person, with their secrets and network access, also after it has opened
+  external content (D87). Its draft is tainted, but the session itself is not narrowed.
 
 > Aidrid accepts that content from outside the team can influence what AI drafts say, and that a human reviewer may
 > sign such a draft. This risk cannot be eliminated without giving up the AI layer's ability to work from outside
@@ -795,10 +816,12 @@ exact version. So nobody has to filter what an agent says: what it has not read,
 ![Who may see what: runs with the audiences public, team and restricted, and the places they read from and write to](figures/concept-17a-who-may-see-what.png)
 
 - **A weakness in a public project is handled in a restricted repository.** It is a private repository beside the
-  public one, with a copy of the product branches and records branches of its own; a public project cannot be connected
-  without it. The tooling puts a finding relevant to security there, and the public record says only "content
-  withheld". The holder of sec judges it. If the weakness is already in current truth, a restricted change fixes it,
-  the fix reaches the public collecting branch in one merge, and a person writes the description for the public.
+  public one, with a copy of the product branches and records branches of its own; a public project cannot be
+  connected without it. The tooling puts a finding relevant to security there, and the public record says only
+  "content withheld". The holder of sec, or its stand-in where there is no holder, judges it, and the answer is the
+  disposition of the finding. Whoever signs in a restricted change must be among the persons who may see the
+  restricted repository. If the weakness is already in current truth, a restricted change fixes it, the fix reaches
+  the public collecting branch in one merge, and a person writes the description for the public.
 - **In a public channel a person releases each reply.** The agent's reply goes first, as a draft, to the person who
   asked, where only they see it. They post it or discard it. What is said to outsiders counts as the word of the team.
   The team may permit replies in advance for a channel, but this does not count when an outsider has written in the
@@ -816,122 +839,59 @@ something, so it has an audience, and its answer is external content.
   work.
 - **A list names what is allowed.** Each entry in `.aidrid/` says which system, what it is for, which content it may
   get, whether writing is allowed (only for test systems), and where the credentials are, never the credentials
-  themselves. The holder of sec signs each new entry.
+  themselves. The holder of sec, or its stand-in where there is no holder, signs each new entry. The signatures are
+  also the go-ahead that D56 asks for when a run writes to a test system.
 - **The request names the systems it needs.** If one is missing on the list, the run does not start. The run counts as
   tainted from its start.
 - **All calls go through an outbound proxy.** It is code of the provider, lets only the named systems through and adds
   the credentials, which the agent never sees. The run keeps a copy of the answers it relied on.
 - **No real effect during a run.** A run can be repeated, but an e-mail or a payment cannot be taken back. So the agent
   proposes it, a person confirms it, and code carries it out once.
-- **The open web** is only for runs with the audience public, which have read nothing that is not public.
+- **Two cases need no list.** Runs with the audience public, which have read nothing that is not public, may search
+  the open web. And a run may fetch exactly the library file whose version and checksum are fixed in an accepted file.
 
 ## 3. Decisions
 
-The decisions of concept 2.1. They are also written as [design decision records](../decisions/README.md), grouped by
-topic, with the reasons, the options turned down and the cost. The records are proposed; until the maintainer accepts
-them, this table counts (OP7).
+The decisions of concept 2.1 are in the [design decision records](../decisions/README.md), grouped by topic, with the
+reasons, the options turned down and the cost. The maintainer accepted all of them on 2026-12-29. The numbers D1 to
+D99 stay, because all documents refer to them:
 
-| # | Decision |
+| Record | Decisions |
 | --- | --- |
-| D1 | Two layers (human and AI), each with its own communication space |
-| D2 | Exchange Space and Routing Space share one medium |
-| D3 | The AI layer covers every discipline; human roles are optional |
-| D4 | Human role ↔ AI counterpart is a review relationship |
-| D5 | The shared medium lives in the repo; artifacts in external tools are linked with a snapshot or hash |
-| D6 | The medium holds accepted artifacts, work in progress, interactions and review records |
-| D7 | Two zones, working and accepted; review by the human counterpart moves a draft into the accepted zone — in git: D61, D63 |
-| D8 | The medium is organized by change; each artifact records its owning discipline; closed changes consolidate into current truth — in git: D61 |
-| D9 | A change holds many runs; each run belongs to at most one change |
-| D10 | Runs stay sealed; a change's working zone references run outputs (run id + hash) and stores human drafts directly; review copies the exact accepted version; a run is a fresh instance and ends with its work — in git: D62, D63 |
-| D11 | Runs outside a change are allowed, but their outputs reach the accepted zone only through a change |
-| D12 | Any human role can open a change, also by marking a ticket; AI agents can propose one for a human to confirm |
-| D13 | Independent review, a human signs: whoever reviews a draft is never the one who wrote it, and a person signs every acceptance |
-| D14 | When a discipline has no human, a stand-in signs after an isolated AI cross-review of the draft (D38) and one round of fixing by the discipline |
-| D15 | Human drafts are reviewed by their AI counterpart; the author resolves the findings and signs |
-| D16 | A team coverage map names each discipline's human, at most one holder and at most one stand-in; a discipline with a holder may have a stand-in for absences; a discipline with no human and no stand-in cannot accept anything |
-| D17 | Downstream work may build on drafts; an artifact is accepted only after all inputs it consumed are accepted in the version it read |
-| D18 | Every AI finding gets a disposition before signing: fixed, dismissed with reason, or deferred to a named change |
-| D19 | D13 is a baseline; a team review policy may tighten it per discipline, for example to two persons as SLSA's two-party review needs, never loosen it |
-| D20 | A new accepted version of an input makes acceptances built on the old one stale, one step at a time; stale is calculated, not stored; each needs a re-review and a signature before the change closes, also when it still holds |
-| D21 | External items are accepted as snapshots captured into the repo at review, with hash, link and tool version |
-| D22 | The accepted snapshot stays truth; a drift check turns later tool changes into a new draft, not a stale flag |
-| D23 | Human drafts declare inputs in `consumes:` frontmatter; tooling pins versions; AI review flags undeclared inputs; the same applies to external snapshots |
-| D24 | A human draft's provenance is its git commit; teams may require signed commits |
-| D25 | A change holds deltas against the `current/` version it started from (its base) — in git: D65 |
-| D26 | Current truth updates all at once when the change closes; its owner closes it after the close gate (all accepted, none stale, all findings dispositioned, not paused, changes that must close first are closed) — gate extended by D29 |
-| D27 | A clean delta apply needs no new review; a merge needing judgment is drafted by AI and signed by the discipline's human — in git: D65 |
-| D28 | Concurrent changes: first to close wins, one close at a time; the others' affected artifacts go stale and are rebased (AI drafts, human re-signs); overlaps are flagged early (D99) — in git: D65 |
-| D29 | Five interaction kinds (question, request, proposal, decision, notice), each with a status; unresolved questions, requests and proposals block close; a request can also be superseded or withdrawn; a deferred finding becomes a request in the target change |
-| D30 | Conversation stays in its tool, among people and between a person and an agent; only outcomes are recorded, linked to the source, drafted by AI and confirmed by a participant |
-| D31 | Exchanges among helpers of one discipline inside a run stay in the sealed run; those with another discipline or a human become interactions; a conversation is recorded only by its outcome (D85) |
-| D32 | A change has exactly one human owner: its opener (or the confirmer of an AI proposal); ownership is transferable, recorded as a decision; a deputy steps in for absences (D89) |
-| D33 | The Routing Space is a medium-driven blackboard: interactions addressed to a discipline trigger the dispatcher, its control component, which starts that discipline's run; v1 orchestration applies inside runs, among helpers of the same discipline |
-| D34 | Each change has an autonomy mode chosen by its owner: auto (default), approve or manual; team policy may set a stricter minimum per discipline |
-| D35 | Escalation points (baseline plus team additions) pause the affected chain in every mode and send a blocking question or proposal to the responsible human; findings relevant to security go to the holder of sec |
-| D36 | Interactions are addressed to a discipline; the AI counterpart answers by default; senders may address the human; the AI escalates when judgment is needed |
-| D37 | Bounds: a per-change budget set by the owner, reserved per run before it starts; a cap on agent-triggered chains; a limit on rounds between two disciplines, where going back to the asker is allowed; hitting a bound pauses and notifies the owner |
-| D38 | Every discipline has a review capability; cross-review is an isolated run of the same discipline that sees only the draft, the request and the inputs; its findings go back to the discipline for one round of fixing before the person decides |
-| D39 | The project configuration in `.aidrid/` changes only through a change. Its governance parts (coverage map, review rules, minimum autonomy modes, escalation points, lists of channels, AI services and external systems) need two human signatures, one in a solo team; the other settings need one. Loosening notifies every human; the first version is approved by whoever may merge into the collecting branch |
-| D40 | Disciplines are a catalog (AI counterpart + coverage entry); baseline is pm, re, uxui, arch, dev, qa, sec and the coordinator; integration is a mechanism; stakeholders act through a human role |
-| D41 | Artifacts without items change by whole replacement; overlapping replacements take the judgment path |
-| D42 | Aidrid reuses v1's run machinery, planners, skills, `consumes:`/fingerprints, integration and ledgers; it changes orchestration, PLAN & APPROVE and promotion as listed in section 4 |
-| D43 | One medium, many surfaces: surfaces hold no state; every human write is a commit by that person, with the surface in the commit metadata |
-| D44 | Each human has a personal inbox derived from the medium, ordered: blocking escalations, reviews others wait on, other reviews, addressed interactions, owned-change status |
-| D45 | Surface families: assistant in IDE/CLI, web view, channels (chat, meetings, tickets), with the capabilities in section 2.14; stakeholders get read-only web access |
-| D46 | Sign where you can see: signing, closing and governance changes only on surfaces that show the exact version; the signature binds to that hash |
-| D47 | The review screen shows the delta, inputs and their state, findings with dispositions, stale reasons and provenance; an AI summary on top never replaces the delta |
-| D48 | Humans draft where they work; surfaces pre-fill `consumes:` from what the author opened or linked, and the author confirms (refines D23) |
-| D49 | Attention protection: inbox is pull by default; only blocking questions, escalations and reviews others wait on are pushed, to the channel the person prefers; the rest is a batched digest per change |
-| D50 | A surface assistant acts for the human, drafts only, never signs or answers without confirmation, and is distinct from the AI counterpart, also in a direct session with that discipline's skills (D87) |
-| D51 | A person may hold several roles; surfaces take roles from the coverage map; every signature records its role (counterpart, stand-in, owner) |
-| D52 | Phasing: IDE/CLI assistant plus chat notifications first, git host web UI as interim web view, dedicated web view later |
-| D53 | Authority never comes from content: actions are authorized only by structured, authenticated fields; the dispatcher never reads body text, and the gateway never judges it; agents cannot author as humans |
-| D54 | Every interaction and artifact carries a trust level (internal, agent, external); taint propagates along `consumes:` |
-| D55 | Acceptance is the sanitization point: a version scanned clean and signed by a human becomes internal; drafts keep their taint |
-| D56 | Tainted runs may auto-start but with narrowed capabilities: no secrets, no egress except to their AI service and to named external systems through the outbound proxy (D96), no external writes without a human go-ahead, no governance or budget changes, declared inputs only |
-| D57 | Injection scanning (extending v1's scan) runs at every entry point and between runs; `block` quarantines until a human releases, `warn` is flagged; text of a tainted run reaches the next run marked as data |
-| D58 | Chat-derived records split into a confirmed summary (internal, read by runs) and quoted evidence (external, read only on explicit need) |
-| D59 | Escalation is evaluated by tooling on structured signals; a run can raise but never lower or suppress an escalation |
-| D60 | The review screen marks tainted drafts and external parts, shows scanner findings first, and labels AI summaries of tainted drafts (extends D47) |
-| D61 | Each change has one change branch off the collecting branch (accepted zone), one working branch per contributor, each person and each AI counterpart (working zone), and one records branch (D83); the collecting branch holds current truth, `main` only releases |
-| D62 | A run's sealed output is a commit with its run-lock on the branch of its attempt, to which the counterpart's working branch is then moved; that commit is the reference |
-| D63 | Review merges the reviewed commit into the change branch unchanged, with a `Reviewed-by:` trailer; the signature record on the records branch is authoritative, a git host approval may produce it |
-| D64 | Records are committed directly to the records branch by authenticated surfaces and tooling; drafts reach the change branch only through review merges, besides merges from the collecting branch (D65); branch protection enforces who writes where |
-| D65 | Delta = change branch diff against the collecting branch; close = merge into it, never a squash; clean = no conflicts; concurrent changes = merge of the collecting branch into the change branch, then the comparison for stale artifacts and the automatic checks |
-| D66 | Surfaces commit as the authenticated person, never a shared bot account; each AI counterpart commits under its own agent identity; teams may require signed commits |
-| D67 | Measurement is planned from the start, derived from medium records and run telemetry (section 2.17); first comparison against v1 |
-| D68 | Further disciplines (operations, data, ML, compliance, technical writing, …) are added later through the catalog rule (D40); no design needed now |
-| D69 | v1's profiles, planning effort and verification checkpoints carry over, as mapped in section 4 |
-| D70 | A tainted draft touching security-relevant content also needs an isolated sec cross-review and a signature from the sec human or stand-in; part of the baseline, cannot be removed by team policy |
-| D71 | Accepted versions run as internal but keep a permanent "derived from external source" marker in their provenance |
-| D72 | When injected content is found in truth: quarantine the source, notify owners of derived artifacts, open a corrective change, mark dependants stale |
-| D73 | Residual-risk signals are monitored as measures (section 2.17); they feed retrospectives, not gates |
-| D74 | The residual-risk statement is re-assessed after any incident, at each major version, and when scanning, models or runtime enforcement change |
-| D75 | Aidrid aligns with repo-defaults (section 2.19): change branches use the collecting branch, `main` holds only releases; AI counterparts read the repository's `AGENTS.md` |
-| D76 | The Exchange Space consists of channels, connected through one exchange gateway with an adapter per channel; channels carry conversation, truth stays in the medium; the record wins over later edits in a channel; the gateway makes no judgments, and posts go out only through checked code |
-| D77 | The coordinator is a discipline of its own, one per project: it attaches work without an addressee, proposes changes, priorities and splits, and looks for overlaps; it only drafts and proposes |
-| D78 | The dispatcher has three parts (request handler, run queue, run handler) and is the only one that starts an agent of another discipline; routing state is separate for each change and opened mechanically; other disciplines start on demand |
-| D79 | Agent providers fetch their runs; the provider map says which may run what. Project configuration is in `.aidrid/`, read from the collecting branch only and without secrets; platform configuration is in the control repository. One installation per project for now |
-| D80 | Agents of different disciplines exchange only through records, as asynchronous requests and questions; the asking run ends. There is no synchronous consultation between disciplines and no dialog between two running agents |
-| D81 | Each attempt of a run has its own branch and hands in its records and its completion in one commit; the first completion in the medium counts; a lost run is repeated from the beginning, within a limit |
-| D82 | A run on a request does only what the request asks and ends with one of four outcomes, as a field: done, waits, unfinished, declined |
-| D83 | Records live on branches of their own: `records/CH-042` for an open change, `records/unassigned` without a change, `records/closed` for all closed changes; they never reach the product tree and are never moved or deleted; a team may use a separate records repository |
-| D84 | A project has one home repository (`.aidrid/`, records) and one or more member repositories (product branches only); a change closes in each member repository in a declared order, its records last; a partly closed change can be resumed |
-| D85 | A conversation between a person and an agent is one run per thread; it can read and reply but changes nothing; only its confirmed outcome becomes a record |
-| D86 | Seven commands operate the system from any channel, by exact match and without an agent: answer, confirm, decline, pause, request, status, help |
-| D87 | A direct session is the person's assistant with a discipline's skills, always a new instance and started by the person; what it helps to write is the person's draft; nobody can talk to a run that works on a request |
-| D88 | A question blocks only at an escalation point or when a wrong assumption would waste the work that follows; otherwise the run goes on with a stated assumption. While a blocking question waits: reminder, stand-in, change owner. Silence is never an answer |
-| D89 | People intervene by pausing or abandoning a change and by replacing, taking over or withdrawing a request, always as an exact, recorded action. Any team member may pause, only the owner resumes; a deputy, or a role named in the settings, steps in for an absent owner |
-| D90 | Agents report what their request does not cover, as an escalation, a request, a proposal or a line in the result; the number of proposals for new changes per run is limited; a declined proposal does not return without new facts |
-| D91 | A person may sign a draft they asked for, after an isolated agent review; a team policy may switch this review off or demand a second person |
-| D92 | Every place has an audience (public, team, restricted); a run reads only what everyone who sees its results may see; only a person widens an audience |
-| D93 | A public project needs a restricted repository; findings relevant to security go there, the holder of sec judges them, and a restricted change fixes what is already in current truth |
-| D94 | In a public channel a person releases each reply of an agent; permission in advance is possible, except when an outsider has written in the thread |
-| D95 | AI services outside the team are listed with an audience; the dispatcher gives a run only to a provider whose service may see its content |
-| D96 | External systems: normally no access; otherwise only systems on a list whose entries the holder of sec signs, named in the request, through an outbound proxy that keeps the credentials; the run is tainted from its start; no effect that cannot be undone during a run |
-| D97 | Technical processes are the same for every customer and know no business step; business processes are built from them through settings and skills; the baseline is technical |
-| D98 | A project is connected by a change request that adds `.aidrid/`, approved by whoever may merge into the collecting branch; existing content is marked `inherited`: valid as an input, never reviewed |
-| D99 | Three kinds of overlap between changes: same item, input, same topic. Nothing stops; the owners may set an order of closing, move a part or join the changes; automatic checks run again after every merge of the collecting branch |
+| [DDR-001: Two layers on one shared medium](../decisions/DDR-001-two-layers-on-one-shared-medium.md) | D1, D2, D3, D4, D5, D6, D8 |
+| [DDR-002: Changes, runs and attempts](../decisions/DDR-002-changes-runs-and-attempts.md) | D9, D10, D11, D12, D32, D62, D81, D82, D90 |
+| [DDR-003: Independent review, a human signs](../decisions/DDR-003-independent-review-a-human-signs.md) | D7, D13, D14, D15, D16, D18, D19, D38, D46, D51, D63, D91 |
+| [DDR-004: Versions, inputs and stale](../decisions/DDR-004-versions-inputs-and-stale.md) | D17, D20, D21, D22, D23, D24, D48 |
+| [DDR-005: Closing and concurrent changes](../decisions/DDR-005-closing-and-concurrent-changes.md) | D25, D26, D27, D28, D41, D65, D99 |
+| [DDR-006: Interactions and exchange between disciplines](../decisions/DDR-006-interactions-and-exchange-between-disciplines.md) | D29, D30, D31, D36, D80, D88 |
+| [DDR-007: Dispatcher, providers and configuration](../decisions/DDR-007-dispatcher-providers-and-configuration.md) | D33, D39, D78, D79, D98 |
+| [DDR-008: Autonomy, escalation, bounds and intervention](../decisions/DDR-008-autonomy-escalation-bounds-and-intervention.md) | D34, D35, D37, D59, D89 |
+| [DDR-009: Disciplines, coordinator and business processes](../decisions/DDR-009-disciplines-coordinator-and-business-processes.md) | D40, D68, D77, D97 |
+| [DDR-010: Channels, surfaces, conversations and commands](../decisions/DDR-010-channels-surfaces-conversations-and-commands.md) | D43, D44, D45, D47, D49, D50, D52, D76, D85, D86, D87 |
+| [DDR-011: Trust boundary and residual risk](../decisions/DDR-011-trust-boundary-and-residual-risk.md) | D53, D54, D55, D56, D57, D58, D60, D70, D71, D72, D73, D74 |
+| [DDR-012: Branches, records and repositories in git](../decisions/DDR-012-branches-records-and-repositories-in-git.md) | D61, D64, D66, D83, D84 |
+| [DDR-013: Audiences: who may see what](../decisions/DDR-013-audiences-who-may-see-what.md) | D92, D93, D94, D95 |
+| [DDR-014: External systems during a run](../decisions/DDR-014-external-systems-during-a-run.md) | D96 |
+| [DDR-015: Reuse, measurement and repo-defaults](../decisions/DDR-015-reuse-measurement-and-repo-defaults.md) | D42, D67, D69, D75 |
+
+**Changed with the acceptance on 2026-12-29.** These decisions are not the same as in the version of 2.1 that was
+accepted earlier that day. The [review of the records](../decisions/reviews/2026-12-29-ddr-001-to-015.md) says why.
+
+- **D15:** the author signs only for a discipline that they hold or stand in for; otherwise the holder or stand-in
+  reviews and signs.
+- **D35, D93, D96:** where sec has no holder, its stand-in decides.
+- **D39:** says whose two signatures are needed; the list of security-relevant content is a governance part.
+- **D51:** the role in a signature is called *holder*, not *counterpart*.
+- **D56, D96:** name two cases without a list: the open web and a known library.
+- **D63:** a merge may bring in nothing that the signature does not name.
+- **D67:** a second comparison, with one coding agent.
+- **D70:** says who recognizes security-relevant content.
+- **D72:** dependants *become* stale; nothing is marked.
+- **D83:** content that must not be kept may be removed from a record.
+- **D85:** one thread for each discipline in a change; an agent starts contact only with a record.
+- **D87:** external content that a direct session opens taints its draft.
+- **D93:** the answer about a weakness is the disposition of the finding.
+- **D98:** existing content is scanned and counts as internal.
 
 ## 4. Relation to SpecOrigin v1
 
@@ -962,6 +922,8 @@ internal records.
 | # | Point | Status |
 | --- | --- | --- |
 | OP5 | Concrete values: budgets, severity thresholds, drift-check schedule. Starting values exist for the chain cap, rounds, attempts and waiting times; they are not based on evidence, and use will calibrate them | deferred to implementation |
-| OP7 | Decision records | drafted on 2026-12-29 as [DDR-001 to DDR-015](../decisions/README.md), with status `Proposed` until the maintainer accepts (DEF-003.R6); after that they replace the table in section 3 |
+| OP7 | Decision records | closed on 2026-12-29: the maintainer accepted [DDR-001 to DDR-015](../decisions/README.md); they replace the table in section 3 |
 | OP11 | Enforcing narrowed capabilities. D56 and D96 need real enforcement per runtime (tool grants, sandboxing, egress control, outbound proxy) and, with D64, branch protection per git host. Instructions to an agent are not enough, because injection can defeat them. | open: implementation design |
 | OP12 | Saving intermediate states of long runs, so that a lost run does not start from the beginning (D81) | open: implementation design |
+| OP15 | How the restricted repository of a public project (D93) goes together with several member repositories (D84) | open |
+| OP16 | Two questions in git: how a review merge brings in only what was signed, although a working branch can hold several drafts (D61, D63), and how content is removed from a record, although git keeps old versions (D83) | open: later architecture decisions |
