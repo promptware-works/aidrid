@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# DDR-0014: External systems during a run
+# DDR-014: External systems during a run
 
 Covers D96 of [concept 2.1](../concept/vision.md).
 
@@ -54,5 +54,5 @@ search the open web have the audience public and have read nothing else.
 
 - [Concept](../concept/vision.md), section 2.21
 - [How it works](../concept/how-it-works.md), section 6, "External systems during a run"
-- [DDR-0011](DDR-0011-trust-boundary-and-residual-risk.md): what a tainted run may do
-- [DDR-0013](DDR-0013-audiences-who-may-see-what.md): audiences
+- [DDR-011](DDR-011-trust-boundary-and-residual-risk.md): what a tainted run may do
+- [DDR-013](DDR-013-audiences-who-may-see-what.md): audiences

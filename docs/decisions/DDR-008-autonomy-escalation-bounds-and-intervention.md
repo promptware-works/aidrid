@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# DDR-0008: Autonomy, escalation, bounds and intervention
+# DDR-008: Autonomy, escalation, bounds and intervention
 
 Covers D34, D35, D37, D59 and D89 of [concept 2.1](../concept/vision.md).
 
@@ -60,4 +60,4 @@ recorded actions.
 
 - [Concept](../concept/vision.md), sections 2.10, 2.11 and 2.15
 - [How it works](../concept/how-it-works.md): HUC-06 and SUC-02
-- [DDR-0006](DDR-0006-interactions-and-exchange-between-disciplines.md): what happens while a question waits
+- [DDR-006](DDR-006-interactions-and-exchange-between-disciplines.md): what happens while a question waits

@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# DDR-0009: Disciplines, coordinator and business processes
+# DDR-009: Disciplines, coordinator and business processes
 
 Covers D40, D68, D77 and D97 of [concept 2.1](../concept/vision.md).
 

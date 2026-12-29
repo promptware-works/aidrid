@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# DDR-0003: Independent review, a human signs
+# DDR-003: Independent review, a human signs
 
 Covers D7, D13 to D16, D18, D19, D38, D46, D51, D63 and D91 of [concept 2.1](../concept/vision.md).
 
@@ -70,11 +70,11 @@ and propose anything; it never accepts anything. This is the baseline: a team ma
   mostly in small teams.
 - A discipline with no holder and no stand-in accepts nothing, and work that depends on it waits.
 - The baseline is not SLSA's two-party review. A team that needs it has to say so in its policy.
-- A signature does not prove that someone read carefully. DDR-0011 describes the risk that remains.
+- A signature does not prove that someone read carefully. DDR-011 describes the risk that remains.
 
 ## Related
 
 - [Concept](../concept/vision.md), sections 2.6, 2.7 and 2.12
 - [How it works](../concept/how-it-works.md): HUC-05 and AUC-04
 - [Design principles](../concept/design-principles.md) 2 and 11
-- [DDR-0004](DDR-0004-versions-inputs-and-stale.md): what exactly is signed, and when it has to be signed again
+- [DDR-004](DDR-004-versions-inputs-and-stale.md): what exactly is signed, and when it has to be signed again

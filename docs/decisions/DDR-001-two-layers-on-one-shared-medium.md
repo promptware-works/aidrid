@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# DDR-0001: Two layers on one shared medium
+# DDR-001: Two layers on one shared medium
 
 Covers D1 to D6 and D8 of [concept 2.1](../concept/vision.md).
 
@@ -46,14 +46,14 @@ pattern.
 
 ## Cost
 
-- Every discipline needs an AI counterpart, also where nobody in the team can judge its work well. DDR-0003 says who
+- Every discipline needs an AI counterpart, also where nobody in the team can judge its work well. DDR-003 says who
   signs then.
-- People who never used git now depend on a repository. They need surfaces that hide it (DDR-0010).
-- Items from other tools have to be captured before they can be accepted (DDR-0004).
+- People who never used git now depend on a repository. They need surfaces that hide it (DDR-010).
+- Items from other tools have to be captured before they can be accepted (DDR-004).
 
 ## Related
 
 - [Concept](../concept/vision.md), sections 2.1 to 2.4
 - [Design principles](../concept/design-principles.md) 5 and 13
 - [Survey of related work](../concept/research/sota-2026-12-28.md)
-- [DDR-0012](DDR-0012-branches-records-and-repositories-in-git.md): the medium in git
+- [DDR-012](DDR-012-branches-records-and-repositories-in-git.md): the medium in git

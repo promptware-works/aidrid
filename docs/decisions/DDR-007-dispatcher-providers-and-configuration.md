@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# DDR-0007: Dispatcher, providers and configuration
+# DDR-007: Dispatcher, providers and configuration
 
 Covers D33, D39, D78, D79 and D98 of [concept 2.1](../concept/vision.md).
 
@@ -36,7 +36,7 @@ a project are in `.aidrid/`, those of the platform in a separate control reposit
 - **An orchestrator that plans across disciplines,** as in SpecOrigin v1. It still conducts inside a run, among
   helpers of one discipline. Across disciplines, the records in the medium drive the work.
 - **A dispatcher that judges,** for example what is urgent. Injected text could steer it. Judgment belongs to agents
-  that only draft and propose, such as the coordinator (DDR-0009).
+  that only draft and propose, such as the coordinator (DDR-009).
 - **A broker** to which providers publish what they can start, and from which the dispatcher picks one. It needs a
   live registry. Fetching does without one.
 - **The dispatcher pushes runs to providers.** When they fetch, a lost provider loses no work, because another one

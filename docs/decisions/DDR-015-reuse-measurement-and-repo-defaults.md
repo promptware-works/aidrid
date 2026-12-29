@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# DDR-0015: Reuse, measurement and repo-defaults
+# DDR-015: Reuse, measurement and repo-defaults
 
 Covers D42, D67, D69 and D75 of [concept 2.1](../concept/vision.md).
 
@@ -34,10 +34,10 @@ across disciplines. It follows repo-defaults. Measures are planned from the star
 
 Section 4 of the concept lists what happens to each part of v1. These were not taken over as they are:
 
-- **One orchestrator across disciplines.** The dispatcher and the records take its place (DDR-0007).
-- **Approving each plan as the normal case.** It is now one of three modes (DDR-0008).
-- **One step that both judges and promotes.** It is split into the review of a draft (DDR-0003) and the close of a
-  change (DDR-0005).
+- **One orchestrator across disciplines.** The dispatcher and the records take its place (DDR-007).
+- **Approving each plan as the normal case.** It is now one of three modes (DDR-008).
+- **One step that both judges and promotes.** It is split into the review of a draft (DDR-003) and the close of a
+  change (DDR-005).
 - **An AI that steps in for a person at a checkpoint.** This stays possible inside a run, never for an acceptance.
 
 For measurement (D67) and repo-defaults (D75) the sources record no other options.
@@ -48,7 +48,7 @@ For measurement (D67) and repo-defaults (D75) the sources record no other option
 - The first comparison needs v1 runs on the same kind of work.
 - Measures about people, such as review time per person, are sensitive. The concept does not say yet who may see them.
 - When repo-defaults changes, Aidrid has to be checked against it again. One deviation is known: the branch names
-  (DDR-0012).
+  (DDR-012).
 
 ## Related
 
