@@ -20,10 +20,10 @@ request without an addressee, or two changes that get in each other's way.
 ## Decision
 
 Disciplines are a catalog that can grow by one rule: an AI counterpart and an entry in the coverage map. Aidrid starts
-with seven disciplines and the **coordinator**, which looks after what has no other addressee. **Business
-processes** are what people do and how. Aidrid brings a default for them, and the customer may change it down to the
-baseline. **Technical processes** are what agents and the system do; they know no business step. The test: if a person
-does it, or if another customer would do it differently, it is business.
+with seven disciplines and the **coordinator**, which looks after what has no other addressee. **Business processes**
+are what people do and how. Aidrid brings a default for them, and the customer may change it within the limits that
+DDR-016 names, down to the baseline. **Technical processes** are what agents and the system do; they know no business
+step. The test: if a person does it, or if another customer would do it differently, it is business.
 
 A customer also has processes of its own, such as an intake. They are built from the processes of Aidrid, with settings
 and skills, and add no mechanism.
@@ -33,7 +33,7 @@ and skills, and add no mechanism.
 | D40 | Disciplines are a catalog (AI counterpart + coverage entry); baseline is pm, re, uxui, arch, dev, qa, sec and the coordinator; integration is a mechanism; stakeholders act through a human role |
 | D68 | Further disciplines (operations, data, ML, compliance, technical writing, …) are added later through the catalog rule (D40); no design needed now |
 | D77 | The coordinator is a discipline of its own, one per project: it attaches work without an addressee, proposes changes, priorities and splits, and looks for overlaps; it only drafts and proposes |
-| D97 | Business processes are what people do and how they do it. Aidrid brings a default for each value and rule, and the customer may change it through settings and skills. Only the baseline is fixed: it can be tightened, never loosened. Technical processes are what agents and the system do. They are the same for every customer, except for the values that the customer sets |
+| D97 | Business processes are what people do and how they do it. Aidrid brings a default for each value and rule, and the customer may change it through settings and skills. Only the baseline and the limits in DDR-016 are fixed; the baseline can be tightened, never loosened. Technical processes are what agents and the system do. They are the same for every customer, except for the values that the customer sets |
 
 In D97, "baseline" means the minimum rules that no team may loosen (D100, DDR-016), not the starting set in D40.
 
@@ -72,3 +72,8 @@ In D97, "baseline" means the minimum rules that no team may loosen (D100, DDR-01
 - [How it works](../concept/how-it-works.md), section 1
 - [Design principles](../concept/design-principles.md) 1 and 7
 - [DDR-016](DDR-016-what-the-customer-decides.md): the baseline, and what a customer may change
+
+## Amendments
+
+- **2026-12-30, D97:** the limits in DDR-016 are fixed too, not only the baseline. For example, only the owner resumes a
+  change, and nothing in the inbox is hidden. Decided by the maintainer.

@@ -43,8 +43,9 @@ run's plan) or `manual`. Set by the change owner; a team policy may set a strict
 Contrast with *default*. (D19, D70, D100)
 
 **Business process.** What people do and how they do it, such as opening a change or reviewing and signing. Aidrid
-brings a *default* for each value and rule; the customer may change it, down to the *baseline*. A customer also has
-processes of its own, such as an intake, built from those of Aidrid. Contrast with *technical process*. (D97)
+brings a *default* for each value and rule; the customer may change it within a limit, down to the *baseline*. A
+customer also has processes of its own, such as an intake, built from those of Aidrid. Contrast with *technical
+process*. (D97)
 
 **Chain.** A request and everything that comes from it. Limits and escalation points pause the affected chain, not the
 whole change; only a used-up budget pauses all new runs of the change. (D35, D37)

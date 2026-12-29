@@ -24,7 +24,7 @@ what agents and the system do (D97).
 | --- | --- | --- |
 | Who acts | people | agents, dispatcher, gateway, tooling |
 | For example | open a change, review and sign, close a change | hand out a run, mark as stale, recover a lost run |
-| Same for every customer? | Aidrid brings a default; the customer may change it, down to the baseline | yes, except for the values that the customer sets |
+| Same for every customer? | Aidrid brings a default; the customer may change it within a limit, down to the baseline | yes, except for the values that the customer sets |
 | Changed by | the customer, with settings in `.aidrid/` and the skills of the disciplines | a new version of Aidrid |
 
 All settings, with their defaults and limits, are in
@@ -169,8 +169,8 @@ which thread, and whether it is a fixed command. The agent that is addressed wor
 | Message | Handled by |
 | --- | --- |
 | Fixed command | the gateway, mechanically |
-| Free text addressed to Aidrid, in the thread of a change and a discipline | a conversation with that discipline |
-| Free text addressed to Aidrid, in the thread of a question | the gateway asks "Is this your answer?" (HUC-04); if not, a conversation with the discipline that asked |
+| Free text addressed to Aidrid, in the thread of a discipline in a change | a conversation with that discipline |
+| The same, while a question to this person is open there | the gateway asks "Is this your answer?", and if several are open, to which one (HUC-04); if it is none, a conversation with the discipline that asked |
 | Free text addressed to Aidrid, anywhere else | a conversation with the coordinator |
 | Not addressed to Aidrid | nobody; it stays in the chat (D30) |
 
@@ -264,7 +264,7 @@ a channel must be translated into the medium.
 
 - **Channel.** In a discipline's thread the change is known. Anywhere else the person talks to the coordinator, without
   a change; the outcome attaches to a change, proposes one or goes to `records/unassigned`. The cost of such a
-  conversation counts towards a team budget, not towards a change.
+  conversation counts towards a team budget (DDR-016), not towards a change.
 - **Direct session.** On a working branch the change is known. Without one, the person can explore freely. A draft
   always belongs to a change, so before the first draft is committed the person picks a change or opens one, which the
   IDE allows (D12, concept section 2.14). A request without a change goes to `records/unassigned`.
@@ -342,8 +342,8 @@ conversation can follow from the record.
 | the result of a request made in a channel | completion of the request | the thread the request came from | – |
 | a reply in an open conversation | none | the same thread, at once | goes on writing |
 
-- **Delivery.** The record names a discipline or a person. The gateway posts it in the channel of the change, in a
-  thread of its own, and names the person. Without a change it sends a direct message.
+- **Delivery.** The record names a discipline or a person. The gateway posts it in the thread of the
+  discipline in this change (D85) and names the person. Without a change it sends a direct message.
 - **From a record to a conversation.** The person replies in that thread with free text. If it is not an answer, a new
   run of the discipline opens. It reads the record and the draft it belongs to, because the run that wrote it has
   ended.

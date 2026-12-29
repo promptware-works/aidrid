@@ -25,11 +25,11 @@ and **review** by a human is the point where anything becomes truth.
 
 **Business processes and technical processes.** Business processes are what people do and how they do it, such as
 opening a change, reviewing and signing. Aidrid brings a default for each value and rule, and the customer may change
-it through the settings in `.aidrid/` and the skills of the disciplines. Only the **baseline** is fixed: it can be
-tightened, never loosened (D100). Technical processes are what agents and the system do; they are the same for every
-customer, except for the values that the customer sets (D97). A customer's own processes, for example an intake or a
-security approval, are built from both and add no mechanism. What a customer may set, with defaults and limits, is in
-[DDR-016](../decisions/DDR-016-what-the-customer-decides.md).
+it through the settings in `.aidrid/` and the skills of the disciplines. Fixed are only the limits of these settings
+and the **baseline**, which can be tightened, never loosened (D97, D100). Technical processes are what agents and the
+system do; they are the same for every customer, except for the values that the customer sets (D97). A customer's own
+processes, for example an intake or a security approval, are built from both and add no mechanism. What a customer may
+set, with defaults and limits, is in [DDR-016](../decisions/DDR-016-what-the-customer-decides.md).
 
 **How Aidrid differs from its neighbours.** [AI-DLC](https://github.com/awslabs/aidlc-workflows) also has agents per
 discipline, human approval gates and a deterministic engine. There a sequence of stages drives the work; in Aidrid the
@@ -445,9 +445,10 @@ CH-042 (mode: auto)
   security-relevant content (D70) live in `.aidrid/`. They change like any other truth, through a change, but need two
   human signatures: one from a person who may merge into the collecting branch, the other from any other person in the
   coverage map. A team with only one human signs alone. The other settings in `.aidrid/`, such as budgets and waiting
-  times, need one signature, because they change often and do not decide who signs. Settings that say who may open,
-  close or pause a change, who steps in for an owner or across changes, and who belongs to *restricted* need two as
-  well (D107). A change that loosens a policy (while staying above the baseline) also sends a notice to every human in
+  times, need one signature, from a person who may merge into the collecting branch, because they change often and do
+  not decide who signs. Settings that say who may open, close or pause a change, who steps in for an owner or across
+  changes, who belongs to *restricted*, and which channel identity belongs to which team member need two as well
+  (D107). A change that loosens a policy (while staying above the baseline) also sends a notice to every human in
   the team. The first version is an exception, because no coverage map exists yet: whoever may merge into the
   collecting branch on the git host approves it.
 
@@ -908,6 +909,11 @@ new; the maintainer accepted the records that hold them, DDR-008, DDR-009, DDR-0
 
 - **D51:** a signature can also record the roles *deputy*, *closer* and *settings approver*.
 - **D26:** if the settings name a role to close and it is absent, its stand-in closes.
+- **D39:** the single signature for the other settings comes from a person who may merge into the collecting branch.
+- **D97:** the limits in DDR-016 are fixed too, not only the baseline.
+- **D107:** the link between a channel identity and a team member needs two signatures.
+- **DDR-016, table:** sec and the coordinator always stay in use; the team budget is added; the order of closing is
+  removed, because each change declares its own.
 - **D108** is new, and D100 names it: a signature needs a confirmation that no agent can give.
 - **Section 2.18:** the residual risk was assessed again, with a new row for actions.
 
@@ -958,7 +964,7 @@ internal records.
 
 | # | Point | Status |
 | --- | --- | --- |
-| OP5 | Concrete values: budgets, severity thresholds, drift-check schedule. Defaults exist for the chain cap, rounds and waiting times (D101 to D106) and a starting value for attempts; they are not based on evidence, and use will calibrate them | deferred to implementation |
+| OP5 | Concrete values: budgets of a change and of the team, severity thresholds, drift-check schedule, starting list of security-relevant content (D70). Defaults exist for the chain cap, rounds and waiting times (D101 to D106) and a starting value for attempts; they are not based on evidence, and use will calibrate them | deferred to implementation |
 | OP7 | Decision records | closed on 2026-12-29: the maintainer accepted [DDR-001 to DDR-015](../decisions/README.md); they replace the table in section 3. Regrouped the same day, with DDR-016 and DDR-017 as new records, accepted too |
 | OP11 | Enforcing narrowed capabilities. D56 and D96 need real enforcement per runtime (tool grants, sandboxing, egress control, outbound proxy) and, with D64, branch protection per git host. D108 needs a confirmation that a direct session cannot give. Instructions to an agent are not enough, because injection can defeat them. | open: implementation design |
 | OP12 | Saving intermediate states of long runs, so that a lost run does not start from the beginning (D81) | open: implementation design |
