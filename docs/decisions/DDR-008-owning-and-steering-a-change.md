@@ -1,8 +1,8 @@
 ---
 title: Owning and steering a change
-status: Proposed
+status: Accepted
 created: 2026-12-29
-accepted:
+accepted: 2026-12-29
 supersedes:
 superseded_by:
 ---

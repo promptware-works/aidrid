@@ -29,18 +29,18 @@ other way round.
 **Status.** The maintainer accepted DDR-001 to DDR-015 on 2026-12-29, after a
 [review](reviews/2026-12-29-ddr-001-to-015.md) and with the changes that it led to. On the same day the records were
 regrouped into the clusters: 15 decisions moved to another record, and D12, D26, D44, D49, D89 and D97 have a new text.
-The four records that hold those six decisions or are new are `Proposed` until the maintainer has accepted their text.
-If a record and the concept differ, the record wins.
+The maintainer accepted the four records that hold those six decisions or are new (DDR-008, DDR-009, DDR-016 and
+DDR-017) the same day. If a record and the concept differ, the record wins.
 
 ### Business processes: what people do and what a customer may set
 
 | Record | Topic | Decisions | Status |
 | --- | --- | --- | --- |
 | [DDR-003](DDR-003-independent-review-a-human-signs.md) | Independent review, a human signs | D4, D7, D13 to D16, D18, D19, D38, D46, D51 and D91 | Accepted |
-| [DDR-008](DDR-008-owning-and-steering-a-change.md) | Owning and steering a change | D12, D26, D32, D34, D35, D37, D59, D88 and D89 | Proposed |
-| [DDR-009](DDR-009-disciplines-coordinator-and-business-processes.md) | Disciplines, coordinator and business processes | D40, D68, D77 and D97 | Proposed |
-| [DDR-016](DDR-016-what-the-customer-decides.md) | What the customer decides | D39, D98 and D100 to D107 | Proposed |
-| [DDR-017](DDR-017-how-people-work-with-aidrid.md) | How people work with Aidrid | D23, D30, D44, D48, D49, D86 and D87 | Proposed |
+| [DDR-008](DDR-008-owning-and-steering-a-change.md) | Owning and steering a change | D12, D26, D32, D34, D35, D37, D59, D88 and D89 | Accepted |
+| [DDR-009](DDR-009-disciplines-coordinator-and-business-processes.md) | Disciplines, coordinator and business processes | D40, D68, D77 and D97 | Accepted |
+| [DDR-016](DDR-016-what-the-customer-decides.md) | What the customer decides | D39, D98 and D100 to D107 | Accepted |
+| [DDR-017](DDR-017-how-people-work-with-aidrid.md) | How people work with Aidrid | D23, D30, D44, D48, D49, D86 and D87 | Accepted |
 
 ### Technical processes: what agents and the system do
 

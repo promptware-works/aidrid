@@ -882,8 +882,8 @@ D107 are new. The records form three clusters:
 | The Aidrid project itself | [DDR-015: Reuse, measurement and repo-defaults](../decisions/DDR-015-reuse-measurement-and-repo-defaults.md) | D42, D67, D69, D75 |
 
 **Regrouped on 2026-12-29.** The records mixed what people do with what the system does. Decisions on business processes
-now stand together, and DDR-016 lists everything that a customer may set. These decisions have a new text; DDR-008,
-DDR-009, DDR-016 and DDR-017, which hold them, are proposed until the maintainer has accepted the text:
+now stand together, and DDR-016 lists everything that a customer may set. These decisions have a new text or are
+new; the maintainer accepted the records that hold them, DDR-008, DDR-009, DDR-016 and DDR-017, the same day:
 
 - **D97:** business processes are what people do and what a customer may set; before, everything that is the same for
   every customer was technical.
@@ -940,7 +940,7 @@ internal records.
 | # | Point | Status |
 | --- | --- | --- |
 | OP5 | Concrete values: budgets, severity thresholds, drift-check schedule. Defaults exist for the chain cap, rounds and waiting times (D101 to D106) and a starting value for attempts; they are not based on evidence, and use will calibrate them | deferred to implementation |
-| OP7 | Decision records | closed on 2026-12-29: the maintainer accepted [DDR-001 to DDR-015](../decisions/README.md); they replace the table in section 3. Regrouped the same day, with DDR-016 and DDR-017 as new records |
+| OP7 | Decision records | closed on 2026-12-29: the maintainer accepted [DDR-001 to DDR-015](../decisions/README.md); they replace the table in section 3. Regrouped the same day, with DDR-016 and DDR-017 as new records, accepted too |
 | OP11 | Enforcing narrowed capabilities. D56 and D96 need real enforcement per runtime (tool grants, sandboxing, egress control, outbound proxy) and, with D64, branch protection per git host. Instructions to an agent are not enough, because injection can defeat them. | open: implementation design |
 | OP12 | Saving intermediate states of long runs, so that a lost run does not start from the beginning (D81) | open: implementation design |
 | OP15 | How the restricted repository of a public project (D93) goes together with several member repositories (D84) | open |
