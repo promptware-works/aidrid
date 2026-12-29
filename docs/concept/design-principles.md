@@ -1,6 +1,7 @@
 # Aidrid — design principles
 
-- Status: accepted by the maintainer on 2026-12-29, in line with [concept 2.1](vision.md).
+- Status: accepted by the maintainer on 2026-12-29, in line with [concept 2.1](vision.md). Principle 10 was amended the
+  same day with the [decision records](../decisions/README.md) (D56, D96).
 - Scope: the principles Aidrid follows when it shapes how people and AI agents finish a change together. General
   principles for building promptware are not repeated here; they live in
   [promptarch](https://github.com/promptware-works/promptarch), and each principle below names the promptarch records
@@ -101,8 +102,10 @@ References: [7], [24], [25].
 ## 10. Least privilege, narrowest for untrusted work
 
 Every run gets only what its job needs. A run that reads content from outside the team gets less: no secrets, no
-external writes without a person's go-ahead, and no way out except to the external systems that its request names,
-through a proxy that keeps the credentials. No run reads more than everyone who sees its results may see.
+external writes without a person's go-ahead, and no way out except to its AI service and to the external systems that
+its request names, through a proxy that keeps the credentials. Two cases need no list: a run that has read only public
+content may search the open web, and a run may fetch a library whose version and checksum are already accepted. No run
+reads more than everyone who sees its results may see.
 
 Source: D56, D92, D96. Related: promptarch APR-020 (execution environment), APR-022 (tools and least privilege).
 
@@ -111,9 +114,9 @@ References: [3], [26], [14].
 ## 11. The baseline can be tightened, never loosened
 
 Rules that protect acceptance and security form a baseline. A team may add to it, per discipline or per change; it may
-not go below it.
+not go below it. Everything else that people do has a default, which a customer may change.
 
-Source: D19, D39, D70.
+Source: D19, D39, D70, D97, D100.
 
 References: [27]. No standard states this rule directly; [27] is an industry example of a guardrail that only reduces
 what lower levels may grant.

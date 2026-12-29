@@ -1,35 +1,43 @@
 # Aidrid — how it works
 
-- Status: accepted by the maintainer on 2026-12-29, together with [concept 2.1](vision.md). It describes the processes
-  of the concept step by step. The concept says what holds and lists the decisions (D-numbers); this document shows how
-  it plays out. If they ever differ, the concept wins.
+- Status: accepted by the maintainer on 2026-12-29, together with [concept 2.1](vision.md), and amended the same day
+  with the [decision records](../decisions/README.md). It describes the processes of the concept step by step. The
+  records and the concept say what holds (D-numbers); this document shows how it plays out. If they ever differ, the
+  records win, then the concept.
 - Terms: [glossary](glossary.md). How it is built: [implementation notes](../implementation/implementation-notes.md).
 - Figures: pages of [concept.drawio](figures/concept.drawio); [how the figures are drawn](figures/README.md).
-- Disciplines, days and names in the use cases are examples. Starting values are not based on evidence; use will
-  calibrate them (OP5).
+- The use cases and figures show the defaults; what a customer may change is in
+  [DDR-016](../decisions/DDR-016-what-the-customer-decides.md).
+- Disciplines, days and names in the use cases are examples. Defaults and starting values are not based on evidence;
+  use will calibrate them (OP5).
 
-## 1. Technical processes and business processes
+## 1. Business processes and technical processes
 
 ![Figure 0: business processes and technical processes](figures/concept-0-business-and-technical-processes.png)
 
 Figure 0: business processes and technical processes.
 
-This document describes technical processes: how Aidrid operates, the same for every customer (D97). A business process
-is how a customer works. It appears here only as an example, and marked as one.
+This document describes the processes that Aidrid brings. A business process is what people do; a technical process is
+what agents and the system do (D97).
 
-| | Technical process | Business process |
+| | Business process | Technical process |
 | --- | --- | --- |
-| Belongs to | Aidrid | the customer; different for each |
-| For example | hand out a run, review and sign, close a change | intake of an order, new feature, security approval |
-| Changed by | a new version of Aidrid | the customer, with settings in `.aidrid/` and the skills of the disciplines |
+| Who acts | people | agents, dispatcher, gateway, tooling |
+| For example | open a change, review and sign, close a change | hand out a run, mark as stale, recover a lost run |
+| Same for every customer? | Aidrid brings a default; the customer may change it, down to the baseline | yes, except for the values that the customer sets |
+| Changed by | the customer, with settings in `.aidrid/` and the skills of the disciplines | a new version of Aidrid |
 
-A technical process knows no business step, no phase and no discipline by name. Where a role is needed, the settings
-name it. A business process adds no mechanism; if one cannot be built from the technical ones, a building block is
-missing.
+All settings, with their defaults and limits, are in
+[DDR-016](../decisions/DDR-016-what-the-customer-decides.md).
+
+**A customer also has processes of its own,** such as an intake. They appear here only as examples, and marked as such.
+The processes of Aidrid know no step of them, no phase, and no discipline by name except the coordinator and, in the
+security rules, sec. Where a role is needed, the settings name it. A process of the customer adds no mechanism; if one
+cannot be built from those of Aidrid, a building block is missing.
 
 **Example only:** "Requirements start only after the intake is approved, and every design needs a security approval":
 
-| Business step | Technical process |
+| Step of the customer | Process of Aidrid |
 | --- | --- |
 | an order arrives | a marked ticket opens a change (HUC-02) |
 | the intake is approved | review and sign the readiness report (HUC-05) |
@@ -37,7 +45,8 @@ missing.
 | security approves the design | sec is set as a second reviewer (HUC-05) |
 | delivery | close the change (HUC-07) |
 
-**All technical processes** are sorted by who starts them, because the starter also decides the rules that apply:
+**All use cases** are sorted by who starts them, because the starter also decides the rules that apply. HUC are business
+processes, AUC and SUC are technical:
 
 | Kind | Started by | What applies |
 | --- | --- | --- |
@@ -89,7 +98,8 @@ From the moment a record exists, all ways in are handled the same way.
 
 Figure 4: HUC-01, start the system and connect a project.
 
-This is a technical process. It ends when the project is ready for its first change, whatever that change is about.
+A person starts this, once for each project. It ends when the project is ready for its first change, whatever that
+change is about.
 
 - After the first start, at least the dispatcher, the coordinator and the exchange gateway are initialized and callable
   in the AI layer.
@@ -105,7 +115,7 @@ This is a technical process. It ends when the project is ready for its first cha
 3. **Check.** The dispatcher queues a test run of the coordinator, which replies in the connected channel. If that
    works, the whole way works, and the project is ready.
 
-From here on, any team member can open a change (D12). Nothing starts by itself.
+From here on, any team member can open a change, unless the settings restrict it (D12). Nothing starts by itself.
 
 **Who may approve step 2?** The coverage map does not exist yet, so Aidrid cannot know. Whoever may merge into
 `develop` on the git host may approve it. From the merge on, the coverage map applies.
@@ -113,12 +123,13 @@ From here on, any team member can open a change (D12). Nothing starts by itself.
 **An existing code base.** The same three steps apply. The differences are small:
 
 - The setup changes no existing file. It only adds `.aidrid/` and names what it could not find out.
-- What is on `develop` at that moment becomes the starting state, recorded with its exact commit. It is marked
-  `inherited`: valid as an input, but never reviewed. Otherwise either nothing could start, because no input is
-  accepted, or old content would look as if someone had signed it.
+- What is on `develop` at that moment becomes the starting state, recorded with its exact commit. It is scanned and
+  marked `inherited`: valid as an input and internal, but never reviewed. What the scan blocks is quarantined.
+  Otherwise either nothing could start, because no input is accepted, or old content would look as if someone had
+  signed it.
 - `inherited` goes away piece by piece, when a change touches something and it is reviewed.
 
-**The intake is a business process, not setup.** Technically it is an ordinary change, often the first one. Its
+**The intake is a process of the customer, not setup.** For Aidrid it is an ordinary change, often the first one. Its
 results, such as the list of open questions and the readiness report of the intake brief, are artifacts and are signed
 like any other. So "who approves the end of intake" needs no rule of its own: it is the person who signs the readiness
 report, and the customer's settings say who that is. Whether an existing code base is surveyed completely or only where
@@ -133,8 +144,8 @@ Figure 5a: HUC-02 and HUC-03, from a ticket or a message to a change.
 1. A team member marks a ticket for Aidrid, for example with a label. An unmarked ticket starts nothing.
 2. The gateway checks who marked it and writes a record: to the change, if the ticket names one, otherwise to
    `records/unassigned`. It answers in the ticket with the record id.
-3. If no change is known, the marked ticket opens one directly, without another confirmation. Any human role may open a
-   change (D12), and the person who marked the ticket owns it (D32).
+3. If no change is known, the marked ticket opens one directly, without another confirmation. By default any human
+   role may open a change (D12), and the person who marked the ticket owns it (D32).
 4. The coordinator's first run in the change looks for overlaps. Only if it wants to split the change, merge it with
    another or attach it to one does it write a proposal, which a person confirms.
 5. The ticket stays a view of the change. A later edit there becomes a new interaction.
@@ -205,7 +216,7 @@ and lose the reasoning behind its earlier replies. That costs too much and is no
 - The dispatcher starts the run once and checks the provider map and the budget then. After that, the gateway passes
   each message straight to the running instance.
 - While the person thinks, the instance waits. It uses no model time and does not count towards `max_parallel_runs`.
-- It ends when nobody has written for a while (starting value 30 minutes, team policy), or when its budget is used up.
+- It ends when nobody has written for a while (default 30 minutes, D104), or when its budget is used up.
   A later message opens a new run, which first reads the thread.
 - It holds nothing that matters: the text is in the thread, the outcome in the medium. So it is not a long-lived agent
   (principle 8), and losing it costs only a restart.
@@ -257,8 +268,9 @@ a channel must be translated into the medium.
 - **Direct session.** On a working branch the change is known. Without one, the person can explore freely. A draft
   always belongs to a change, so before the first draft is committed the person picks a change or opens one, which the
   IDE allows (D12, concept section 2.14). A request without a change goes to `records/unassigned`.
-- **Inbox.** It shows everything that waits for the person, across all changes (D44). Each item brings its own change.
-  Items without one, such as a proposal to open a change, come from `records/unassigned`.
+- **Inbox.** It shows everything that waits for the person, across all changes (D44). The customer may change the
+  order, but nothing is hidden. Each item brings its own change. Items without one, such as a proposal to open a
+  change, come from `records/unassigned`.
 
 **A direct session** is the person's assistant (D50), loaded with the skills of a discipline from the repository:
 
@@ -269,12 +281,16 @@ a channel must be translated into the medium.
 - To continue a chat conversation in the terminal, the person starts a direct session that reads the thread.
 - It has the rights of the person, never more, and it is not the discipline's AI counterpart.
 - What it helps to write is the person's draft. So the AI counterpart reviews it in a separate run that has not seen
-  the session, and the author resolves the findings and signs (D15). This needs no new rule.
+  the session, and the author resolves the findings. Who signs follows from the coverage map: the author, if they hold
+  the discipline or stand in for it; otherwise its holder or stand-in, after a review of their own (D15).
 - It cannot start another discipline. For that, the person commits a request, and the dispatcher takes over.
 - The rule that only the dispatcher starts an agent of another discipline (D78) concerns runs. It does not stop a
   person from opening a session.
 - The price: the team does not see the session, and the provider map and the budget of the change do not apply to it.
 - Which tools and models may be used for it, because content leaves through them: section 6.
+- The session records the external content that it opens, such as a customer's ticket. The draft is then tainted like
+  any other (D54, D70). The session itself keeps the rights of the person; this is part of the residual risk (concept
+  section 2.18).
 
 **How a direct session starts, and how it relates to a change.**
 
@@ -358,7 +374,7 @@ should not cost a run.
 | `confirm` | confirms a proposal, a run plan, a notice, the outcome of a conversation or a reply for a public channel (section 6) | the person it is addressed to | the confirmed record, or a decision; none for a reply |
 | `decline` | declines a proposal, a run plan, an outcome or a reply | the person it is addressed to | decision; none for an outcome or a reply |
 | **Control** | | | |
-| `pause` | stops new runs of a change (HUC-06) | any team member | decision; the owner is told |
+| `pause` | stops new runs of a change (HUC-06) | any team member by default | decision; the owner is told |
 | **Shortcuts** | | | |
 | `request` | asks a discipline for work directly, without a conversation | team members | request |
 | `status` | state of a change; without a change, what waits for this person, sent privately | team members | none |
@@ -378,8 +394,9 @@ They are the same in every chat and in ticket comments.
 - Not in chat, only as a link: sign, close, resume, replace or withdraw a request, abandon a change, and change the
   mode or the owner of a change.
 
-Any team member may pause a change; only the owner resumes it. A pause is urgent, loses no work and can be undone.
-Resuming starts work and spends budget, and cancelling discards work, so both need the view of the whole change.
+By default any team member may pause a change; the customer may restrict this, but the owner always can (D89). Only
+the owner resumes it. A pause is urgent, loses no work and can be undone. Resuming starts work and spends budget, and
+cancelling discards work, so both need the view of the whole change.
 
 A chat message can only propose a change, not open one (concept section 2.14), so a person confirms it.
 
@@ -436,9 +453,9 @@ withdrawing are records; reminders are not.
   review (HUC-05). If that artifact belongs to another discipline, that discipline gets a request.
 - If the answer is not enough, the next run may ask again, within the limit on rounds (SUC-02).
 
-**Waiting times.** Starting values: a reminder after one working day, the stand-in after two, the change owner after
-three. They are not based on evidence. They are a business setting: each customer can change them in `.aidrid/`, and
-use will calibrate them (OP5).
+**Waiting times.** Defaults: a reminder after one working day, the stand-in after two, the change owner after
+three. They are not based on evidence. Each customer can change them in `.aidrid/` (D101), and use will calibrate
+them (OP5).
 
 ### HUC-05: Review and sign
 
@@ -451,7 +468,9 @@ Figure 7: HUC-05, review and sign a draft.
    (D38).
 2. The person sees the delta, its inputs and the findings, for one exact version (D10, D25).
 3. They sign, ask for changes, which becomes a request to the discipline, or edit the draft themselves.
-4. Signing writes the signature record and merges into the change branch with a `Reviewed-by:` trailer (D63).
+4. Signing writes the signature record and merges into the change branch with a `Reviewed-by:` trailer. If the merge
+   would bring in anything that the signature does not name, such as another draft on the same branch, it is refused
+   (D63).
 
 Chat can link to the review but cannot sign (concept section 2.14).
 
@@ -487,7 +506,7 @@ Pause and abandon act on the whole change; the other three act on one request, a
 
 | Action | Effect | Who |
 | --- | --- | --- |
-| **Pause** a change | no new runs; running ones finish | any team member; only the owner resumes (HUC-03) |
+| **Pause** a change | no new runs; running ones finish | any team member by default, the owner always; only the owner resumes (HUC-03) |
 | **Replace** a request | its runs are cancelled; a new request supersedes it | who made it, the holder of the discipline, or the change owner |
 | **Take over** a request | its runs are cancelled; the person does the work | a person who wants to do it (HUC-03) |
 | **Withdraw** a request | its runs are cancelled; nothing replaces it | as for replace |
@@ -542,9 +561,9 @@ change that nobody works on is never abandoned automatically; the owner gets a n
 
 The states of a run are in the [implementation notes](../implementation/implementation-notes.md), section 6.
 
-**When the owner is absent.** Only the owner can resume, close or abandon. The owner names a deputy when the change
-opens. Without one, a role named in the settings can take over the ownership, recorded as a decision (D32). Which role
-that is, is the customer's choice; the default is pm.
+**When the owner is absent.** Only the owner can resume or abandon, and by default only the owner closes. The owner
+names a deputy when the change opens. Without one, a role named in the settings can take over the ownership, recorded
+as a decision (D32). Which role that is, is the customer's choice; the default is pm (D105).
 
 ### HUC-07: Close a change
 
@@ -554,7 +573,8 @@ section 8.
 1. The inbox shows the owner whether the close gate is met: everything accepted, nothing stale, every finding with a
    disposition, no open question, request or proposal, the change not paused (D26), and an order between changes kept
    (SUC-04).
-2. The owner closes it on a surface that shows the exact version, not in chat.
+2. The owner, or the role that the customer names for it (D26), closes it on a surface that shows the exact version,
+   not in chat.
 3. The tooling merges the product work, in each member repository in the declared order, and the records last (D84).
 4. The gateway reports the result in the ticket. If the close stops halfway, the owner sees it as partly closed and can
    resume it.
@@ -645,13 +665,17 @@ An agent reviews a draft and writes findings. It never alters the draft and neve
 
 | Occasion | Reviewer | Who signs |
 | --- | --- | --- |
-| a person wrote the draft (D15) | agent of the same discipline | the author |
+| a person wrote the draft for a discipline that they hold or stand in for (D15) | agent of the same discipline | the author |
+| any other person wrote it (D15) | agent of the same discipline, then the holder or stand-in | the holder or stand-in |
 | an agent wrote it, and the discipline has no holder (D14) | another instance of the same discipline | the stand-in |
 | a draft with external content touches security (D70) | agent of sec, in addition | in addition the holder of sec, or the stand-in |
 | an agent wrote it, and the holder asked for it (HUC-05) | another instance of the same discipline | the holder |
 | an agent wrote it, and an agent or another person asked for it | none; the holder reviews | the holder |
 
 A customer may demand a review by an agent in the last case too, or switch it off in the case before (HUC-05).
+
+**Whether a draft touches security** (D70) is decided by tooling, with a list of paths and kinds of content in
+`.aidrid/`. An agent or a person can also mark a draft, but nobody can remove a mark that the list set.
 
 **The review is isolated (D38).** The reviewer is a new instance. It gets the draft, the request and the inputs, but
 not the author's plan, assumptions or own checks. Otherwise it would follow the author's line of thought and overlook
@@ -672,7 +696,8 @@ it as one.
 
 1. A finding of high severity goes to the holder of the discipline first, one relevant to security to the holder of sec
    (SUC-02, section 6).
-2. If a person wrote the draft, they get all findings and decide.
+2. If a person wrote the draft, they get all findings. They decide, if they sign; otherwise the holder or stand-in
+   decides (D15).
 3. If an agent wrote it, its discipline gets the other findings first, **once and without a person**. A new run fixes
    what is right and gives a reason for the rest. Then the reviewer checks the difference and the open findings.
 4. The person gets the improved version with all findings and their history. Before signing, each one is fixed,
@@ -716,7 +741,7 @@ nobody does it.
    it stays open and blocks nothing.
 
 **Against a flood of proposals.** Agents find something to improve everywhere, and a person's attention is scarce
-(principle 3). So a run may propose at most three new changes (starting value), the most important first; the others
+(principle 3). So a run may propose at most three new changes (default, D103), the most important first; the others
 become one line in its result. What was declined is not proposed again, unless there are new facts.
 
 **Escalate.** An agent can always raise an escalation, but never lower or suppress one (D59). It states the reason, the
@@ -727,7 +752,7 @@ an unnecessary question costs a few minutes, a missing one may cost the change.
 section 6.
 
 **Settings of the customer for AUC-01, AUC-04 and AUC-05:** the mode, additional reviews, another model for the
-reviewer, the number of proposals, and who gets the digest. Everything else is technical and the same for everyone.
+reviewer, the number of proposals, and who gets the digest. Everything else is the same for everyone.
 
 ## 5. Use cases of the system
 
@@ -781,7 +806,7 @@ a later completion does not count.
   maintainer get a notice.
 
 All values here, such as the interval and the limit, are technical settings of the platform in the control repository.
-They are not business settings.
+They are not settings of the customer.
 
 **Open** (implementation): saving intermediate states, so that long runs do not start from the beginning.
 
@@ -821,7 +846,7 @@ Figure 10b: SUC-02, only the affected chain pauses.
 
 **A budget that cannot be overspent.** Every run has a budget of its own. The dispatcher sets this amount aside before
 the run starts, and what is not used goes back. So it notices before a run, not after it, that the money is not enough.
-At 80 percent (starting value) the owner gets an early notice, so that the pause does not come as a surprise.
+At 80 percent (default, D102) the owner gets an early notice, so that the pause does not come as a surprise.
 
 **A run that has used up its own budget** ends in an orderly way: it commits its draft and says that it is not
 finished. It is not lost, so it is not repeated as in SUC-01. A second attempt would fail at the same limit.
@@ -837,12 +862,12 @@ a pause by a person (HUC-06).
 An agent can raise an escalation, but it can never lower or suppress one (D59), and it cannot change a budget or a
 limit (D56).
 
-| Technical, the same for everyone | Business setting of the customer |
+| The same for everyone | Setting of the customer |
 | --- | --- |
 | the checks and their order; what pauses; that it never goes on silently | the amounts: budget, chain length, rounds |
 | the escalation points in the table (baseline) | additional escalation points; none can be removed |
 
-Starting values: ten agent requests in a chain, three rounds between two disciplines. They are not based on evidence;
+Defaults: ten agent requests in a chain, three rounds between two disciplines (D102). They are not based on evidence;
 use will calibrate them (OP5).
 
 ### SUC-03: Mark as stale when an input changes
@@ -917,9 +942,9 @@ changing each other, the limit on rounds brings in the owner (SUC-02).
 - `inherited` content (HUC-01) has no recorded inputs, so it never becomes stale. The review view shows "inputs
   unknown", not "up to date".
 
-| Technical, the same for everyone | Business setting of the customer |
+| The same for everyone | Setting of the customer |
 | --- | --- |
-| the comparison; one step at a time; the close gate | whether one person may confirm several "still holds" in one go (default: yes, each with its own record) |
+| the comparison; one step at a time; the close gate | whether one person may confirm several "still holds" in one go (default: yes, each with its own record, D106) |
 | a person signs "still holds" too | a second signature for some disciplines |
 
 ### SUC-04: Warn of overlaps between changes
@@ -996,9 +1021,9 @@ that `develop` has moved, and goes through the steps above first.
 
 With several repositories, all of this works across them, because every version names its repository (D84).
 
-| Technical, the same for everyone | Business setting of the customer |
+| The same for everyone | Setting of the customer |
 | --- | --- |
-| the comparison; one notice per pair; the first to close wins | who decides across changes (default: pm) |
+| the comparison; one notice per pair; the first to close wins | who decides across changes (default: pm, D105) |
 | merge, stale and checks after a close | which automatic checks the project has |
 
 ### SUC-05: Hand out a run
@@ -1050,8 +1075,8 @@ clearly as a report.
 
 1. **Find.** An agent marks a finding as relevant to security. The tooling then puts it into the restricted repository;
    the agent does not choose. The public record gets only an entry "content withheld", and the run ends.
-2. **Judge.** The holder of sec gets a blocking question. The message in the channel says only that something waits.
-   There are three answers:
+2. **Judge.** The holder of sec, or the stand-in where there is no holder, gets a blocking question. The answer is the
+   disposition of the finding. The message in the channel says only that something waits. There are three answers:
 
    | Answer | What happens |
    | --- | --- |
@@ -1061,11 +1086,12 @@ clearly as a report.
 
    In all three cases the public change goes on. Unless the finding is published, its next run learns only that it may.
 3. **Fix.** A restricted change works like any other (HUC-05, HUC-07), but all its branches and records are in the
-   restricted repository. Changes on the public `develop` are merged into it as usual (SUC-04).
+   restricted repository. So whoever signs in it must be allowed to see that repository. Changes on the public
+   `develop` are merged into it as usual (SUC-04).
 4. **Close.** The fix reaches the public `develop` in one merge. From then on it shows the weakness, so the owner
    closes only when the release is ready.
 5. **Publish.** A person writes a description for the public. The restricted records stay where they are. When and how
-   a weakness is published is a business process of the customer.
+   a weakness is published is a process of the customer.
 
 **Details:**
 
@@ -1176,8 +1202,9 @@ access. An entry says:
 - a reference to the credentials, never the credentials themselves;
 - if wanted, the disciplines that may use it, and a limit on the number of calls.
 
-An entry needs two signatures, as all governance settings do (D39); for a new one, the holder of sec is one of the two.
-After that no run needs a separate permission.
+An entry needs two signatures, as all governance settings do (D39); for a new one, the holder of sec is one of the
+two, or the stand-in where there is no holder. This is also the go-ahead for writing to a test system (D56). After
+that no run needs a separate permission.
 
 **How it works:**
 
@@ -1225,7 +1252,7 @@ as external content.
   reviewer may notice it, but this is not certain.
 - A person who writes something restricted in a public place.
 
-| Technical, the same for everyone | Business setting of the customer |
+| The same for everyone | Setting of the customer |
 | --- | --- |
 | the three audiences and the rule; only a person widens an audience | who belongs to *restricted*; the audience of each channel and service |
 | security findings go to the restricted repository | when and how a weakness is published |
