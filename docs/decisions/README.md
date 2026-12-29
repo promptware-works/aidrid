@@ -30,7 +30,10 @@ other way round.
 [review](reviews/2026-12-29-ddr-001-to-015.md) and with the changes that it led to. On the same day the records were
 regrouped into the clusters: 15 decisions moved to another record, and D12, D26, D44, D49, D89 and D97 have a new text.
 The maintainer accepted the four records that hold those six decisions or are new (DDR-008, DDR-009, DDR-016 and
-DDR-017) the same day. If a record and the concept differ, the record wins.
+DDR-017) the same day.
+
+**If a record and the concept differ,** the record wins until the maintainer decides. Report the difference, do not
+correct it silently: the record may be the one that is wrong.
 
 ### Business processes: what people do and what a customer may set
 
