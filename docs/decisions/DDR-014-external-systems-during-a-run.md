@@ -48,7 +48,7 @@ the audience public (DDR-013), which have read nothing that is not public, may s
 ## Cost
 
 - A new system on the list needs a change with two signatures, one in a solo team; the holder of sec is one of them
-  (D39, DDR-007). It can be used only after that change has closed.
+  (D39, DDR-016). It can be used only after that change has closed.
 - The limits need technical enforcement in each runtime, of which the proxy is one part. It is not designed yet
   (concept OP11). Until then this record describes a goal, not a protection.
 - If a system is missing on the list, the run does not start.

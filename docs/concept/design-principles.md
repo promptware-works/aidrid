@@ -1,7 +1,8 @@
 # Aidrid — design principles
 
 - Status: accepted by the maintainer on 2026-12-29, in line with [concept 2.1](vision.md). Principle 10 was amended the
-  same day with the [decision records](../decisions/README.md) (D56, D96).
+  same day with the [decision records](../decisions/README.md) (D56, D96), principle 11 also on
+  2026-12-30 (D97).
 - Scope: the principles Aidrid follows when it shapes how people and AI agents finish a change together. General
   principles for building promptware are not repeated here; they live in
   [promptarch](https://github.com/promptware-works/promptarch), and each principle below names the promptarch records
@@ -114,7 +115,7 @@ References: [3], [26], [14].
 ## 11. The baseline can be tightened, never loosened
 
 Rules that protect acceptance and security form a baseline. A team may add to it, per discipline or per change; it may
-not go below it. Everything else that people do has a default, which a customer may change.
+not go below it. Everything else that people do has a default, which a customer may change within a limit.
 
 Source: D19, D39, D70, D97, D100.
 

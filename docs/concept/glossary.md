@@ -43,8 +43,9 @@ run's plan) or `manual`. Set by the change owner; a team policy may set a strict
 Contrast with *default*. (D19, D70, D100)
 
 **Business process.** What people do and how they do it, such as opening a change or reviewing and signing. Aidrid
-brings a *default* for each value and rule; the customer may change it, down to the *baseline*. A customer also has
-processes of its own, such as an intake, built from those of Aidrid. Contrast with *technical process*. (D97)
+brings a *default* for each value and rule; the customer may change it within a limit, down to the *baseline*. A
+customer also has processes of its own, such as an intake, built from those of Aidrid. Contrast with *technical
+process*. (D97)
 
 **Chain.** A request and everything that comes from it. Limits and escalation points pause the affected chain, not the
 whole change; only a used-up budget pauses all new runs of the change. (D35, D37)
@@ -71,6 +72,9 @@ gate*. (D26)
 **Close gate.** The conditions for closing: every artifact accepted, none stale, every finding has a disposition, no
 open question, request or proposal, the change is not paused, and any change that has to close first is closed. (D26,
 D29, D89, D99)
+
+**Closer.** The person who closes a change because the settings name their role for it, or who stands in for that role.
+Contrast with *deputy*. (D26, D51)
 
 **Collecting branch.** The branch where current truth collects: `develop` (or `draft` in a documentation repository).
 `main` holds releases only. (D61, repo-defaults DEF-004)
@@ -100,14 +104,15 @@ each. A discipline with no person and no stand-in cannot accept anything. (D16)
 **Current truth.** The accepted state of all disciplines, in `current/` on the collecting branch. Not the same as
 *source of truth*, which is the whole medium. (D8)
 
-**Default.** The value or rule that holds as long as the customer sets nothing else. Each has a limit; all are listed in
-[DDR-016](../decisions/DDR-016-what-the-customer-decides.md). Not the same as the *baseline*, which nobody can loosen.
-(D97, D101 to D106)
+**Default.** The value or rule that holds as long as the customer sets nothing else. All are listed, with their limits,
+in [DDR-016](../decisions/DDR-016-what-the-customer-decides.md). Not the same as the *baseline*, which nobody can
+loosen. (D12, D26, D44, D49, D89, D97, D101 to D106)
 
 **Delta.** What a change adds, modifies or removes relative to its base, the version of current truth it started from.
 In git: the change branch's diff against the collecting branch. (D25, D65)
 
-**Deputy.** The person who takes over a change when its owner is absent, named when the change opens. (D89)
+**Deputy.** The person who steps in for a change when its owner is absent, named when the change opens. The owner stays
+the owner. Signs as deputy. (D51, D89)
 
 **Design decision record (DDR).** A record of a lasting choice about how Aidrid works. It is part of the concept and
 holds however Aidrid is built. Contrast with *architecture decision record*. "Design" means the design of Aidrid here,
@@ -175,7 +180,7 @@ systems through that the request names and the list in `.aidrid/` allows, and ad
 never sees. (D96)
 
 **Project configuration.** The folder `.aidrid/` in the product branches: all project-specific configuration of
-Aidrid, such as the coverage map, team policies, disciplines in use, autonomy and budget defaults, additional
+Aidrid, such as the coverage map, team policies, disciplines in use, minimum autonomy modes, default budget, additional
 escalation points, the channels with their audiences, the AI services and external systems that may be used, and the
 list of security-relevant content. Read from `develop` only, so a change cannot loosen its own rules; holds no
 secrets. (D79)
@@ -234,8 +239,12 @@ running, but keeps the mark of its external origin. (D55, D71)
 
 **Shared medium.** The git repository that both spaces read and write; the source of truth. (D2, D5)
 
-**Signature.** A record that a named person, in a named role (holder, stand-in or owner), accepted an exact version.
-Authoritative in the repository, whatever the git host shows. (D46, D51, D63)
+**Settings approver.** A person who signs a change to the *project configuration*, which belongs to no discipline. For a
+new external system, sec signs as holder or stand-in. (D39, D51, D96)
+
+**Signature.** A record that a named person, in a named role (holder, stand-in, owner, *deputy*, *closer* or *settings
+approver*), accepted an exact version. Authoritative in the repository, whatever the git host shows.
+It counts only with a confirmation by the person that no agent can give. (D46, D51, D63, D108)
 
 **Snapshot.** A copy of an item from an external tool, captured into the repository at review, with link, tool version
 and hash. What is accepted is the snapshot. (D21, D22)

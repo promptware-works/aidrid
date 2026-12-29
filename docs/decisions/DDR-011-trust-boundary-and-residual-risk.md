@@ -40,9 +40,10 @@ a manipulated draft remains. It is named, limited and re-assessed.
 | D73 | Residual-risk signals are monitored as measures (concept section 2.17); they feed retrospectives, not gates |
 | D74 | The residual-risk statement is re-assessed after any incident, at each major version, and when scanning, models or runtime enforcement change |
 
-The maintainer accepted the statement on residual risk on 2026-12-28 and confirmed its rating for concept 2.1 on
-2026-12-29: medium for security-relevant work, low to low-medium elsewhere. The statement and the full rating are in
-section 2.18 of the concept. In D72, a withdrawn source counts as a changed input, so what was built on it becomes
+The maintainer accepted the statement on residual risk on 2026-12-28 and assessed it again on 2026-12-30. For what a
+draft says, the rating is medium for security-relevant work and low to low-medium elsewhere. For what a direct session,
+or a run that reads existing content, may do with its rights, it is medium to high. The statement and the full rating
+are in section 2.18 of the concept. In D72, a withdrawn source counts as a changed input, so what was built on it becomes
 stale (D20). In D57, v1 is SpecOrigin, the earlier framework.
 
 ## Options turned down
@@ -65,6 +66,8 @@ stale (D20). In D57, v1 is SpecOrigin, the earlier framework.
 ## Cost
 
 - The remaining risk is real: a person can sign a manipulated draft.
+- Injected text can also act, not only persuade: a direct session keeps the rights of the person (D87), and a run that
+  reads existing content is not narrowed (D98). D108 protects the signature, not secrets or other rights.
 - Clearing taint through a signature is Aidrid's own choice and, according to the survey, its main residual risk: a
   signed draft counts as internal, so runs that read it are no longer restricted. In the abstracts that the survey
   read, no other work does this.
@@ -86,3 +89,8 @@ stale (D20). In D57, v1 is SpecOrigin, the earlier framework.
 - [DDR-013](DDR-013-audiences-who-may-see-what.md): audiences, and the AI services, which are another
 - [DDR-008](DDR-008-owning-and-steering-a-change.md): escalation is judged outside the run (D59)
 - [DDR-017](DDR-017-how-people-work-with-aidrid.md): direct sessions (D87)
+
+## Amendments
+
+- **2026-12-30, rating of the residual risk:** a row is new for the actions of a direct session and of a run that reads
+  existing content, rated medium to high. The other ratings stay. D70 to D74 do not change. Decided by the maintainer.

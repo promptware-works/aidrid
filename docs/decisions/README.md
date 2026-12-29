@@ -18,7 +18,7 @@ three digits, such as `DDR-018-short-name.md`. How a decision is made is in [CON
 ## Design decision records
 
 They group the decisions of [concept 2.1](../concept/vision.md) by topic. The numbers D1 to D99 come from the concept
-and stay with their decision, because the other documents refer to them; D100 to D107 are new. To find one, search this
+and stay with their decision, because the other documents refer to them; D100 to D108 are new. To find one, search this
 folder for its number, for example `| D37 |`.
 
 The records form three clusters. **Business processes** are what people do and how, and what a customer may set.
@@ -30,13 +30,16 @@ other way round.
 [review](reviews/2026-12-29-ddr-001-to-015.md) and with the changes that it led to. On the same day the records were
 regrouped into the clusters: 15 decisions moved to another record, and D12, D26, D44, D49, D89 and D97 have a new text.
 The maintainer accepted the four records that hold those six decisions or are new (DDR-008, DDR-009, DDR-016 and
-DDR-017) the same day. If a record and the concept differ, the record wins.
+DDR-017) the same day. Later amendments are dated and stand at the end of a record.
+
+**If a record and the concept differ,** the record wins until the maintainer decides. Report the difference, do not
+correct it silently: the record may be the one that is wrong.
 
 ### Business processes: what people do and what a customer may set
 
 | Record | Topic | Decisions | Status |
 | --- | --- | --- | --- |
-| [DDR-003](DDR-003-independent-review-a-human-signs.md) | Independent review, a human signs | D4, D7, D13 to D16, D18, D19, D38, D46, D51 and D91 | Accepted |
+| [DDR-003](DDR-003-independent-review-a-human-signs.md) | Independent review, a human signs | D4, D7, D13 to D16, D18, D19, D38, D46, D51, D91 and D108 | Accepted |
 | [DDR-008](DDR-008-owning-and-steering-a-change.md) | Owning and steering a change | D12, D26, D32, D34, D35, D37, D59, D88 and D89 | Accepted |
 | [DDR-009](DDR-009-disciplines-coordinator-and-business-processes.md) | Disciplines, coordinator and business processes | D40, D68, D77 and D97 | Accepted |
 | [DDR-016](DDR-016-what-the-customer-decides.md) | What the customer decides | D39, D98 and D100 to D107 | Accepted |

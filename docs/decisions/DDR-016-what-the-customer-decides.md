@@ -19,22 +19,22 @@ see in one place what they may change, how far, and who has to agree. It must al
 
 ## Decision
 
-Aidrid brings a default for its business rules and values, and the customer may change it in `.aidrid/` within a limit.
-Below that is the **baseline**, which can only be tightened. The settings change like everything else, through a change,
-and the ones that decide who may do or see what need two signatures.
+Aidrid brings a default for its business rules and values, and the customer may change it in `.aidrid/` within a
+limit. The limits are fixed. So is the **baseline**, which can only be tightened. The settings change like everything
+else, through a change, and the ones that decide who may do or see what need two signatures.
 
 | # | Decision |
 | --- | --- |
-| D39 | The project configuration in `.aidrid/` changes only through a change. Its governance parts (coverage map, review rules, minimum autonomy modes, escalation points, lists of channels, AI services, external systems and security-relevant content) need two human signatures, one in a solo team: one from a person who may merge into the collecting branch, the other from any other person in the coverage map. The other settings need one. Loosening notifies every human; the first version is approved by whoever may merge into the collecting branch |
+| D39 | The project configuration in `.aidrid/` changes only through a change. Its governance parts (coverage map, review rules, minimum autonomy modes, escalation points, lists of channels, AI services, external systems and security-relevant content) need two human signatures, one in a solo team: one from a person who may merge into the collecting branch, the other from any other person in the coverage map. The other settings need one, from a person who may merge into the collecting branch. Loosening notifies every human; the first version is approved by whoever may merge into the collecting branch |
 | D98 | A project is connected by a change request that adds `.aidrid/`, approved by whoever may merge into the collecting branch; existing content is scanned and marked `inherited`: valid as an input, trust level internal, never reviewed; what the scan blocks is quarantined |
-| D100 | The baseline of the business processes: review and signing (D7, D13 to D15, D18, D46), the two signatures for governance settings (D39), the baseline escalation points (D35), the rules on security (D70, D93), one owner per change (D32), the close gate (D26), and that silence is never an answer (D88). The customer may tighten these rules, never loosen them |
+| D100 | The baseline of the business processes: review and signing (D7, D13 to D15, D18, D46, D108), the two signatures for governance settings (D39), the baseline escalation points (D35), the rules on security (D70, D93), one owner per change (D32), the close gate (D26), and that silence is never an answer (D88). The customer may tighten these rules, never loosen them |
 | D101 | Default waiting times for a blocking question: a reminder after one working day, the stand-in after two, the change owner after three |
 | D102 | Default limits: ten agent requests in a chain, three rounds between two disciplines, a notice to the owner at 80 percent of the budget |
 | D103 | Default: a run proposes at most three new changes |
 | D104 | Default: a conversation ends 30 minutes after its last message |
 | D105 | Default: the role pm steps in for an absent owner without a deputy, and covers the coordinator across changes |
 | D106 | Default: one person may confirm several "still holds" in one go, each with its own record |
-| D107 | Settings that say who may open, close or pause a change, who steps in for an owner or across changes, and who belongs to *restricted*, count as governance parts (D39), because they decide who may act or see |
+| D107 | Settings that say who may open, close or pause a change, who steps in for an owner or across changes, who belongs to *restricted*, and which channel identity belongs to which team member, count as governance parts (D39), because they decide who may act or see |
 
 ### What the customer may set
 
@@ -45,7 +45,7 @@ and the ones that decide who may do or see what need two signatures.
 | --- | --- | --- | --- | --- |
 | **Roles and disciplines** | | | | |
 | holder and stand-in of each discipline | none, the customer names them | at most one of each; without either, the discipline accepts nothing | two | D16 |
-| disciplines in use | the seven and the coordinator | each needs an AI counterpart and an entry in the coverage map | two | D40 |
+| disciplines in use | the seven and the coordinator | each needs an AI counterpart and an entry in the coverage map; sec and the coordinator always stay | two | D40 |
 | who steps in for an owner without a deputy | pm | a person | two | D89, D105 |
 | who decides across changes | pm | a person | two | D77, D105 |
 | **Review** | | | | |
@@ -56,11 +56,12 @@ and the ones that decide who may do or see what need two signatures.
 | signed commits | not required | only stricter | two | D24, D66 |
 | **Owning and steering a change** | | | | |
 | who may open a change | any human role | a person; agents only propose | two | D12 |
-| who closes it | the owner | a person, and only after the close gate | two | D26 |
+| who closes it | the owner | a person, and only after the close gate; if the named role is absent, its stand-in | two | D26 |
 | who may pause it | any team member | the owner always can; only the owner, or whoever steps in, resumes | two | D89 |
 | minimum autonomy mode per discipline | none, so `auto` is possible | only stricter | two | D34 |
 | additional escalation points | none | those of the baseline stay | two | D35 |
-| budget of a change | no value yet (concept OP5) | reserved before each run | one | D37 |
+| default budget of a change; its owner sets the actual one | no value yet (concept OP5) | reserved before each run | one | D37 |
+| team budget for conversations without a change | no value yet (concept OP5) | reserved before each run | one | D37, D85 |
 | chain, rounds, early notice | ten, three, 80 percent | chain and rounds always have a limit | one | D37, D102 |
 | waiting times | one, two, three working days | silence is never an answer | one | D88, D101 |
 | proposals for new changes per run | three | always a limit | one | D90, D103 |
@@ -72,6 +73,7 @@ and the ones that decide who may do or see what need two signatures.
 | end of a conversation | 30 minutes without a message | it also ends when its budget is used up | one | D85, D104 |
 | **Who may see what** | | | | |
 | channels and their audience | a channel without an audience counts as public | only a person widens an audience | two | D76, D92 |
+| which channel identity belongs to which team member | none, the customer names them | the link is authenticated, never a display name | two | D107 |
 | replies in a public channel without a release | not permitted | never when an outsider has written in the thread | two | D94 |
 | persons in *restricted* | none, the customer names them | whoever signs in a restricted change must be one of them | two | D92, D93, D107 |
 | AI services and their audience | none for team or restricted content | the dispatcher enforces it for runs | two | D95 |
@@ -79,7 +81,6 @@ and the ones that decide who may do or see what need two signatures.
 | list of security-relevant content | no value yet | nobody can remove a mark that the list set | two | D70 |
 | **Repositories** | | | | |
 | a separate repository for records | no | records never reach the product | one | D83 |
-| order of closing with several repositories | none, the customer declares it | records come last | one | D84 |
 
 Two things are up to the customer but are not settings: how the coordinator works, which its skills decide (D77), and
 when and how a weakness is published (D93). The values of the platform, such as the limit of three attempts (D81), are
@@ -121,3 +122,15 @@ not the customer's; they are in the control repository.
 - [DDR-009](DDR-009-disciplines-coordinator-and-business-processes.md): what a business process is (D97)
 - [DDR-013](DDR-013-audiences-who-may-see-what.md): a public project can be connected only with a restricted
   repository
+
+## Amendments
+
+- **2026-12-30, D100:** the baseline also holds D108, the confirmation of a signature that no agent can give (DDR-003).
+  Decided by the maintainer.
+- **2026-12-30, D39:** says who gives the single signature: a person who may merge into the collecting branch.
+  Decided by the maintainer.
+- **2026-12-30, D107:** the link between a channel identity and a team member needs two signatures. With one, somebody
+  could link their own account to a colleague and answer or confirm in their name. Decided by the maintainer.
+- **2026-12-30, table:** sec and the coordinator cannot be taken out of use, because D35, D70, D77 and D93 depend on them.
+  The team budget is added. The order of closing is removed, because each change declares its own (D84).
+  Decided by the maintainer.

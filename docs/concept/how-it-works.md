@@ -24,7 +24,7 @@ what agents and the system do (D97).
 | --- | --- | --- |
 | Who acts | people | agents, dispatcher, gateway, tooling |
 | For example | open a change, review and sign, close a change | hand out a run, mark as stale, recover a lost run |
-| Same for every customer? | Aidrid brings a default; the customer may change it, down to the baseline | yes, except for the values that the customer sets |
+| Same for every customer? | Aidrid brings a default; the customer may change it within a limit, down to the baseline | yes, except for the values that the customer sets |
 | Changed by | the customer, with settings in `.aidrid/` and the skills of the disciplines | a new version of Aidrid |
 
 All settings, with their defaults and limits, are in
@@ -169,8 +169,8 @@ which thread, and whether it is a fixed command. The agent that is addressed wor
 | Message | Handled by |
 | --- | --- |
 | Fixed command | the gateway, mechanically |
-| Free text addressed to Aidrid, in the thread of a change and a discipline | a conversation with that discipline |
-| Free text addressed to Aidrid, in the thread of a question | the gateway asks "Is this your answer?" (HUC-04); if not, a conversation with the discipline that asked |
+| Free text addressed to Aidrid, in the thread of a discipline in a change | a conversation with that discipline |
+| The same, while a question to this person is open there | the gateway asks "Is this your answer?", and if several are open, to which one (HUC-04); if it is none, a conversation with the discipline that asked |
 | Free text addressed to Aidrid, anywhere else | a conversation with the coordinator |
 | Not addressed to Aidrid | nobody; it stays in the chat (D30) |
 
@@ -264,7 +264,7 @@ a channel must be translated into the medium.
 
 - **Channel.** In a discipline's thread the change is known. Anywhere else the person talks to the coordinator, without
   a change; the outcome attaches to a change, proposes one or goes to `records/unassigned`. The cost of such a
-  conversation counts towards a team budget, not towards a change.
+  conversation counts towards a team budget (DDR-016), not towards a change.
 - **Direct session.** On a working branch the change is known. Without one, the person can explore freely. A draft
   always belongs to a change, so before the first draft is committed the person picks a change or opens one, which the
   IDE allows (D12, concept section 2.14). A request without a change goes to `records/unassigned`.
@@ -290,7 +290,7 @@ a channel must be translated into the medium.
 - Which tools and models may be used for it, because content leaves through them: section 6.
 - The session records the external content that it opens, such as a customer's ticket. The draft is then tainted like
   any other (D54, D70). The session itself keeps the rights of the person; this is part of the residual risk (concept
-  section 2.18).
+  section 2.18). It cannot sign: that needs a confirmation that no agent can give (D108).
 
 **How a direct session starts, and how it relates to a change.**
 
@@ -342,8 +342,8 @@ conversation can follow from the record.
 | the result of a request made in a channel | completion of the request | the thread the request came from | – |
 | a reply in an open conversation | none | the same thread, at once | goes on writing |
 
-- **Delivery.** The record names a discipline or a person. The gateway posts it in the channel of the change, in a
-  thread of its own, and names the person. Without a change it sends a direct message.
+- **Delivery.** The record names a discipline or a person. The gateway posts it in the thread of the
+  discipline in this change (D85) and names the person. Without a change it sends a direct message.
 - **From a record to a conversation.** The person replies in that thread with free text. If it is not an answer, a new
   run of the discipline opens. It reads the record and the draft it belongs to, because the run that wrote it has
   ended.
@@ -467,7 +467,8 @@ Figure 7: HUC-05, review and sign a draft.
    signs, or the person who signs also asked for the draft (see below), an isolated review by an agent runs first
    (D38).
 2. The person sees the delta, its inputs and the findings, for one exact version (D10, D25).
-3. They sign, ask for changes, which becomes a request to the discipline, or edit the draft themselves.
+3. They sign, ask for changes, which becomes a request to the discipline, or edit the draft themselves. A signature
+   needs a confirmation by the person that no agent can give, for example with a hardware key (D108).
 4. Signing writes the signature record and merges into the change branch with a `Reviewed-by:` trailer. If the merge
    would bring in anything that the signature does not name, such as another draft on the same branch, it is refused
    (D63).
@@ -574,7 +575,8 @@ section 8.
    disposition, no open question, request or proposal, the change not paused (D26), and an order between changes kept
    (SUC-04).
 2. The owner, or the role that the customer names for it (D26), closes it on a surface that shows the exact version,
-   not in chat.
+   not in chat. The signature says in which role: owner, deputy or closer (D51). If the named role is absent, its
+   stand-in closes, as closer.
 3. The tooling merges the product work, in each member repository in the declared order, and the records last (D84).
 4. The gateway reports the result in the ticket. If the close stops halfway, the owner sees it as partly closed and can
    resume it.
@@ -667,7 +669,7 @@ An agent reviews a draft and writes findings. It never alters the draft and neve
 | --- | --- | --- |
 | a person wrote the draft for a discipline that they hold or stand in for (D15) | agent of the same discipline | the author |
 | any other person wrote it (D15) | agent of the same discipline, then the holder or stand-in | the holder or stand-in |
-| an agent wrote it, and the discipline has no holder (D14) | another instance of the same discipline | the stand-in |
+| an agent wrote it, and the holder is missing or absent (D14, D16) | another instance of the same discipline | the stand-in |
 | a draft with external content touches security (D70) | agent of sec, in addition | in addition the holder of sec, or the stand-in |
 | an agent wrote it, and the holder asked for it (HUC-05) | another instance of the same discipline | the holder |
 | an agent wrote it, and an agent or another person asked for it | none; the holder reviews | the holder |
@@ -830,6 +832,8 @@ says "a person must look at this" (D35, D37).
 | a change of scope | the chain | owner: proposal | it is confirmed or declined |
 | two disciplines contradict each other | the chain | owner: blocking question | it is answered |
 | an answer needs a person's judgment | the chain | holder of the discipline: blocking question | it is answered |
+
+Where a discipline has no holder, its stand-in takes the holder's place, also for sec (D35).
 
 ![Figure 10b: SUC-02, only the affected chain pauses](figures/concept-10b-suc-02-chain.png)
 

@@ -25,11 +25,11 @@ and **review** by a human is the point where anything becomes truth.
 
 **Business processes and technical processes.** Business processes are what people do and how they do it, such as
 opening a change, reviewing and signing. Aidrid brings a default for each value and rule, and the customer may change
-it through the settings in `.aidrid/` and the skills of the disciplines. Only the **baseline** is fixed: it can be
-tightened, never loosened (D100). Technical processes are what agents and the system do; they are the same for every
-customer, except for the values that the customer sets (D97). A customer's own processes, for example an intake or a
-security approval, are built from both and add no mechanism. What a customer may set, with defaults and limits, is in
-[DDR-016](../decisions/DDR-016-what-the-customer-decides.md).
+it through the settings in `.aidrid/` and the skills of the disciplines. Fixed are only the limits of these settings
+and the **baseline**, which can be tightened, never loosened (D97, D100). Technical processes are what agents and the
+system do; they are the same for every customer, except for the values that the customer sets (D97). A customer's own
+processes, for example an intake or a security approval, are built from both and add no mechanism. What a customer may
+set, with defaults and limits, is in [DDR-016](../decisions/DDR-016-what-the-customer-decides.md).
 
 **How Aidrid differs from its neighbours.** [AI-DLC](https://github.com/awslabs/aidlc-workflows) also has agents per
 discipline, human approval gates and a deterministic engine. There a sequence of stages drives the work; in Aidrid the
@@ -145,7 +145,7 @@ a human approves the plan first depends on the change's autonomy mode (D34).
   for Aidrid; the customer may restrict who (D12). An AI agent can propose one, for example when the sec agent finds a
   vulnerability, and a human confirms it. A proposal is an interaction record.
 - **A run on a request does only what the request asks.** What it notices beside it, it reports as an escalation, a
-  request, a proposal or a line in its result. It may propose only a few new changes (starting value three). It writes
+  request, a proposal or a line in its result. It may propose only a few new changes (default three, D103). It writes
   on the branch of its attempt and its records, and nothing else.
 - **Every run on a request ends with one of four outcomes:** *done*, *waits* (for a person, a discipline or an external
   system), *unfinished* (its own budget is used up) or *declined*. The outcome is a field, because the dispatcher reads
@@ -273,7 +273,8 @@ current/uxui/login-flow/          (on change/CH-042, after review)
   closes. `current/` never holds half a feature. With several repositories this holds for each repository; in between,
   the change shows as partly closed (section 2.16). By default the change's owner (D32) closes it; the customer may
   name another role, but it is always a person (D26). Closing is consent-gated, like v1's promote. If the owner is
-  absent, a deputy named at the opening steps in, or a role named in the settings takes over (D89).
+  absent, a deputy named at the opening steps in, or a role named in the settings takes over (D89). If a role that the
+  customer named to close is absent, its stand-in closes, not the owner.
 - **Closing has a gate.** A change can close only when every artifact is accepted (D7), none is stale (D20), every
   finding has a disposition (D18), no question, request or proposal is unresolved (D29), it is not paused (D89), and
   every change that must close before it is closed (D99).
@@ -414,7 +415,7 @@ How other decisions map onto these kinds:
   catches it before anything becomes truth.
 - **Bounds stop runaway chains.** Each change has a budget that the owner sets and can raise. The dispatcher sets the
   budget of a run aside before the run starts, so the change cannot be overspent. A chain of agent-triggered runs is
-  capped in length, and the rounds between two disciplines are limited (starting values ten and three). Going back from
+  capped in length, and the rounds between two disciplines are limited (defaults ten and three, D102). Going back from
   a question to its asker is no cycle. Hitting a bound pauses the chain and sends a notice to the owner; a used-up
   budget pauses all new runs of the change. Nothing stops silently.
 
@@ -444,9 +445,10 @@ CH-042 (mode: auto)
   security-relevant content (D70) live in `.aidrid/`. They change like any other truth, through a change, but need two
   human signatures: one from a person who may merge into the collecting branch, the other from any other person in the
   coverage map. A team with only one human signs alone. The other settings in `.aidrid/`, such as budgets and waiting
-  times, need one signature, because they change often and do not decide who signs. Settings that say who may open,
-  close or pause a change, who steps in for an owner or across changes, and who belongs to *restricted* need two as
-  well (D107). A change that loosens a policy (while staying above the baseline) also sends a notice to every human in
+  times, need one signature, from a person who may merge into the collecting branch, because they change often and do
+  not decide who signs. Settings that say who may open, close or pause a change, who steps in for an owner or across
+  changes, who belongs to *restricted*, and which channel identity belongs to which team member need two as well
+  (D107). A change that loosens a policy (while staying above the baseline) also sends a notice to every human in
   the team. The first version is an exception, because no coverage map exists yet: whoever may merge into the
   collecting branch on the git host approves it.
 
@@ -492,7 +494,7 @@ never open git. The design rests on one principle: **one medium, many surfaces.*
   | Write a draft | yes (files in the repo) | yes (prose; external tools via snapshot, D21) | no |
   | Answer a question, handle a request | yes | yes | yes, recorded after confirmation (D30) |
   | Confirm a proposal or decision, acknowledge a notice, approve a run plan | yes | yes | yes, when the full content fits in the message; otherwise a link |
-  | Sign a review | yes | yes | no, a link |
+  | Sign a review | yes, with a confirmation outside the session (D108) | yes | no, a link |
   | Pause a change | yes | yes | yes |
   | Open, resume, close or abandon a change, set its mode or owner; replace, take over or withdraw a request; change governance | yes | yes | no, a link; opening is possible only as a proposal |
 
@@ -526,7 +528,8 @@ never open git. The design rests on one principle: **one medium, many surfaces.*
   agent identity.
 - **Sign where you can see.** Signing a review, closing a change and changing governance are allowed only on a surface
   that shows the exact version being signed. Chat can link to that view but cannot sign. A signature is bound to the
-  version hash on screen (D10).
+  version hash on screen (D10). It counts only with a confirmation by the person that no agent can give, not even in a
+  direct session (D108).
 - **The review screen shows what the decision needs.** In this order: the delta, not the whole artifact (D25); its
   inputs and whether each is accepted (D17); the AI findings with disposition controls (D18); why it is stale, if it is
   (D20); its provenance, meaning the run, commit or snapshot (D21–D24). An AI-prepared summary sits on top; the delta
@@ -544,8 +547,8 @@ never open git. The design rests on one principle: **one medium, many surfaces.*
   uses that discipline's skills in a direct session. It never signs and never answers on a person's behalf without
   their confirmation.
 - **One person, several roles.** A person may hold several roles, and in a solo team holds all of them. Surfaces know
-  a person's roles from the coverage map (D16). Every signature records the role it was given in: holder, stand-in or
-  owner.
+  a person's roles from the coverage map (D16). Every signature records the role it was given in: holder, stand-in,
+  owner, deputy, closer or settings approver (D51).
 - **Phasing.** First, the assistant in IDE/CLI (extending v1) plus chat notifications. Meanwhile the git host's web UI
   (rendered markdown, comments) serves as an interim web view. A dedicated web view comes after.
 
@@ -707,12 +710,23 @@ D70–D74.*
 systems (D96). The rating and the statement stay, because such a run can send out only what that system may see
 anyway.*
 
+*Re-assessed by the maintainer on 2026-12-30 for two parts that were named the day before: existing content (D98) and
+direct sessions (D87). The rating of drafts stays. A row for actions, a control (D108) and a sentence in the statement
+are new.*
+
 **The risk.** Content from outside the team, such as a customer ticket, a chat excerpt, a design comment or a
 third-party document, can carry injected instructions or deliberately misleading material. The trust boundary (section
 2.15) stops such content from granting authority, reaching secrets, or writing outside the medium. It cannot stop the
 content from shaping **what a draft says**. Examples: a security requirement subtly weakened, a vulnerable code pattern
 introduced, an architecture decision steered, a false fact planted in a summary. If a human signs such a draft, it
 becomes accepted truth, and by D55 its taint is cleared.
+
+**A second kind of harm: injected text can act, not only persuade.** Two cases are outside the narrowed capabilities:
+
+- **A direct session** keeps the rights of the person, with their secrets and network access, also after it has opened
+  external content (D87). Its draft is tainted, but the session itself is not narrowed.
+- **Existing content** is only scanned when a project is connected, and then counts as internal (D98). A scan can miss
+  injected text in new wording. Runs that read it keep their capabilities, and D70 does not apply to it.
 
 **Why it cannot be removed.** The AI layer's job is to read outside input and act on its meaning; content that has an
 effect cannot be stripped of meaning without stripping its usefulness. Injection scanning is pattern-based and favours
@@ -755,33 +769,32 @@ especially in large deltas. AI summaries meant to help reviewers can themselves 
    signals feed retrospectives; they are not gates.
 5. **The statement is re-assessed (D74)** after any incident and at each major Aidrid version, and whenever the
    scanner, the models or the runtime enforcement (OP11) change materially.
+6. **No agent can give a signature (D108).** A signature, also one that closes a change or approves settings, needs a
+   confirmation by the person that a direct session cannot give, for example with a hardware key or a separate sign-in
+   in the web view. This is part of the **baseline**. It protects the signature, not secrets or other rights.
 
-**Residual rating after these controls.**
+**Residual rating after these controls.** These are judgments, not measurements. They assume that the controls are
+enforced, which is still open (OP11).
 
 | Area | Likelihood | Impact | Residual |
 | --- | --- | --- | --- |
-| Security-relevant artifacts and code | low (D70 adds an expert second look) | high | **medium**: accepted, with D70–D73 |
+| Security-relevant artifacts and code | low (D70 adds an expert second look); low to medium for existing content, where D70 does not apply | high | **medium**: accepted, with D70–D73 |
 | Architecture and requirements | low to medium | medium | **low to medium**: accepted |
 | Other artifacts (uxui, qa, pm, documentation) | medium | low | **low**: accepted |
+| Actions of a direct session, or of a run that reads existing content | medium for a session, low for a run | high | **medium to high**: accepted, with D108 |
 
 **Statement for acceptance.**
 
-*Amended on 2026-12-29 with the acceptance of the decision records. The maintainer decided to name two more parts of
-the risk; the rating above was not assessed again for them:*
-
-- **Existing content** is only scanned when a project is connected, and then counts as internal (D98). A scan can miss
-  injected text in new wording.
-- **A direct session** keeps the rights of the person, with their secrets and network access, also after it has opened
-  external content (D87). Its draft is tainted, but the session itself is not narrowed.
-
 > Aidrid accepts that content from outside the team can influence what AI drafts say, and that a human reviewer may
-> sign such a draft. This risk cannot be eliminated without giving up the AI layer's ability to work from outside
-> input. It is limited by the trust boundary (D53–D60), by human review of every accepted change (D13), and by the
-> additional controls D70–D74. The residual risk is rated medium for security-relevant work and low to low-medium
-> elsewhere. It is re-assessed after any incident, at each major version, and when scanning, models or runtime
+> sign such a draft. It also accepts that injected text can misuse the rights of a direct session, or of a run that reads
+> existing content. These risks cannot be eliminated without giving up the AI layer's ability to work from outside
+> input. They are limited by the trust boundary (D53–D60), by human review of every accepted change (D13), and by the
+> additional controls D70–D74 and D108. For drafts, the residual risk is rated medium for security-relevant work and low
+> to low-medium elsewhere. For the actions of a direct session, or of a run that reads existing content, it is rated
+> medium to high. The statement is re-assessed after any incident, at each major version, and when scanning, models or runtime
 > enforcement change.
 >
-> Accepted by: the maintainer, 2026-12-28
+> Accepted by: the maintainer, 2026-12-28; in this version 2026-12-30
 
 ### 2.19 Alignment with repo-defaults
 
@@ -859,11 +872,11 @@ something, so it has an audience, and its answer is external content.
 
 The decisions of concept 2.1 are in the [design decision records](../decisions/README.md), grouped by topic, with the
 reasons, the options turned down and the cost. The numbers D1 to D99 stay, because all documents refer to them; D100 to
-D107 are new. The records form three clusters:
+D108 are new. The records form three clusters:
 
 | Cluster | Record | Decisions |
 | --- | --- | --- |
-| Business processes | [DDR-003: Independent review, a human signs](../decisions/DDR-003-independent-review-a-human-signs.md) | D4, D7, D13, D14, D15, D16, D18, D19, D38, D46, D51, D91 |
+| Business processes | [DDR-003: Independent review, a human signs](../decisions/DDR-003-independent-review-a-human-signs.md) | D4, D7, D13, D14, D15, D16, D18, D19, D38, D46, D51, D91, D108 |
 | Business processes | [DDR-008: Owning and steering a change](../decisions/DDR-008-owning-and-steering-a-change.md) | D12, D26, D32, D34, D35, D37, D59, D88, D89 |
 | Business processes | [DDR-009: Disciplines, coordinator and business processes](../decisions/DDR-009-disciplines-coordinator-and-business-processes.md) | D40, D68, D77, D97 |
 | Business processes | [DDR-016: What the customer decides](../decisions/DDR-016-what-the-customer-decides.md) | D39, D98, D100, D101, D102, D103, D104, D105, D106, D107 |
@@ -891,6 +904,18 @@ new; the maintainer accepted the records that hold them, DDR-008, DDR-009, DDR-0
   defaults that a customer may change within a limit; before, they were fixed.
 - **D100 to D107** are new: the baseline in one place, the starting values as defaults, and which further settings need
   two signatures.
+
+**Amended on 2026-12-30.** The records hold the dated amendments.
+
+- **D51:** a signature can also record the roles *deputy*, *closer* and *settings approver*.
+- **D26:** if the settings name a role to close and it is absent, its stand-in closes.
+- **D39:** the single signature for the other settings comes from a person who may merge into the collecting branch.
+- **D97:** the limits in DDR-016 are fixed too, not only the baseline.
+- **D107:** the link between a channel identity and a team member needs two signatures.
+- **DDR-016, table:** sec and the coordinator always stay in use; the team budget is added; the order of closing is
+  removed, because each change declares its own.
+- **D108** is new, and D100 names it: a signature needs a confirmation that no agent can give.
+- **Section 2.18:** the residual risk was assessed again, with a new row for actions.
 
 **Changed with the acceptance on 2026-12-29.** These decisions are not the same as in the version of 2.1 that was
 accepted earlier that day. The [review of the records](../decisions/reviews/2026-12-29-ddr-001-to-015.md) says why.
@@ -939,9 +964,9 @@ internal records.
 
 | # | Point | Status |
 | --- | --- | --- |
-| OP5 | Concrete values: budgets, severity thresholds, drift-check schedule. Defaults exist for the chain cap, rounds and waiting times (D101 to D106) and a starting value for attempts; they are not based on evidence, and use will calibrate them | deferred to implementation |
+| OP5 | Concrete values: budgets of a change and of the team, severity thresholds, drift-check schedule, starting list of security-relevant content (D70). Defaults exist for the chain cap, rounds and waiting times (D101 to D106) and a starting value for attempts; they are not based on evidence, and use will calibrate them | deferred to implementation |
 | OP7 | Decision records | closed on 2026-12-29: the maintainer accepted [DDR-001 to DDR-015](../decisions/README.md); they replace the table in section 3. Regrouped the same day, with DDR-016 and DDR-017 as new records, accepted too |
-| OP11 | Enforcing narrowed capabilities. D56 and D96 need real enforcement per runtime (tool grants, sandboxing, egress control, outbound proxy) and, with D64, branch protection per git host. Instructions to an agent are not enough, because injection can defeat them. | open: implementation design |
+| OP11 | Enforcing narrowed capabilities. D56 and D96 need real enforcement per runtime (tool grants, sandboxing, egress control, outbound proxy) and, with D64, branch protection per git host. D108 needs a confirmation that a direct session cannot give. Instructions to an agent are not enough, because injection can defeat them. | open: implementation design |
 | OP12 | Saving intermediate states of long runs, so that a lost run does not start from the beginning (D81) | open: implementation design |
 | OP15 | How the restricted repository of a public project (D93) goes together with several member repositories (D84) | open |
 | OP16 | Two questions in git: how a review merge brings in only what was signed, although a working branch can hold several drafts (D61, D63), and how content is removed from a record, although git keeps old versions (D83) | open: later architecture decisions |

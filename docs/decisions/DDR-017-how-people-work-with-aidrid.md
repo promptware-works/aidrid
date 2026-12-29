@@ -54,7 +54,8 @@ Where a decision says "by default", the customer may change it within the limit 
   it.
 - Someone has to confirm the outcome of a conversation. If nobody does, it is not recorded.
 - The team does not see a direct session, and the provider map and the budget of the change do not apply to it. It
-  keeps the rights of the person, also after it has opened external content (concept section 2.18).
+  keeps the rights of the person, also after it has opened external content (concept section 2.18). Only a signature is
+  out of its reach (D108, DDR-003).
 - In chat nobody can sign, resume, close or abandon a change, set its mode or owner, replace, take over or withdraw a
   request, or change governance; there is only a link. A new change can only be proposed.
 - If a customer pushes more than the default, people may stop reading what is pushed.
