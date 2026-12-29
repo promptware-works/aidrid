@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# Closing and concurrent changes
+# DDR-005: Closing and concurrent changes
 
 Covers D25 to D28, D41, D65 and D99 of [concept 2.1](../concept/vision.md).
 
@@ -60,4 +60,4 @@ reported early but stop nothing.
 
 - [Concept](../concept/vision.md), section 2.9
 - [How it works](../concept/how-it-works.md): HUC-07 and SUC-04
-- [ADR 0012](0012-branches-records-and-repositories-in-git.md): closing in several repositories
+- [DDR-012](DDR-012-branches-records-and-repositories-in-git.md): closing in several repositories

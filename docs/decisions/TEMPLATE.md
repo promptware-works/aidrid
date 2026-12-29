@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# <Short name of the decision>
+# <DDR or ADR>-<number>: <short name of the decision>
 
 ## Problem
 

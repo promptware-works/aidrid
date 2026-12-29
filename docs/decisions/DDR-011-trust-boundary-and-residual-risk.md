@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# Trust boundary and residual risk
+# DDR-011: Trust boundary and residual risk
 
 Covers D53 to D58, D60 and D70 to D74 of [concept 2.1](../concept/vision.md).
 
@@ -72,5 +72,5 @@ stale itself stays calculated (D20).
 
 - [Concept](../concept/vision.md), sections 2.15 and 2.18
 - [Design principles](../concept/design-principles.md) 6 and 10
-- [ADR 0003](0003-independent-review-a-human-signs.md): the review on which this rests
-- [ADR 0014](0014-external-systems-during-a-run.md): the one way out for a tainted run
+- [DDR-003](DDR-003-independent-review-a-human-signs.md): the review on which this rests
+- [DDR-014](DDR-014-external-systems-during-a-run.md): the one way out for a tainted run

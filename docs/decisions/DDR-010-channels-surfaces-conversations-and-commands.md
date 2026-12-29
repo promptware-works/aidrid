@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# Channels, surfaces, conversations and commands
+# DDR-010: Channels, surfaces, conversations and commands
 
 Covers D43 to D45, D47, D49, D50, D52, D76 and D85 to D87 of [concept 2.1](../concept/vision.md).
 
@@ -70,4 +70,4 @@ does. Seven fixed **commands** operate the system. An agent starts contact only 
 
 - [Concept](../concept/vision.md), sections 2.1 and 2.14
 - [How it works](../concept/how-it-works.md): section 2, HUC-02 and HUC-03
-- [ADR 0013](0013-audiences-who-may-see-what.md): what an agent may say in a public channel
+- [DDR-013](DDR-013-audiences-who-may-see-what.md): what an agent may say in a public channel
