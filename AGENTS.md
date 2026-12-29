@@ -2,6 +2,12 @@
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) first. It applies to you as it does to people.
 
+## Where things are
+
+- [docs/concept/README.md](docs/concept/README.md) says which document answers what, and which one wins if they differ.
+- Use the words of the [glossary](docs/concept/glossary.md): one term, one meaning. Add a new term there first.
+- Figures: edit the `.drawio` file, then export the page again ([how](docs/concept/figures/README.md)).
+
 ## Before you change something
 
 - Work goes to the branch `develop`, never to `main`. Name a work branch `type/description`, such as
