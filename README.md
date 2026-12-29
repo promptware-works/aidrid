@@ -13,7 +13,7 @@ are added, this section names their folders, where the promptware rules of repo-
 
 ## How this repository works
 
-It follows [repo-defaults](https://github.com/promptware-works/repo-defaults), release v0.4.0, with no exceptions
+It follows [repo-defaults](https://github.com/promptware-works/repo-defaults), release v0.6.0, with no exceptions
 ([repo-defaults.toml](repo-defaults.toml)). Work collects on `develop`; `main` holds released content only. See
 [CONTRIBUTING.md](CONTRIBUTING.md), and [AGENTS.md](AGENTS.md) for AI agents. Decisions are recorded in
 [docs/adr](docs/adr/).
