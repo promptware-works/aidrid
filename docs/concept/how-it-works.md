@@ -170,9 +170,12 @@ which thread, and whether it is a fixed command. The agent that is addressed wor
 | --- | --- |
 | Fixed command | the gateway, mechanically |
 | Free text addressed to Aidrid, in the thread of a discipline in a change | a conversation with that discipline |
-| The same, while a question to this person is open there | the gateway asks "Is this your answer?", and if several are open, to which one (HUC-04); if it is none, a conversation with the discipline that asked |
+| The same, while a question that this person may answer is open there | the gateway asks "Is this your answer?", and if several are open, to which one (HUC-04); if it is none, a conversation with the discipline that asked |
 | Free text addressed to Aidrid, anywhere else | a conversation with the coordinator |
 | Not addressed to Aidrid | nobody; it stays in the chat (D30) |
+
+Who may answer is in HUC-04: the holder, the stand-in once asked, or the person the question was reassigned to. For
+anyone else, also the change owner who was only told about it, free text there opens a conversation.
 
 Free text in a discipline's thread goes to that discipline without the coordinator.
 
