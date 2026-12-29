@@ -20,4 +20,4 @@ jobs:
         with:
           fetch-depth: 0          # the branch rules need the full history
           persist-credentials: false
-      - uses: promptware-works/repo-defaults@d9610ebfc233d7f69416f4201e7e066f4cbd07ec   # v0.4.0
+      - uses: promptware-works/repo-defaults@06cc462fcb55a0e60f8b2170a792aae0ee243c9b   # v0.6.0
