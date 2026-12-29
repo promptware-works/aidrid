@@ -60,7 +60,8 @@ channel carries conversation; it holds no truth. Each channel has an *audience*.
 the collecting branch. Only the change owner closes, and only after the *close gate*. (D26)
 
 **Close gate.** The conditions for closing: every artifact accepted, none stale, every finding has a disposition, no
-open question, request or proposal, and any change that has to close first is closed. (D26, D29, D99)
+open question, request or proposal, the change is not paused, and any change that has to close first is closed. (D26,
+D29, D89, D99)
 
 **Collecting branch.** The branch where current truth collects: `develop` (or `draft` in a documentation repository).
 `main` holds releases only. (D61, repo-defaults DEF-004)

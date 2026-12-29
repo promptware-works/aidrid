@@ -552,7 +552,8 @@ The states of a change while it closes are in the [implementation notes](../impl
 section 8.
 
 1. The inbox shows the owner whether the close gate is met: everything accepted, nothing stale, every finding with a
-   disposition, no open question, request or proposal (D26), and an order between changes kept (SUC-04).
+   disposition, no open question, request or proposal, the change not paused (D26), and an order between changes kept
+   (SUC-04).
 2. The owner closes it on a surface that shows the exact version, not in chat.
 3. The tooling merges the product work, in each member repository in the declared order, and the records last (D84).
 4. The gateway reports the result in the ticket. If the close stops halfway, the owner sees it as partly closed and can
