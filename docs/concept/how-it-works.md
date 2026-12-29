@@ -574,7 +574,8 @@ section 8.
    disposition, no open question, request or proposal, the change not paused (D26), and an order between changes kept
    (SUC-04).
 2. The owner, or the role that the customer names for it (D26), closes it on a surface that shows the exact version,
-   not in chat.
+   not in chat. The signature says in which role: owner, deputy or closer (D51). If the named role is absent, its
+   stand-in closes, as closer.
 3. The tooling merges the product work, in each member repository in the declared order, and the records last (D84).
 4. The gateway reports the result in the ticket. If the close stops halfway, the owner sees it as partly closed and can
    resume it.

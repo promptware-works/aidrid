@@ -51,7 +51,7 @@ of its holder or stand-in. This is part of the baseline too (D70, DDR-011).
 | D19 | D13 is a baseline; a team review policy may tighten it per discipline, for example to two persons as SLSA's two-party review needs, never loosen it |
 | D38 | Every discipline has a review capability; cross-review is an isolated run of the same discipline that sees only the draft, the request and the inputs; its findings go back to the discipline for one round of fixing before the person decides |
 | D46 | Sign where you can see: signing, closing and governance changes only on surfaces that show the exact version; the signature binds to that hash |
-| D51 | A person may hold several roles; surfaces take roles from the coverage map; every signature records its role (holder, stand-in, owner) |
+| D51 | A person may hold several roles; surfaces take roles from the coverage map; every signature records its role (holder, stand-in, owner, deputy, closer, settings approver) |
 | D91 | A person may sign a draft they asked for, after an isolated agent review; a team policy may switch this review off or demand a second person |
 
 ## Options turned down
@@ -72,6 +72,9 @@ of its holder or stand-in. This is part of the baseline too (D70, DDR-011).
   should not spend attention on what agents can settle. So there is one round of fixing first. Only a finding of high
   severity or relevant to security goes to a person first (D35, DDR-008).
 - **Signing in chat.** A chat message does not show the exact version that is signed.
+- **One role for everyone who signs in place of the owner,** such as "for the owner". It would hide what D51 is meant to
+  show: a deputy acts because someone is absent, a closer because the settings say so, and a settings approver does not
+  act for the owner at all.
 - **Every author signs their own draft,** as D15 said until 2026-12-29. Someone could then accept work in a discipline
   that they do not hold, past its holder.
 
@@ -98,3 +101,9 @@ of its holder or stand-in. This is part of the baseline too (D70, DDR-011).
   remains
 - [DDR-012](DDR-012-branches-records-and-repositories-in-git.md): how a review becomes a merge in git (D63)
 - [DDR-016](DDR-016-what-the-customer-decides.md): what a customer may set for reviews
+
+## Amendments
+
+- **2026-12-30, D51:** three roles added. *Deputy*: closes for an absent owner (D89). *Closer*: closes because the
+  settings name this role (D26). *Settings approver*: signs a change to `.aidrid/`, which belongs to no discipline
+  (D39). Until then a signature knew only holder, stand-in and owner. Decided by the maintainer.

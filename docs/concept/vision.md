@@ -273,7 +273,8 @@ current/uxui/login-flow/          (on change/CH-042, after review)
   closes. `current/` never holds half a feature. With several repositories this holds for each repository; in between,
   the change shows as partly closed (section 2.16). By default the change's owner (D32) closes it; the customer may
   name another role, but it is always a person (D26). Closing is consent-gated, like v1's promote. If the owner is
-  absent, a deputy named at the opening steps in, or a role named in the settings takes over (D89).
+  absent, a deputy named at the opening steps in, or a role named in the settings takes over (D89). If a role that the
+  customer named to close is absent, its stand-in closes, not the owner.
 - **Closing has a gate.** A change can close only when every artifact is accepted (D7), none is stale (D20), every
   finding has a disposition (D18), no question, request or proposal is unresolved (D29), it is not paused (D89), and
   every change that must close before it is closed (D99).
@@ -544,8 +545,8 @@ never open git. The design rests on one principle: **one medium, many surfaces.*
   uses that discipline's skills in a direct session. It never signs and never answers on a person's behalf without
   their confirmation.
 - **One person, several roles.** A person may hold several roles, and in a solo team holds all of them. Surfaces know
-  a person's roles from the coverage map (D16). Every signature records the role it was given in: holder, stand-in or
-  owner.
+  a person's roles from the coverage map (D16). Every signature records the role it was given in: holder, stand-in,
+  owner, deputy, closer or settings approver (D51).
 - **Phasing.** First, the assistant in IDE/CLI (extending v1) plus chat notifications. Meanwhile the git host's web UI
   (rendered markdown, comments) serves as an interim web view. A dedicated web view comes after.
 
@@ -891,6 +892,11 @@ new; the maintainer accepted the records that hold them, DDR-008, DDR-009, DDR-0
   defaults that a customer may change within a limit; before, they were fixed.
 - **D100 to D107** are new: the baseline in one place, the starting values as defaults, and which further settings need
   two signatures.
+
+**Amended on 2026-12-30.** The records hold the dated amendments.
+
+- **D51:** a signature can also record the roles *deputy*, *closer* and *settings approver*.
+- **D26:** if the settings name a role to close and it is absent, its stand-in closes.
 
 **Changed with the acceptance on 2026-12-29.** These decisions are not the same as in the version of 2.1 that was
 accepted earlier that day. The [review of the records](../decisions/reviews/2026-12-29-ddr-001-to-015.md) says why.

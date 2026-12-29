@@ -56,7 +56,7 @@ and the ones that decide who may do or see what need two signatures.
 | signed commits | not required | only stricter | two | D24, D66 |
 | **Owning and steering a change** | | | | |
 | who may open a change | any human role | a person; agents only propose | two | D12 |
-| who closes it | the owner | a person, and only after the close gate | two | D26 |
+| who closes it | the owner | a person, and only after the close gate; if the named role is absent, its stand-in | two | D26 |
 | who may pause it | any team member | the owner always can; only the owner, or whoever steps in, resumes | two | D89 |
 | minimum autonomy mode per discipline | none, so `auto` is possible | only stricter | two | D34 |
 | additional escalation points | none | those of the baseline stay | two | D35 |

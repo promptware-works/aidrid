@@ -33,7 +33,7 @@ Where a decision says "by default", the customer may change it within the limit 
 | # | Decision |
 | --- | --- |
 | D12 | By default any human role can open a change, also by marking a ticket; the customer may restrict who, but it is always a person; AI agents can propose one for a human to confirm |
-| D26 | Current truth updates all at once when the change closes; by default its owner closes it; the customer may name another role, but it is always a person, and only after the close gate (all accepted, none stale, all findings dispositioned, not paused, changes that must close first are closed) — gate extended by D29 |
+| D26 | Current truth updates all at once when the change closes; by default its owner closes it; the customer may name another role, whose stand-in closes when it is absent, but it is always a person, and only after the close gate (all accepted, none stale, all findings dispositioned, not paused, changes that must close first are closed) — gate extended by D29 |
 | D32 | A change has exactly one human owner: its opener (or the confirmer of an AI proposal); ownership is transferable, recorded as a decision; a deputy steps in for absences (D89) |
 | D34 | Each change has an autonomy mode chosen by its owner: auto (default), approve or manual; team policy may set a stricter minimum per discipline |
 | D35 | Escalation points (baseline plus team additions) pause the affected chain in every mode and send a blocking question or proposal to the responsible human; findings relevant to security go to the holder of sec, or to its stand-in where there is no holder |
@@ -81,8 +81,8 @@ Where a decision says "by default", the customer may change it within the limit 
 - One open question, request or proposal is enough to keep a change open.
 - A question that nobody answers has the same effect, even if it does not block the work.
 - Work done on a wrong assumption has to be done again.
-- If the customer names another role than the owner to close, that role is not yet among those that a signature records
-  (D51).
+- If the customer names another role than the owner to close, and neither its holder nor its stand-in is there, the
+  change waits.
 
 ## Related
 
@@ -92,3 +92,8 @@ Where a decision says "by default", the customer may change it within the limit 
   settle before it closes (D29)
 - [DDR-005](DDR-005-closing-and-concurrent-changes.md): how a change reaches current truth
 - [DDR-016](DDR-016-what-the-customer-decides.md): the defaults, such as budget, limits and waiting times
+
+## Amendments
+
+- **2026-12-30, D26:** if the settings name a role to close and it is absent, its stand-in in the coverage map closes,
+  not the owner. The customer may have named the role so that the owner does not close alone. Decided by the maintainer.
