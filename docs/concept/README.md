@@ -2,7 +2,10 @@
 
 What Aidrid is and how people and AI agents work together in it. How it can be built is described in
 [implementation](../implementation/README.md). The decisions, with their reasons, are in the [design decision
-records](../decisions/README.md), accepted on 2026-12-29.
+records](../decisions/README.md), accepted on 2026-12-29 and regrouped the same day; four of them are proposed.
+
+What a customer may set, with the defaults and limits, is in
+[DDR-016](../decisions/DDR-016-what-the-customer-decides.md).
 
 | Read | Document | Answers | Status |
 | --- | --- | --- | --- |

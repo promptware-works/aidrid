@@ -64,4 +64,4 @@ the audience public (DDR-013), which have read nothing that is not public, may s
 - [How it works](../concept/how-it-works.md), section 6, "External systems during a run"
 - [DDR-011](DDR-011-trust-boundary-and-residual-risk.md): what a tainted run may do
 - [DDR-013](DDR-013-audiences-who-may-see-what.md): audiences
-- [DDR-007](DDR-007-dispatcher-providers-and-configuration.md): how the settings are changed (D39)
+- [DDR-016](DDR-016-what-the-customer-decides.md): how the settings are changed (D39)

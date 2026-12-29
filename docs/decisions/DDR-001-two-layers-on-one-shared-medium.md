@@ -9,7 +9,7 @@ superseded_by:
 
 # DDR-001: Two layers on one shared medium
 
-Covers D1 to D6 and D8 of [concept 2.1](../concept/vision.md).
+Covers D1 to D3, D5, D6 and D8 of [concept 2.1](../concept/vision.md).
 
 ## Problem
 
@@ -21,15 +21,14 @@ truth is when people talk in many tools and agents write in parallel.
 
 There is a human layer and an AI layer. People communicate through channels such as chat and tickets (the **Exchange
 Space**), agents through the **Routing Space**. Both work on one shared medium, the repository. The AI layer covers
-every discipline; a human role may be missing. A human role and its AI counterpart are linked by review. The medium is
-organized by **change**, the unit of work, such as a feature (DDR-002).
+every discipline; a human role may be missing. A human role and its AI counterpart are linked by review (D4,
+DDR-003). The medium is organized by **change**, the unit of work, such as a feature (DDR-002).
 
 | # | Decision |
 | --- | --- |
 | D1 | Two layers (human and AI), each with its own communication space |
 | D2 | Exchange Space and Routing Space share one medium |
 | D3 | The AI layer covers every discipline; human roles are optional |
-| D4 | Human role ↔ AI counterpart is a review relationship |
 | D5 | The shared medium lives in the repo; artifacts in external tools are linked with a snapshot or hash |
 | D6 | The medium holds accepted artifacts, work in progress, interactions and review records |
 | D8 | The medium is organized by change; each artifact records its owning discipline; closed changes consolidate into current truth — in git: D61 |
@@ -59,4 +58,5 @@ principle 13), not a proven pattern.
 - [Concept](../concept/vision.md), sections 2.1 to 2.4
 - [Design principles](../concept/design-principles.md) 5 and 13
 - [Survey of related work](../concept/research/sota-2026-12-28.md)
+- [DDR-003](DDR-003-independent-review-a-human-signs.md): the review between a human role and its AI counterpart (D4)
 - [DDR-012](DDR-012-branches-records-and-repositories-in-git.md): the medium in git

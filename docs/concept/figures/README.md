@@ -17,7 +17,7 @@ describes what they do. SAP uses the same combination under the name TAM (Techni
 | which states? | state diagram | UML | 8b |
 | which terms are there, and how do they belong together? | class diagram, only names and relations | UML | 16 |
 | overview or example | free form, with a legend | none | 0, 8a, 10b, 11b, 12a |
-| how does a customer work? | business process diagram | BPMN | none; only if a customer's process is ever drawn |
+| how does a customer's own process run? | business process diagram | BPMN | none; only if one is ever drawn |
 
 **Rules:**
 
@@ -26,7 +26,8 @@ describes what they do. SAP uses the same combination under the name TAM (Techni
 - **The type is named** below the title of each figure, and every block diagram has a legend, because FMC is less known.
 - **Say *active part*, not *agent*, for an FMC agent.** FMC calls every active part an agent; in Aidrid an agent is
   always an AI agent.
-- **BPMN is not used for technical processes,** because it would mix them with the business processes.
+- **BPMN is only for a customer's own processes,** such as an intake. What Aidrid brings is drawn in UML, whether a
+  person, an agent or the system starts it, so that all use cases read the same way.
 
 **Why FMC for the parts:** it separates what is active (rectangle) from what only holds data (rounded). This is the core
 of Aidrid: active parts that exchange everything through a passive medium. UML has no equal diagram for this.

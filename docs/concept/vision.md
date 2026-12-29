@@ -23,11 +23,13 @@ and **review** by a human is the point where anything becomes truth.
 
 ![Aidrid two-layer model, 3D view: the human layer with the channels of the Exchange Space above, the AI layer with the Routing Space below, each AI counterpart directly below its human role, and between them the exchange gateway and the source of truth](figures/vision-3d.png)
 
-**Technical processes and business processes.** This concept describes how Aidrid operates: the technical processes,
-which are the same for every customer. How a customer works, for example with an intake or a security approval, is a
-business process. It is built from the technical ones, through the settings in `.aidrid/` and the skills of the
-disciplines, and it adds no mechanism. The test: if another customer would do it differently, it is business. The
-baseline (D19) belongs to the technical side.
+**Business processes and technical processes.** Business processes are what people do and how they do it, such as
+opening a change, reviewing and signing. Aidrid brings a default for each value and rule, and the customer may change
+it through the settings in `.aidrid/` and the skills of the disciplines. Only the **baseline** is fixed: it can be
+tightened, never loosened (D100). Technical processes are what agents and the system do; they are the same for every
+customer, except for the values that the customer sets (D97). A customer's own processes, for example an intake or a
+security approval, are built from both and add no mechanism. What a customer may set, with defaults and limits, is in
+[DDR-016](../decisions/DDR-016-what-the-customer-decides.md).
 
 **How Aidrid differs from its neighbours.** [AI-DLC](https://github.com/awslabs/aidlc-workflows) also has agents per
 discipline, human approval gates and a deterministic engine. There a sequence of stages drives the work; in Aidrid the
@@ -139,9 +141,9 @@ a human approves the plan first depends on the change's autonomy mode (D34).
 - **Loose runs are allowed but cannot be accepted directly.** The AI layer may run outside any change, for exploration
   or a standalone skill. Its outputs reach the accepted zone only after the run is attached to a change and reviewed
   there.
-- **Humans open changes; AI can propose them.** Any human role can open a change, also by marking a ticket for Aidrid.
-  An AI agent can propose one, for example when the sec agent finds a vulnerability, and a human confirms it. A
-  proposal is an interaction record.
+- **Humans open changes; AI can propose them.** By default any human role can open a change, also by marking a ticket
+  for Aidrid; the customer may restrict who (D12). An AI agent can propose one, for example when the sec agent finds a
+  vulnerability, and a human confirms it. A proposal is an interaction record.
 - **A run on a request does only what the request asks.** What it notices beside it, it reports as an escalation, a
   request, a proposal or a line in its result. It may propose only a few new changes (starting value three). It writes
   on the branch of its attempt and its records, and nothing else.
@@ -269,9 +271,9 @@ current/uxui/login-flow/          (on change/CH-042, after review)
   screen renders it as items added, modified and removed.
 - **Truth updates all at once, at close.** A change's accepted deltas reach `current/` in one step when the change
   closes. `current/` never holds half a feature. With several repositories this holds for each repository; in between,
-  the change shows as partly closed (section 2.16). The change's owner (D32) closes it; closing is consent-gated, like
-  v1's promote. If the owner is absent, a deputy named at the opening steps in, or a role named in the settings takes
-  over (D89).
+  the change shows as partly closed (section 2.16). By default the change's owner (D32) closes it; the customer may
+  name another role, but it is always a person (D26). Closing is consent-gated, like v1's promote. If the owner is
+  absent, a deputy named at the opening steps in, or a role named in the settings takes over (D89).
 - **Closing has a gate.** A change can close only when every artifact is accepted (D7), none is stale (D20), every
   finding has a disposition (D18), no question, request or proposal is unresolved (D29), it is not paused (D89), and
   every change that must close before it is closed (D99).
@@ -346,7 +348,7 @@ Interactions are the records of roles talking to each other. There are five kind
 
   | Action | Effect | Who |
   | --- | --- | --- |
-  | pause a change | no new runs on requests; running ones finish; people and conversations go on | any team member; only the owner resumes |
+  | pause a change | no new runs on requests; running ones finish; people and conversations go on | any team member by default, the owner always; only the owner resumes |
   | replace a request | its runs are cancelled; a new request supersedes it | who made it, the holder of the discipline, the owner |
   | take over a request | its runs are cancelled; the person does the work | a person who wants to do it |
   | withdraw a request | its runs are cancelled; nothing replaces it | as for replace |
@@ -442,10 +444,11 @@ CH-042 (mode: auto)
   security-relevant content (D70) live in `.aidrid/`. They change like any other truth, through a change, but need two
   human signatures: one from a person who may merge into the collecting branch, the other from any other person in the
   coverage map. A team with only one human signs alone. The other settings in `.aidrid/`, such as budgets and waiting
-  times, need one signature, because they change often and do not decide who signs. A change that loosens a policy
-  (while staying above the baseline) also sends a notice to every human in the team. The first version is an
-  exception, because no coverage map exists yet: whoever may merge into the collecting branch on the git host approves
-  it.
+  times, need one signature, because they change often and do not decide who signs. Settings that say who may open,
+  close or pause a change, who steps in for an owner or across changes, and who belongs to *restricted* need two as
+  well (D107). A change that loosens a policy (while staying above the baseline) also sends a notice to every human in
+  the team. The first version is an exception, because no coverage map exists yet: whoever may merge into the
+  collecting branch on the git host approves it.
 
 ### 2.13 Disciplines
 
@@ -474,7 +477,8 @@ never open git. The design rests on one principle: **one medium, many surfaces.*
   way to write to it. Every human write, whatever the surface, becomes a commit attributed to that person (D24), with
   the surface noted in the commit metadata. Surfaces can therefore be added or replaced without touching the model.
 - **The personal inbox is everyone's entry point.** Each human gets an inbox derived from the medium: what needs
-  *them*, across all changes. It is computed, never stored. It lists, in this order:
+  *them*, across all changes. It is computed, never stored. By default it lists, in this order (the customer may change
+  the order, but nothing that waits for the person is hidden):
   1. blocking escalations (D35);
   2. reviews to sign that other work is waiting on (input order, D17);
   3. other reviews to sign, as holder or stand-in (D4, D14);
@@ -533,7 +537,8 @@ never open git. The design rests on one principle: **one medium, many surfaces.*
   what the author opened or linked; the author confirms it (refines D23).
 - **Human attention is the scarcest resource.** The AI layer can produce more than people can read, so surfaces protect
   attention. The inbox is pull by default. Only blocking questions and escalations and reviews other work is waiting on
-  are pushed, through chat. Everything else arrives as a batched digest, grouped by change.
+  are pushed, through chat. Everything else arrives as a batched digest, grouped by change. The customer may change what
+  is pushed, but blocking escalations always are (D49).
 - **The surface assistant drafts; the human commits.** Each surface may have an assistant that explains, summarizes and
   drafts answers. It acts *for the human*, in the human layer, and is not the discipline's AI counterpart, also when it
   uses that discipline's skills in a direct session. It never signs and never answers on a person's behalf without
@@ -853,26 +858,39 @@ something, so it has an audience, and its answer is external content.
 ## 3. Decisions
 
 The decisions of concept 2.1 are in the [design decision records](../decisions/README.md), grouped by topic, with the
-reasons, the options turned down and the cost. The maintainer accepted all of them on 2026-12-29. The numbers D1 to
-D99 stay, because all documents refer to them:
+reasons, the options turned down and the cost. The numbers D1 to D99 stay, because all documents refer to them; D100 to
+D107 are new. The records form three clusters:
 
-| Record | Decisions |
-| --- | --- |
-| [DDR-001: Two layers on one shared medium](../decisions/DDR-001-two-layers-on-one-shared-medium.md) | D1, D2, D3, D4, D5, D6, D8 |
-| [DDR-002: Changes, runs and attempts](../decisions/DDR-002-changes-runs-and-attempts.md) | D9, D10, D11, D12, D32, D62, D81, D82, D90 |
-| [DDR-003: Independent review, a human signs](../decisions/DDR-003-independent-review-a-human-signs.md) | D7, D13, D14, D15, D16, D18, D19, D38, D46, D51, D63, D91 |
-| [DDR-004: Versions, inputs and stale](../decisions/DDR-004-versions-inputs-and-stale.md) | D17, D20, D21, D22, D23, D24, D48 |
-| [DDR-005: Closing and concurrent changes](../decisions/DDR-005-closing-and-concurrent-changes.md) | D25, D26, D27, D28, D41, D65, D99 |
-| [DDR-006: Interactions and exchange between disciplines](../decisions/DDR-006-interactions-and-exchange-between-disciplines.md) | D29, D30, D31, D36, D80, D88 |
-| [DDR-007: Dispatcher, providers and configuration](../decisions/DDR-007-dispatcher-providers-and-configuration.md) | D33, D39, D78, D79, D98 |
-| [DDR-008: Autonomy, escalation, bounds and intervention](../decisions/DDR-008-autonomy-escalation-bounds-and-intervention.md) | D34, D35, D37, D59, D89 |
-| [DDR-009: Disciplines, coordinator and business processes](../decisions/DDR-009-disciplines-coordinator-and-business-processes.md) | D40, D68, D77, D97 |
-| [DDR-010: Channels, surfaces, conversations and commands](../decisions/DDR-010-channels-surfaces-conversations-and-commands.md) | D43, D44, D45, D47, D49, D50, D52, D76, D85, D86, D87 |
-| [DDR-011: Trust boundary and residual risk](../decisions/DDR-011-trust-boundary-and-residual-risk.md) | D53, D54, D55, D56, D57, D58, D60, D70, D71, D72, D73, D74 |
-| [DDR-012: Branches, records and repositories in git](../decisions/DDR-012-branches-records-and-repositories-in-git.md) | D61, D64, D66, D83, D84 |
-| [DDR-013: Audiences: who may see what](../decisions/DDR-013-audiences-who-may-see-what.md) | D92, D93, D94, D95 |
-| [DDR-014: External systems during a run](../decisions/DDR-014-external-systems-during-a-run.md) | D96 |
-| [DDR-015: Reuse, measurement and repo-defaults](../decisions/DDR-015-reuse-measurement-and-repo-defaults.md) | D42, D67, D69, D75 |
+| Cluster | Record | Decisions |
+| --- | --- | --- |
+| Business processes | [DDR-003: Independent review, a human signs](../decisions/DDR-003-independent-review-a-human-signs.md) | D4, D7, D13, D14, D15, D16, D18, D19, D38, D46, D51, D91 |
+| Business processes | [DDR-008: Owning and steering a change](../decisions/DDR-008-owning-and-steering-a-change.md) | D12, D26, D32, D34, D35, D37, D59, D88, D89 |
+| Business processes | [DDR-009: Disciplines, coordinator and business processes](../decisions/DDR-009-disciplines-coordinator-and-business-processes.md) | D40, D68, D77, D97 |
+| Business processes | [DDR-016: What the customer decides](../decisions/DDR-016-what-the-customer-decides.md) | D39, D98, D100, D101, D102, D103, D104, D105, D106, D107 |
+| Business processes | [DDR-017: How people work with Aidrid](../decisions/DDR-017-how-people-work-with-aidrid.md) | D23, D30, D44, D48, D49, D86, D87 |
+| Technical processes | [DDR-001: Two layers on one shared medium](../decisions/DDR-001-two-layers-on-one-shared-medium.md) | D1, D2, D3, D5, D6, D8 |
+| Technical processes | [DDR-002: Changes, runs and attempts](../decisions/DDR-002-changes-runs-and-attempts.md) | D9, D10, D11, D62, D81, D82, D90 |
+| Technical processes | [DDR-004: Versions, inputs and stale](../decisions/DDR-004-versions-inputs-and-stale.md) | D17, D20, D21, D22, D24 |
+| Technical processes | [DDR-005: Closing and concurrent changes](../decisions/DDR-005-closing-and-concurrent-changes.md) | D25, D27, D28, D41, D65, D99 |
+| Technical processes | [DDR-006: Interactions and exchange between disciplines](../decisions/DDR-006-interactions-and-exchange-between-disciplines.md) | D29, D31, D36, D80 |
+| Technical processes | [DDR-007: Dispatcher, providers and configuration](../decisions/DDR-007-dispatcher-providers-and-configuration.md) | D33, D78, D79 |
+| Technical processes | [DDR-010: Channels, surfaces and conversations](../decisions/DDR-010-channels-surfaces-and-conversations.md) | D43, D45, D47, D50, D52, D76, D85 |
+| Technical processes | [DDR-011: Trust boundary and residual risk](../decisions/DDR-011-trust-boundary-and-residual-risk.md) | D53, D54, D55, D56, D57, D58, D60, D70, D71, D72, D73, D74 |
+| Technical processes | [DDR-012: Branches, records and repositories in git](../decisions/DDR-012-branches-records-and-repositories-in-git.md) | D61, D63, D64, D66, D83, D84 |
+| Technical processes | [DDR-013: Audiences: who may see what](../decisions/DDR-013-audiences-who-may-see-what.md) | D92, D93, D94, D95 |
+| Technical processes | [DDR-014: External systems during a run](../decisions/DDR-014-external-systems-during-a-run.md) | D96 |
+| The Aidrid project itself | [DDR-015: Reuse, measurement and repo-defaults](../decisions/DDR-015-reuse-measurement-and-repo-defaults.md) | D42, D67, D69, D75 |
+
+**Regrouped on 2026-12-29.** The records mixed what people do with what the system does. Decisions on business processes
+now stand together, and DDR-016 lists everything that a customer may set. These decisions have a new text; DDR-008,
+DDR-009, DDR-016 and DDR-017, which hold them, are proposed until the maintainer has accepted the text:
+
+- **D97:** business processes are what people do and what a customer may set; before, everything that is the same for
+  every customer was technical.
+- **D12, D26, D44, D49, D89:** who opens, closes and pauses a change, the order of the inbox and what is pushed are
+  defaults that a customer may change within a limit; before, they were fixed.
+- **D100 to D107** are new: the baseline in one place, the starting values as defaults, and which further settings need
+  two signatures.
 
 **Changed with the acceptance on 2026-12-29.** These decisions are not the same as in the version of 2.1 that was
 accepted earlier that day. The [review of the records](../decisions/reviews/2026-12-29-ddr-001-to-015.md) says why.
@@ -921,8 +939,8 @@ internal records.
 
 | # | Point | Status |
 | --- | --- | --- |
-| OP5 | Concrete values: budgets, severity thresholds, drift-check schedule. Starting values exist for the chain cap, rounds, attempts and waiting times; they are not based on evidence, and use will calibrate them | deferred to implementation |
-| OP7 | Decision records | closed on 2026-12-29: the maintainer accepted [DDR-001 to DDR-015](../decisions/README.md); they replace the table in section 3 |
+| OP5 | Concrete values: budgets, severity thresholds, drift-check schedule. Defaults exist for the chain cap, rounds and waiting times (D101 to D106) and a starting value for attempts; they are not based on evidence, and use will calibrate them | deferred to implementation |
+| OP7 | Decision records | closed on 2026-12-29: the maintainer accepted [DDR-001 to DDR-015](../decisions/README.md); they replace the table in section 3. Regrouped the same day, with DDR-016 and DDR-017 as new records |
 | OP11 | Enforcing narrowed capabilities. D56 and D96 need real enforcement per runtime (tool grants, sandboxing, egress control, outbound proxy) and, with D64, branch protection per git host. Instructions to an agent are not enough, because injection can defeat them. | open: implementation design |
 | OP12 | Saving intermediate states of long runs, so that a lost run does not start from the beginning (D81) | open: implementation design |
 | OP15 | How the restricted repository of a public project (D93) goes together with several member repositories (D84) | open |

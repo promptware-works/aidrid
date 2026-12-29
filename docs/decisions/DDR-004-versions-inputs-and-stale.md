@@ -9,7 +9,7 @@ superseded_by:
 
 # DDR-004: Versions, inputs and stale
 
-Covers D17, D20 to D24 and D48 of [concept 2.1](../concept/vision.md).
+Covers D17, D20 to D22 and D24 of [concept 2.1](../concept/vision.md).
 
 ## Problem
 
@@ -30,9 +30,7 @@ the review. If the tool moves on later (**drift**), that becomes a new draft.
 | D20 | A new accepted version of an input makes acceptances built on the old one stale, one step at a time; stale is calculated, not stored; each needs a re-review and a signature before the change closes, also when it still holds |
 | D21 | External items are accepted as snapshots captured into the repo at review, with hash, link and tool version |
 | D22 | The accepted snapshot stays truth; a drift check turns later tool changes into a new draft, not a stale flag |
-| D23 | Human drafts declare inputs in `consumes:` frontmatter; tooling pins versions; AI review flags undeclared inputs; the same applies to external snapshots |
 | D24 | A human draft's provenance is its git commit; teams may require signed commits |
-| D48 | Humans draft where they work; surfaces pre-fill `consumes:` from what the author opened or linked, and the author confirms (refines D23) |
 
 ## Options turned down
 
@@ -53,10 +51,8 @@ the review. If the tool moves on later (**drift**), that becomes a new draft.
 - The change that alters an input carries the consequences and can grow beyond its plan. The owner then decides
   whether to go on.
 - Each stale artifact costs a run and a signature, also when nothing has to be altered. By default a person may
-  confirm several "still holds" in one go. An artifact that names a whole document as its input, not a single item,
-  becomes stale with every new version of it.
-- Authors have to declare their inputs. An input that was used but not declared is found only if the review notices
-  it.
+  confirm several "still holds" in one go (D106, DDR-016). An artifact that names a whole document as its input, not a
+  single item, becomes stale with every new version of it.
 - Content that was there before Aidrid has no recorded inputs, so it never becomes stale. The review screen shows
   "inputs unknown".
 - Each external tool needs a way to capture snapshots and to notice drift. Between two checks, drift goes unnoticed.
@@ -64,6 +60,7 @@ the review. If the tool moves on later (**drift**), that becomes a new draft.
 
 ## Related
 
-- [Concept](../concept/vision.md), sections 2.7, 2.8 and 2.14
+- [Concept](../concept/vision.md), sections 2.7 and 2.8
 - [How it works](../concept/how-it-works.md): SUC-03
 - [DDR-005](DDR-005-closing-and-concurrent-changes.md): stale artifacts keep a change from closing
+- [DDR-017](DDR-017-how-people-work-with-aidrid.md): how people declare the inputs of their drafts (D23, D48)

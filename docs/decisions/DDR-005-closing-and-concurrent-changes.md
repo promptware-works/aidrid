@@ -9,25 +9,24 @@ superseded_by:
 
 # DDR-005: Closing and concurrent changes
 
-Covers D25 to D28, D41, D65 and D99 of [concept 2.1](../concept/vision.md).
+Covers D25, D27, D28, D41, D65 and D99 of [concept 2.1](../concept/vision.md).
 
 ## Problem
 
 Several changes are open at the same time and may alter the same things. Current truth must never hold half a feature,
-and one change must not silently undo another. It has to be settled when a change may close, and what happens to the
-others when it does.
+and one change must not silently undo another. It has to be settled how a change reaches current truth, and what
+happens to the others when it does.
 
 ## Decision
 
 A change records only what it alters, compared with the version it started from. It reaches current truth in one step,
-when its owner closes it and the **close gate** is met. With several repositories this holds for each one; in between,
-the change shows as partly closed (DDR-012). The first to close wins; the others adapt. Overlaps are reported early
-but stop nothing.
+when a person closes it and the **close gate** is met (D26, DDR-008). With several repositories this holds for each
+one; in between, the change shows as partly closed (DDR-012). The first to close wins; the others adapt. Overlaps are
+reported early but stop nothing.
 
 | # | Decision |
 | --- | --- |
 | D25 | A change holds deltas against the `current/` version it started from (its base) — in git: D65 |
-| D26 | Current truth updates all at once when the change closes; its owner closes it after the close gate (all accepted, none stale, all findings dispositioned, not paused, changes that must close first are closed) — gate extended by D29 |
 | D27 | A clean delta apply needs no new review; a merge needing judgment is drafted by AI and signed by the discipline's human — in git: D65 |
 | D28 | Concurrent changes: first to close wins, one close at a time; the others' affected artifacts go stale and are rebased (AI drafts, human re-signs); overlaps are flagged early (D99) — in git: D65 |
 | D41 | Artifacts without items change by whole replacement; overlapping replacements take the judgment path |
@@ -56,7 +55,6 @@ In D28, "rebased" means brought to the new version of current truth. In git this
 ## Cost
 
 - Whoever closes second does the extra work, and may have to sign again.
-- One open question, request or proposal is enough to keep a change open.
 - Only one close at a time reaches the collecting branch, so closes can queue up.
 - An overlap by topic is an estimate and can be missed. Work that is not in the medium yet cannot be compared.
 - A merge without conflicts is not reviewed again. If two changes contradict each other and neither the comparison for
@@ -72,3 +70,4 @@ In D28, "rebased" means brought to the new version of current truth. In git this
 - [DDR-006](DDR-006-interactions-and-exchange-between-disciplines.md): open interactions that keep a change from
   closing (D29)
 - [DDR-012](DDR-012-branches-records-and-repositories-in-git.md): closing in several repositories
+- [DDR-008](DDR-008-owning-and-steering-a-change.md): who closes a change, and when it may close (D26)

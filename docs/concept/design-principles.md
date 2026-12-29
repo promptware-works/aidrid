@@ -114,9 +114,9 @@ References: [3], [26], [14].
 ## 11. The baseline can be tightened, never loosened
 
 Rules that protect acceptance and security form a baseline. A team may add to it, per discipline or per change; it may
-not go below it.
+not go below it. Everything else that people do has a default, which a customer may change.
 
-Source: D19, D39, D70.
+Source: D19, D39, D70, D97, D100.
 
 References: [27]. No standard states this rule directly; [27] is an industry example of a guardrail that only reduces
 what lower levels may grant.

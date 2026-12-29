@@ -84,5 +84,5 @@ stale (D20). In D57, v1 is SpecOrigin, the earlier framework.
 - [DDR-003](DDR-003-independent-review-a-human-signs.md): the review on which this rests
 - [DDR-014](DDR-014-external-systems-during-a-run.md): external systems, one of the ways out for a tainted run
 - [DDR-013](DDR-013-audiences-who-may-see-what.md): audiences, and the AI services, which are another
-- [DDR-008](DDR-008-autonomy-escalation-bounds-and-intervention.md): escalation is judged outside the run (D59)
-- [DDR-010](DDR-010-channels-surfaces-conversations-and-commands.md): direct sessions (D87)
+- [DDR-008](DDR-008-owning-and-steering-a-change.md): escalation is judged outside the run (D59)
+- [DDR-017](DDR-017-how-people-work-with-aidrid.md): direct sessions (D87)

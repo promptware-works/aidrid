@@ -40,7 +40,11 @@ a document. A run reads only what everyone who sees its results may see. Contras
 run's plan) or `manual`. Set by the change owner; a team policy may set a stricter minimum per discipline. (D34)
 
 **Baseline.** The minimum rules that protect acceptance and security. Team policies may add to it, never go below it.
-(D19, D70)
+Contrast with *default*. (D19, D70, D100)
+
+**Business process.** What people do and how they do it, such as opening a change or reviewing and signing. Aidrid
+brings a *default* for each value and rule; the customer may change it, down to the *baseline*. A customer also has
+processes of its own, such as an intake, built from those of Aidrid. Contrast with *technical process*. (D97)
 
 **Chain.** A request and everything that comes from it. Limits and escalation points pause the affected chain, not the
 whole change; only a used-up budget pauses all new runs of the change. (D35, D37)
@@ -51,8 +55,8 @@ human drafts, interactions, reviews and deltas against current truth. Not the sa
 **Change branch.** The git branch of one change, off the collecting branch; its accepted zone. (D61)
 
 **Change owner.** The one person responsible for a change: who opened it or confirmed its proposal. Sets the autonomy
-mode, budget and priorities within the change, and resumes, closes or abandons it. A *deputy* steps in when the owner
-is absent. (D32, D89)
+mode, budget and priorities within the change, and resumes or abandons it, and by default closes it. A *deputy* steps
+in when the owner is absent. (D32, D89)
 
 **Change request.** The git host's request to merge one branch into another (a pull or merge request), as repo-defaults
 uses the word. A change is closed through a change request; the two words are not interchangeable.
@@ -61,7 +65,8 @@ uses the word. A change is closed through a change request; the two words are no
 channel carries conversation; it holds no truth. Each channel has an *audience*. (D76)
 
 **Close.** The step that brings a change's accepted deltas into current truth at once, through a change request into
-the collecting branch. Only the change owner closes, and only after the *close gate*. (D26)
+the collecting branch. By default the change owner closes. It is always a person, and only after the *close
+gate*. (D26)
 
 **Close gate.** The conditions for closing: every artifact accepted, none stale, every finding has a disposition, no
 open question, request or proposal, the change is not paused, and any change that has to close first is closed. (D26,
@@ -94,6 +99,10 @@ each. A discipline with no person and no stand-in cannot accept anything. (D16)
 
 **Current truth.** The accepted state of all disciplines, in `current/` on the collecting branch. Not the same as
 *source of truth*, which is the whole medium. (D8)
+
+**Default.** The value or rule that holds as long as the customer sets nothing else. Each has a limit; all are listed in
+[DDR-016](../decisions/DDR-016-what-the-customer-decides.md). Not the same as the *baseline*, which nobody can loosen.
+(D97, D101 to D106)
 
 **Delta.** What a change adds, modifies or removes relative to its base, the version of current truth it started from.
 In git: the change branch's diff against the collecting branch. (D25, D65)
@@ -137,7 +146,8 @@ with *member repository*. (D84)
 
 **Human layer.** The people and their roles. Any role may be absent. (D1, D3)
 
-**Inbox.** Each person's list of what needs them, across all changes, derived from the medium and never stored. (D44)
+**Inbox.** Each person's list of what needs them, across all changes, derived from the medium and never stored.
+The customer may change its order, never hide an item. (D44)
 
 **Independent review, a human signs.** The acceptance rule: whoever reviews a draft is never the one who wrote it, and
 a person signs. It does not claim SLSA's two-party review, which needs two persons; a team policy can demand that.
@@ -244,6 +254,9 @@ such as chat or tickets. Surfaces hold no state. (D43, D45)
 
 **Taint, tainted.** The mark on content that external content reached, carried along declared inputs. A tainted run
 gets narrowed capabilities. A run that may reach an external system counts as tainted from its start. (D54, D56, D96)
+
+**Technical process.** What agents and the system do, such as handing out a run or marking an artifact as stale. The
+same for every customer, except for the values that the customer sets. Contrast with *business process*. (D97)
 
 **Trust level.** One of *internal*, *agent* or *external*, carried by every item: where it comes from and what it may
 cause. Contrast with *audience*. (D54)

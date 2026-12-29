@@ -43,7 +43,7 @@ cannot give away. Only a person widens an audience.
   integrations have no access to that fork, so Aidrid could not work there.
 - **Agents that reply in public by themselves.** What is said to outsiders counts as the word of the team. A team may
   permit it in advance for a channel, except when an outsider has written in the thread.
-- **A technical lock for direct sessions,** in which a person works with their own assistant (DDR-010). Whoever may
+- **A technical lock for direct sessions,** in which a person works with their own assistant (DDR-017). Whoever may
   read a repository can open it with any tool. Only access rights really protect it.
 
 ## Cost
@@ -69,4 +69,6 @@ cannot give away. Only a person widens an audience.
 - [Concept](../concept/vision.md), section 2.20
 - [How it works](../concept/how-it-works.md), section 6
 - [DDR-011](DDR-011-trust-boundary-and-residual-risk.md): the trust level, the other half of the question
-- [DDR-010](DDR-010-channels-surfaces-conversations-and-commands.md): channels and direct sessions
+- [DDR-010](DDR-010-channels-surfaces-and-conversations.md): channels
+- [DDR-017](DDR-017-how-people-work-with-aidrid.md): direct sessions
+- [DDR-016](DDR-016-what-the-customer-decides.md): who sets the audiences

@@ -9,7 +9,7 @@ superseded_by:
 
 # DDR-003: Independent review, a human signs
 
-Covers D7, D13 to D16, D18, D19, D38, D46, D51, D63 and D91 of [concept 2.1](../concept/vision.md).
+Covers D4, D7, D13 to D16, D18, D19, D38, D46, D51 and D91 of [concept 2.1](../concept/vision.md).
 
 ## Problem
 
@@ -19,10 +19,10 @@ team of one.
 
 ## Decision
 
-Whoever reviews a draft is never the one who wrote it, and a person signs every acceptance. An AI may write, review
-and propose anything; it never accepts anything. This rule is the baseline: a team may make it stricter, never looser.
-Only the isolated review of a draft that the holder asked for can be switched off (D91); the holder still reviews and
-signs.
+A human role and its AI counterpart review each other's drafts. Whoever reviews a draft is never the one who wrote it,
+and a person signs every acceptance. An AI may write, review and propose anything; it never accepts anything. This
+rule is the baseline: a team may make it stricter, never looser. Only the isolated review of a draft that the holder
+asked for can be switched off (D91); the holder still reviews and signs.
 
 A team's **coverage map** names for each discipline at most one **holder** and one **stand-in**, who signs when there
 is no holder or the holder is absent. An **isolated agent** is a new instance of the same discipline that sees only
@@ -41,6 +41,7 @@ of its holder or stand-in. This is part of the baseline too (D70, DDR-011).
 
 | # | Decision |
 | --- | --- |
+| D4 | Human role ↔ AI counterpart is a review relationship |
 | D7 | Two zones, working and accepted; review by the human counterpart moves a draft into the accepted zone — in git: D61, D63 |
 | D13 | Independent review, a human signs: whoever reviews a draft is never the one who wrote it, and a person signs every acceptance |
 | D14 | When a discipline has no human, a stand-in signs after an isolated AI cross-review of the draft (D38) and one round of fixing by the discipline |
@@ -51,7 +52,6 @@ of its holder or stand-in. This is part of the baseline too (D70, DDR-011).
 | D38 | Every discipline has a review capability; cross-review is an isolated run of the same discipline that sees only the draft, the request and the inputs; its findings go back to the discipline for one round of fixing before the person decides |
 | D46 | Sign where you can see: signing, closing and governance changes only on surfaces that show the exact version; the signature binds to that hash |
 | D51 | A person may hold several roles; surfaces take roles from the coverage map; every signature records its role (holder, stand-in, owner) |
-| D63 | Review merges the reviewed commit into the change branch unchanged, with a `Reviewed-by:` trailer; the signature record on the records branch is authoritative, a git host approval may produce it; the merge may bring in nothing that the signature does not name, otherwise it is refused |
 | D91 | A person may sign a draft they asked for, after an isolated agent review; a team policy may switch this review off or demand a second person |
 
 ## Options turned down
@@ -86,14 +86,15 @@ of its holder or stand-in. This is part of the baseline too (D70, DDR-011).
   the author signs. So the baseline is not SLSA's two-party review; a team that needs that has to say so in its
   policy.
 - A signature does not prove that someone read carefully. DDR-011 describes the risk that remains.
-- A working branch can hold several drafts. How a merge brings in only what was signed is still open (concept OP16).
 
 ## Related
 
-- [Concept](../concept/vision.md), sections 2.4, 2.6, 2.7, 2.12, 2.14 and 2.16
+- [Concept](../concept/vision.md), sections 2.3, 2.4, 2.6, 2.7, 2.12 and 2.14
 - [How it works](../concept/how-it-works.md): HUC-05 and AUC-04
 - [Design principles](../concept/design-principles.md) 2 and 11
 - [DDR-004](DDR-004-versions-inputs-and-stale.md): what exactly is signed, and when it has to be signed again
-- [DDR-008](DDR-008-autonomy-escalation-bounds-and-intervention.md): findings that go to a person first
+- [DDR-008](DDR-008-owning-and-steering-a-change.md): findings that go to a person first
 - [DDR-011](DDR-011-trust-boundary-and-residual-risk.md): the additional review for security, and the risk that
   remains
+- [DDR-012](DDR-012-branches-records-and-repositories-in-git.md): how a review becomes a merge in git (D63)
+- [DDR-016](DDR-016-what-the-customer-decides.md): what a customer may set for reviews
