@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1452" viewBox="0 0 1800 1452">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3f5f8"/></linearGradient>
+  <radialGradient id="discH" cx="0.45" cy="0.35" r="0.75"><stop offset="0" stop-color="#f1f8ee"/><stop offset="1" stop-color="#bcdcb1"/></radialGradient>
+  <radialGradient id="discA" cx="0.45" cy="0.35" r="0.75"><stop offset="0" stop-color="#fdf0ef"/><stop offset="1" stop-color="#efb7b2"/></radialGradient>
+  <linearGradient id="slabH" x1="0" x2="1"><stop offset="0" stop-color="#7fae72"/><stop offset="0.45" stop-color="#a9cf9c"/><stop offset="1" stop-color="#6f9e63"/></linearGradient>
+  <linearGradient id="slabA" x1="0" x2="1"><stop offset="0" stop-color="#bf7f7a"/><stop offset="0.45" stop-color="#e2aaa5"/><stop offset="1" stop-color="#ad6d68"/></linearGradient>
+  <radialGradient id="spaceH" cx="0.5" cy="0.35" r="0.7"><stop offset="0" stop-color="#f4fbf2"/><stop offset="1" stop-color="#a8d39b"/></radialGradient>
+  <radialGradient id="spaceA" cx="0.5" cy="0.35" r="0.7"><stop offset="0" stop-color="#fff5f4"/><stop offset="1" stop-color="#f0a9a3"/></radialGradient>
+  <linearGradient id="cyl" x1="0" x2="1"><stop offset="0" stop-color="#8eaee0"/><stop offset="0.35" stop-color="#e9f1fd"/><stop offset="1" stop-color="#7d9fd6"/></linearGradient>
+  <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fe"/><stop offset="1" stop-color="#c7d8f3"/></linearGradient>
+  <radialGradient id="person" cx="0.4" cy="0.3" r="0.8"><stop offset="0" stop-color="#e3f3de"/><stop offset="1" stop-color="#7fb870"/></radialGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="drop" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#000" flood-opacity="0.22"/></filter>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+  <marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#2b2b2b"/></marker>
+  <marker id="bh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4f74b8"/></marker>
+  <marker id="bhs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#4f74b8"/></marker>
+  <marker id="gh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa1a8"/></marker>
+  <marker id="ghs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#9aa1a8"/></marker>
+  <marker id="oh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c98a2b"/></marker>
+  <marker id="ohs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#c98a2b"/></marker>
+  <linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#e3b36a"/><stop offset="0.35" stop-color="#fff3dc"/><stop offset="1" stop-color="#d49c45"/></linearGradient>
+  <linearGradient id="gwcap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ea"/><stop offset="1" stop-color="#f1d3a1"/></linearGradient>
+</defs>
+<rect width="1800" height="1452" fill="url(#bg)"/>
+<text x="40.0" y="58.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" fill="#1f2933" text-anchor="start" >Aidrid — two-layer model</text>
+<text x="40.0" y="90.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" fill="#52606d" text-anchor="start" >concept 2.1 · 3D view: channels of the Exchange Space, exchange gateway, coordinator and dispatcher</text>
+<text x="40.0" y="140.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#3f7a33" text-anchor="start" letter-spacing="2">HUMAN LAYER</text>
+<text x="40.0" y="161.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#52606d" text-anchor="start" >roles and responsibilities — any role may be absent</text>
+<ellipse cx="840" cy="912" rx="580" ry="155" fill="#1f2933" opacity="0.18" filter="url(#soft)"/>
+<path d="M220,850 A600,185 0 0 0 1420,850 L1420,872 A600,185 0 0 1 220,872 Z" fill="url(#slabA)" stroke="#b85450" stroke-width="1.2" opacity="1"/>
+<ellipse cx="820" cy="850" rx="600" ry="185" fill="url(#discA)" stroke="#b85450" stroke-width="1.5" opacity="0.95"/>
+<ellipse cx="820" cy="850" rx="594" ry="181" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+<line x1="362.0" y1="850.0" x2="655.0" y2="850.0" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="458.6" y1="919.5" x2="680.7" y2="876.8" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="646.8" y1="952.0" x2="744.5" y2="894.5" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="1090.1" y1="938.4" x2="932.1" y2="886.7" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="1278.0" y1="850.0" x2="985.0" y2="850.0" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="1190.2" y1="778.8" x2="959.3" y2="823.2" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="1003.0" y1="742.2" x2="895.5" y2="805.5" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="926.7" y1="959.3" x2="866.8" y2="897.9" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<ellipse cx="820" cy="850" rx="165" ry="50" fill="url(#spaceA)" stroke="#b85450" stroke-width="2" filter="url(#drop)"/>
+<text x="820.0" y="850.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" font-weight="bold" fill="#1f2933" text-anchor="middle" >Routing Space</text>
+<text x="820.0" y="870.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#52606d" text-anchor="middle" font-style="italic">dispatcher</text>
+<text x="527.5" y="741.3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#52606d" text-anchor="middle" >• • • •</text>
+<rect x="262.0" y="830.0" width="96.0" height="40.0" rx="20.0" fill="#ffffff" stroke="#b85450" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#drop)"/>
+<text x="310.0" y="856.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17.0" font-weight="bold" fill="#1f2933" text-anchor="middle" >pm</text>
+<rect x="349.8" y="908.5" width="104.8" height="43.7" rx="21.8" fill="#ffffff" stroke="#b85450" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#drop)"/>
+<text x="402.2" y="936.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18.560127906874847" font-weight="bold" fill="#1f2933" text-anchor="middle" >re</text>
+<rect x="549.5" y="954.0" width="109.9" height="45.8" rx="22.9" fill="#ffffff" stroke="#b85450" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#drop)"/>
+<text x="604.5" y="983.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19.465157180739688" font-weight="bold" fill="#1f2933" text-anchor="middle" >uxui</text>
+<rect x="1093.9" y="934.8" width="107.8" height="44.9" rx="22.5" fill="#ffffff" stroke="#b85450" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#drop)"/>
+<text x="1147.8" y="964.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19.08364088528362" font-weight="bold" fill="#1f2933" text-anchor="middle" >arch</text>
+<rect x="1282.0" y="830.0" width="96.0" height="40.0" rx="20.0" fill="#ffffff" stroke="#b85450" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#drop)"/>
+<text x="1330.0" y="856.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17.0" font-weight="bold" fill="#1f2933" text-anchor="middle" >dev</text>
+<rect x="1194.2" y="751.5" width="87.2" height="36.3" rx="18.2" fill="#ffffff" stroke="#b85450" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#drop)"/>
+<text x="1237.8" y="775.1" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15.439872093125157" font-weight="bold" fill="#1f2933" text-anchor="middle" >qa</text>
+<rect x="994.5" y="706.0" width="82.1" height="34.2" rx="17.1" fill="#ffffff" stroke="#b85450" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#drop)"/>
+<text x="1035.5" y="728.2" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.534842819260312" font-weight="bold" fill="#1f2933" text-anchor="middle" >sec</text>
+<rect x="880.9" y="962.1" width="142.2" height="46.2" rx="23.1" fill="#ffffff" stroke="#7b5ea7" stroke-width="2.4" filter="url(#drop)"/>
+<text x="952.0" y="992.2" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19.627318247506267" font-weight="bold" fill="#4b347a" text-anchor="middle" >coordinator</text>
+<text x="40.0" y="630.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#a2463f" text-anchor="start" letter-spacing="2">AI LAYER</text>
+<text x="40.0" y="651.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#52606d" text-anchor="start" >agents · skills · plugins · clusters</text>
+<text x="40.0" y="670.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#52606d" text-anchor="start" >— covers every discipline</text>
+<line x1="310.0" y1="390.0" x2="310.0" y2="827.0" stroke="#4f74b8" stroke-width="2.6" stroke-dasharray="9 7" marker-start="url(#bhs)" marker-end="url(#bh)"/>
+<line x1="402.2" y1="472.5" x2="402.2" y2="905.5" stroke="#4f74b8" stroke-width="2.6" stroke-dasharray="9 7" marker-start="url(#bhs)" marker-end="url(#bh)"/>
+<line x1="604.5" y1="520.4" x2="604.5" y2="951.0" stroke="#9aa1a8" stroke-width="2.6" stroke-dasharray="9 7" marker-start="url(#ghs)" marker-end="url(#gh)"/>
+<line x1="1147.8" y1="500.2" x2="1147.8" y2="931.8" stroke="#4f74b8" stroke-width="2.6" stroke-dasharray="9 7" marker-start="url(#bhs)" marker-end="url(#bh)"/>
+<line x1="1330.0" y1="390.0" x2="1330.0" y2="827.0" stroke="#4f74b8" stroke-width="2.6" stroke-dasharray="9 7" marker-start="url(#bhs)" marker-end="url(#bh)"/>
+<line x1="1237.8" y1="307.5" x2="1237.8" y2="748.5" stroke="#4f74b8" stroke-width="2.6" stroke-dasharray="9 7" marker-start="url(#bhs)" marker-end="url(#bh)"/>
+<line x1="1035.5" y1="259.6" x2="1035.5" y2="703.0" stroke="#4f74b8" stroke-width="2.6" stroke-dasharray="9 7" marker-start="url(#bhs)" marker-end="url(#bh)"/>
+<line x1="952.0" y1="528.9" x2="952.0" y2="959.1" stroke="#4f74b8" stroke-width="2.6" stroke-dasharray="9 7" marker-start="url(#bhs)" marker-end="url(#bh)"/>
+<path d="M745.0,474 L745.0,708 A75.0,18 0 0 0 895.0,708 L895.0,474 Z" fill="url(#cyl)" stroke="#5f84c4" stroke-width="1.6" filter="url(#drop)"/>
+<ellipse cx="820" cy="474" rx="75.0" ry="18" fill="url(#cap)" stroke="#5f84c4" stroke-width="1.6"/>
+<text x="820.0" y="597.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1f2933" text-anchor="middle" >Source of truth</text>
+<text x="820.0" y="619.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#334e68" text-anchor="middle" >shared medium</text>
+<text x="820.0" y="638.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#334e68" text-anchor="middle" >git repository</text>
+<text x="820.0" y="665.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#334e68" text-anchor="middle" font-style="italic">working → review</text>
+<text x="820.0" y="682.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#334e68" text-anchor="middle" font-style="italic">→ accepted</text>
+<line x1="820" y1="412" x2="820" y2="450" stroke="#4f74b8" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 7" marker-start="url(#bhs)" marker-end="url(#bh)"/>
+<line x1="820" y1="732" x2="820" y2="792" stroke="#4f74b8" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 7" marker-start="url(#bhs)" marker-end="url(#bh)"/>
+<path d="M641.0,480 L641.0,708 A31.0,9 0 0 0 703.0,708 L703.0,480 Z" fill="url(#gw)" stroke="#c98a2b" stroke-width="1.5" filter="url(#drop)"/>
+<ellipse cx="672" cy="480" rx="31.0" ry="9" fill="url(#gwcap)" stroke="#c98a2b" stroke-width="1.5"/>
+<text x="677.0" y="634.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#7a4f10" text-anchor="middle" transform="rotate(-90 672 634.0)">Exchange gateway</text>
+<line x1="672" y1="392.3" x2="672" y2="465" stroke="#c98a2b" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 7" marker-start="url(#ohs)" marker-end="url(#oh)"/>
+<line x1="672" y1="723" x2="672" y2="819.9" stroke="#c98a2b" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 7" marker-start="url(#ohs)" marker-end="url(#oh)"/>
+<path d="M220,340 A600,185 0 0 0 1420,340 L1420,362 A600,185 0 0 1 220,362 Z" fill="url(#slabH)" stroke="#82b366" stroke-width="1.2" opacity="0.93"/>
+<ellipse cx="820" cy="340" rx="600" ry="185" fill="url(#discH)" stroke="#82b366" stroke-width="1.5" opacity="0.78"/>
+<ellipse cx="820" cy="340" rx="594" ry="181" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+<line x1="338.0" y1="340.0" x2="615.0" y2="340.0" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="431.9" y1="414.6" x2="645.4" y2="373.6" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="631.6" y1="450.9" x2="724.0" y2="396.5" stroke="#9aa1a8" stroke-width="1.6" stroke-dasharray="5 5" marker-start="url(#ghs)" marker-end="url(#gh)"/>
+<line x1="1118.4" y1="437.6" x2="961.5" y2="386.3" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="1302.0" y1="340.0" x2="1025.0" y2="340.0" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="1212.4" y1="264.6" x2="994.6" y2="306.4" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="1014.4" y1="225.6" x2="916.0" y2="283.5" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="929.8" y1="452.5" x2="879.8" y2="401.2" stroke="#2b2b2b" stroke-width="1.6" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<path d="M615,340 A205,64 0 0 0 1025,340 L1025,349 A205,64 0 0 1 615,349 Z" fill="#86b779" stroke="#6f9e63" stroke-width="1"/>
+<ellipse cx="820" cy="340" rx="205" ry="64" fill="#d5e8d4" filter="url(#drop)"/>
+<path d="M820,340 L675.0,385.3 A205,64 0 0 0 965.0,385.3 Z" fill="#cfe8c5" stroke="#ffffff" stroke-width="2.5"/>
+<text x="820.0" y="383.4" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#2f5d25" text-anchor="middle" >tickets</text>
+<path d="M820,340 L675.0,294.7 A205,64 0 0 0 675.0,385.3 Z" fill="#bde0b1" stroke="#ffffff" stroke-width="2.5"/>
+<text x="697.0" y="345.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#2f5d25" text-anchor="middle" >chat</text>
+<path d="M820,340 L965.0,294.7 A205,64 0 0 0 675.0,294.7 Z" fill="#e2f2dc" stroke="#ffffff" stroke-width="2.5"/>
+<text x="820.0" y="306.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#2f5d25" text-anchor="middle" >wiki</text>
+<path d="M820,340 L965.0,385.3 A205,64 0 0 0 965.0,294.7 Z" fill="#d3ebca" stroke="#ffffff" stroke-width="2.5"/>
+<text x="943.0" y="345.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#2f5d25" text-anchor="middle" >• • •</text>
+<ellipse cx="820" cy="340" rx="205" ry="64" fill="none" stroke="#82b366" stroke-width="2"/>
+<text x="750.0" y="262.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1f2933" text-anchor="middle"  stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Exchange Space — channels</text>
+<text x="527.5" y="231.3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#52606d" text-anchor="middle" >• • • •</text>
+<g transform="translate(310.0,340.0)" opacity="1"><circle r="24.0" fill="url(#person)" stroke="#5e9a50" stroke-width="2" filter="url(#drop)"/><circle cy="-6.5" r="6.5" fill="#ffffff"/><path d="M-12.5,14.4 Q-12.5,1.9 0,1.9 Q12.5,1.9 12.5,14.4 Z" fill="#ffffff"/></g>
+<text x="310.0" y="384.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16.0" font-weight="bold" fill="#1f2933" text-anchor="middle"  stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">pm</text>
+<g transform="translate(402.2,420.3)" opacity="1"><circle r="26.2" fill="url(#person)" stroke="#5e9a50" stroke-width="2" filter="url(#drop)"/><circle cy="-7.1" r="7.1" fill="#ffffff"/><path d="M-13.6,15.7 Q-13.6,2.1 0,2.1 Q13.6,2.1 13.6,15.7 Z" fill="#ffffff"/></g>
+<text x="402.2" y="468.3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17.46835567705868" font-weight="bold" fill="#1f2933" text-anchor="middle"  stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">re</text>
+<g transform="translate(604.5,466.9)" opacity="0.55"><circle r="27.5" fill="#eef0f2" stroke="#9aa1a8" stroke-width="2" stroke-dasharray="4 3" filter="url(#drop)"/><circle cy="-7.4" r="7.4" fill="#9aa1a8"/><path d="M-14.3,16.5 Q-14.3,2.2 0,2.2 Q14.3,2.2 14.3,16.5 Z" fill="#9aa1a8"/></g>
+<text x="604.5" y="517.3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18.320147934813825" font-weight="bold" fill="#7b8794" text-anchor="middle"  stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">uxui (absent)</text>
+<g transform="translate(1147.8,447.2)" opacity="1"><circle r="26.9" fill="url(#person)" stroke="#5e9a50" stroke-width="2" filter="url(#drop)"/><circle cy="-7.3" r="7.3" fill="#ffffff"/><path d="M-14.0,16.2 Q-14.0,2.2 0,2.2 Q14.0,2.2 14.0,16.2 Z" fill="#ffffff"/></g>
+<text x="1147.8" y="496.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17.961073774384584" font-weight="bold" fill="#1f2933" text-anchor="middle"  stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">arch</text>
+<g transform="translate(1330.0,340.0)" opacity="1"><circle r="24.0" fill="url(#person)" stroke="#5e9a50" stroke-width="2" filter="url(#drop)"/><circle cy="-6.5" r="6.5" fill="#ffffff"/><path d="M-12.5,14.4 Q-12.5,1.9 0,1.9 Q12.5,1.9 12.5,14.4 Z" fill="#ffffff"/></g>
+<text x="1330.0" y="384.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16.0" font-weight="bold" fill="#1f2933" text-anchor="middle"  stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">dev</text>
+<g transform="translate(1237.8,259.7)" opacity="1"><circle r="21.8" fill="url(#person)" stroke="#5e9a50" stroke-width="2" filter="url(#drop)"/><circle cy="-5.9" r="5.9" fill="#ffffff"/><path d="M-11.3,13.1 Q-11.3,1.7 0,1.7 Q11.3,1.7 11.3,13.1 Z" fill="#ffffff"/></g>
+<text x="1237.8" y="299.7" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.531644322941322" font-weight="bold" fill="#1f2933" text-anchor="middle"  stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">qa</text>
+<g transform="translate(1035.5,213.1)" opacity="1"><circle r="20.5" fill="url(#person)" stroke="#5e9a50" stroke-width="2" filter="url(#drop)"/><circle cy="-5.5" r="5.5" fill="#ffffff"/><path d="M-10.7,12.3 Q-10.7,1.6 0,1.6 Q10.7,1.6 10.7,12.3 Z" fill="#ffffff"/></g>
+<text x="1035.5" y="250.7" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.679852065186177" font-weight="bold" fill="#1f2933" text-anchor="middle"  stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">sec</text>
+<g transform="translate(952.0,475.2)" opacity="1"><circle r="27.7" fill="url(#person)" stroke="#5e9a50" stroke-width="2" filter="url(#drop)"/><circle cy="-7.5" r="7.5" fill="#ffffff"/><path d="M-14.4,16.6 Q-14.4,2.2 0,2.2 Q14.4,2.2 14.4,16.6 Z" fill="#ffffff"/></g>
+<text x="952.0" y="526.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18.472770115300015" font-weight="bold" fill="#1f2933" text-anchor="middle"  stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">coordinator</text>
+<text x="952.0" y="546.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15.009125718681263" font-weight="normal" fill="#52606d" text-anchor="middle" font-style="italic" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">covered by the change owner</text>
+<rect x="274.0" y="560.0" width="72.0" height="24" rx="12" fill="#ffffff" stroke="#4f74b8" stroke-width="1.2"/>
+<text x="310.0" y="577.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#4f74b8" text-anchor="middle" >review</text>
+<rect x="448.5" y="560.0" width="144.0" height="24" rx="12" fill="#ffffff" stroke="#7b8794" stroke-width="1.2"/>
+<text x="520.5" y="577.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#7b8794" text-anchor="middle" >stand-in signs</text>
+<rect x="1470" y="300" width="300" height="450" rx="18" fill="#edf3fd" stroke="#7d9fd6" stroke-width="1.6" filter="url(#drop)"/>
+<text x="1620.0" y="342.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1f2933" text-anchor="middle" >Shared medium</text>
+<text x="1620.0" y="374.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#334e68" text-anchor="middle" >repo = source of truth</text>
+<text x="1620.0" y="422.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="middle" >working drafts</text>
+<text x="1620.0" y="450.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#4f74b8" text-anchor="middle" >↓ review</text>
+<text x="1620.0" y="478.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="middle" >accepted artifacts</text>
+<text x="1620.0" y="506.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="middle" >+ interactions</text>
+<text x="1620.0" y="534.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="middle" >+ review records</text>
+<text x="1620.0" y="562.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#52606d" text-anchor="middle" >organized by change</text>
+<text x="1620.0" y="610.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#334e68" text-anchor="middle" >IN GIT</text>
+<text x="1620.0" y="636.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="middle" >develop = current truth</text>
+<text x="1620.0" y="663.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="middle" >change branch = accepted zone</text>
+<text x="1620.0" y="690.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="middle" >working branch per contributor</text>
+<text x="1620.0" y="717.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="middle" >main = releases only</text>
+<line x1="943.8" y1="815" x2="1466" y2="815" stroke="#7b5ea7" stroke-width="2" stroke-dasharray="6 5" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<text x="1460.0" y="805.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#4b347a" text-anchor="end"  stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">run records</text>
+<rect x="1470" y="790" width="300" height="58" rx="12" fill="#f3eefb" stroke="#7b5ea7" stroke-width="1.6" filter="url(#drop)"/>
+<text x="1620.0" y="815.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#4b347a" text-anchor="middle" >Dispatcher: run queue</text>
+<text x="1620.0" y="835.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#52606d" text-anchor="middle" >prioritized FIFO · claim + lease</text>
+<line x1="1520" y1="896" x2="1520" y2="853" stroke="#a48cc9" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="1472" y="898" width="96" height="48" rx="8" fill="#ffffff" stroke="#a48cc9" stroke-width="1.3"/>
+<text x="1520.0" y="917.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#4b347a" text-anchor="middle" >agent provider</text>
+<text x="1520.0" y="934.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#52606d" text-anchor="middle" >dev · qa</text>
+<line x1="1620" y1="896" x2="1620" y2="853" stroke="#a48cc9" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="1572" y="898" width="96" height="48" rx="8" fill="#ffffff" stroke="#a48cc9" stroke-width="1.3"/>
+<text x="1620.0" y="917.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#4b347a" text-anchor="middle" >agent provider</text>
+<text x="1620.0" y="934.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#52606d" text-anchor="middle" >arch · sec</text>
+<line x1="1720" y1="896" x2="1720" y2="853" stroke="#a48cc9" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="1672" y="898" width="96" height="48" rx="8" fill="#ffffff" stroke="#a48cc9" stroke-width="1.3"/>
+<text x="1720.0" y="917.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#4b347a" text-anchor="middle" >agent provider</text>
+<text x="1720.0" y="934.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#52606d" text-anchor="middle" >pm · re · …</text>
+<text x="1620.0" y="968.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#4b347a" text-anchor="middle" >↑ agent providers claim runs (provider map)</text>
+<rect x="40" y="1112" width="1720" height="310" rx="14" fill="#ffffff" stroke="#cbd2d9" stroke-width="1.2"/>
+<text x="70.0" y="1146.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="start" >Upper disc</text>
+<text x="215.0" y="1146.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#334e68" text-anchor="start" >human layer: people talk through the channels of the Exchange Space, e.g. tickets (GitHub Issues, Jira), chat (Slack, Teams), wiki (Confluence).</text>
+<text x="70.0" y="1173.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="start" >Lower disc</text>
+<text x="215.0" y="1173.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#334e68" text-anchor="start" >AI layer: counterparts interact through the Routing Space, which stays internal to the AI layer.</text>
+<text x="70.0" y="1200.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="start" >Amber pillar</text>
+<text x="215.0" y="1200.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#334e68" text-anchor="start" >the exchange gateway: the AI layer&#x27;s one contact with the channels. It reads and writes them on behalf of the AI counterparts.</text>
+<text x="70.0" y="1227.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="start" >Blue dashed</text>
+<text x="215.0" y="1227.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#334e68" text-anchor="start" >review, both ways: a human signs AI drafts; the AI counterpart reviews human drafts. Independent review, a human signs.</text>
+<text x="70.0" y="1254.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="start" >Coordinator</text>
+<text x="215.0" y="1254.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#334e68" text-anchor="start" >a discipline of its own: refines and prioritizes work within each change; it proposes, the change owner covers its human role and decides.</text>
+<text x="70.0" y="1281.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="start" >Dashed pill</text>
+<text x="215.0" y="1281.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#334e68" text-anchor="start" >started on demand: a new change starts with only the dispatcher and the coordinator; other disciplines&#x27; runs start when needed.</text>
+<text x="70.0" y="1308.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="start" >Run queue</text>
+<text x="215.0" y="1308.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#334e68" text-anchor="start" >part of the dispatcher, drawn outside the disc; agent providers claim the runs the provider map allows and start a fresh instance for each.</text>
+<text x="70.0" y="1335.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="start" >Blue cylinder</text>
+<text x="215.0" y="1335.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#334e68" text-anchor="start" >both spaces read and write one shared medium, the source of truth. Channels carry conversation; truth lives in the medium.</text>
+<text x="70.0" y="1362.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="start" >Grey role</text>
+<text x="215.0" y="1362.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#334e68" text-anchor="start" >the human role is absent; a stand-in from the coverage map signs after an isolated AI cross-review.</text>
+<text x="70.0" y="1389.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="start" >• • • •</text>
+<text x="215.0" y="1389.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#334e68" text-anchor="start" >further disciplines join through the catalog (operations, data, compliance, …).</text>
+</svg>
