@@ -100,9 +100,9 @@ each. A discipline with no person and no stand-in cannot accept anything. (D16)
 **Current truth.** The accepted state of all disciplines, in `current/` on the collecting branch. Not the same as
 *source of truth*, which is the whole medium. (D8)
 
-**Default.** The value or rule that holds as long as the customer sets nothing else. Each has a limit; all are listed in
-[DDR-016](../decisions/DDR-016-what-the-customer-decides.md). Not the same as the *baseline*, which nobody can loosen.
-(D97, D101 to D106)
+**Default.** The value or rule that holds as long as the customer sets nothing else. All are listed, with their limits,
+in [DDR-016](../decisions/DDR-016-what-the-customer-decides.md). Not the same as the *baseline*, which nobody can loosen.
+(D12, D26, D44, D49, D89, D97, D101 to D106)
 
 **Delta.** What a change adds, modifies or removes relative to its base, the version of current truth it started from.
 In git: the change branch's diff against the collecting branch. (D25, D65)
@@ -175,7 +175,7 @@ systems through that the request names and the list in `.aidrid/` allows, and ad
 never sees. (D96)
 
 **Project configuration.** The folder `.aidrid/` in the product branches: all project-specific configuration of
-Aidrid, such as the coverage map, team policies, disciplines in use, autonomy and budget defaults, additional
+Aidrid, such as the coverage map, team policies, disciplines in use, minimum autonomy modes, default budget, additional
 escalation points, the channels with their audiences, the AI services and external systems that may be used, and the
 list of security-relevant content. Read from `develop` only, so a change cannot loosen its own rules; holds no
 secrets. (D79)

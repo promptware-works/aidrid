@@ -667,7 +667,7 @@ An agent reviews a draft and writes findings. It never alters the draft and neve
 | --- | --- | --- |
 | a person wrote the draft for a discipline that they hold or stand in for (D15) | agent of the same discipline | the author |
 | any other person wrote it (D15) | agent of the same discipline, then the holder or stand-in | the holder or stand-in |
-| an agent wrote it, and the discipline has no holder (D14) | another instance of the same discipline | the stand-in |
+| an agent wrote it, and the holder is missing or absent (D14, D16) | another instance of the same discipline | the stand-in |
 | a draft with external content touches security (D70) | agent of sec, in addition | in addition the holder of sec, or the stand-in |
 | an agent wrote it, and the holder asked for it (HUC-05) | another instance of the same discipline | the holder |
 | an agent wrote it, and an agent or another person asked for it | none; the holder reviews | the holder |
@@ -830,6 +830,8 @@ says "a person must look at this" (D35, D37).
 | a change of scope | the chain | owner: proposal | it is confirmed or declined |
 | two disciplines contradict each other | the chain | owner: blocking question | it is answered |
 | an answer needs a person's judgment | the chain | holder of the discipline: blocking question | it is answered |
+
+Where a discipline has no holder, its stand-in takes the holder's place, also for sec (D35).
 
 ![Figure 10b: SUC-02, only the affected chain pauses](figures/concept-10b-suc-02-chain.png)
 

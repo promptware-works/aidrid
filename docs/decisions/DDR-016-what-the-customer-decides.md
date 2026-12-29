@@ -60,7 +60,7 @@ and the ones that decide who may do or see what need two signatures.
 | who may pause it | any team member | the owner always can; only the owner, or whoever steps in, resumes | two | D89 |
 | minimum autonomy mode per discipline | none, so `auto` is possible | only stricter | two | D34 |
 | additional escalation points | none | those of the baseline stay | two | D35 |
-| budget of a change | no value yet (concept OP5) | reserved before each run | one | D37 |
+| default budget of a change; its owner sets the actual one | no value yet (concept OP5) | reserved before each run | one | D37 |
 | chain, rounds, early notice | ten, three, 80 percent | chain and rounds always have a limit | one | D37, D102 |
 | waiting times | one, two, three working days | silence is never an answer | one | D88, D101 |
 | proposals for new changes per run | three | always a limit | one | D90, D103 |

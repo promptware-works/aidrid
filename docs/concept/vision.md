@@ -145,7 +145,7 @@ a human approves the plan first depends on the change's autonomy mode (D34).
   for Aidrid; the customer may restrict who (D12). An AI agent can propose one, for example when the sec agent finds a
   vulnerability, and a human confirms it. A proposal is an interaction record.
 - **A run on a request does only what the request asks.** What it notices beside it, it reports as an escalation, a
-  request, a proposal or a line in its result. It may propose only a few new changes (starting value three). It writes
+  request, a proposal or a line in its result. It may propose only a few new changes (default three, D103). It writes
   on the branch of its attempt and its records, and nothing else.
 - **Every run on a request ends with one of four outcomes:** *done*, *waits* (for a person, a discipline or an external
   system), *unfinished* (its own budget is used up) or *declined*. The outcome is a field, because the dispatcher reads
@@ -414,7 +414,7 @@ How other decisions map onto these kinds:
   catches it before anything becomes truth.
 - **Bounds stop runaway chains.** Each change has a budget that the owner sets and can raise. The dispatcher sets the
   budget of a run aside before the run starts, so the change cannot be overspent. A chain of agent-triggered runs is
-  capped in length, and the rounds between two disciplines are limited (starting values ten and three). Going back from
+  capped in length, and the rounds between two disciplines are limited (defaults ten and three, D102). Going back from
   a question to its asker is no cycle. Hitting a bound pauses the chain and sends a notice to the owner; a used-up
   budget pauses all new runs of the change. Nothing stops silently.
 
