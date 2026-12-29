@@ -14,6 +14,7 @@ What a customer may set, with the defaults and limits, is in
 | look up | [glossary.md](glossary.md) | what a term means | accepted with 2.1 |
 | look up | [design-principles.md](design-principles.md) | why it is designed this way | accepted on 2026-12-29 |
 | look up | [research/](research/sota-2026-12-28.md) | what others do: survey of related work | dated 2026-12-28 |
+| look up | [comparison with AI-DLC](research/ai-dlc-comparison-2026-12-30.md) | where Aidrid and its closest neighbour are stronger | dated 2026-12-30 |
 
 If documents differ, an accepted decision record wins, then the concept. The [figures](figures/README.md) have their
 own notes on notation and editing.
