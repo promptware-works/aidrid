@@ -1,0 +1,59 @@
+---
+title: Two layers on one shared medium
+status: Proposed
+created: 2026-12-29
+accepted:
+supersedes:
+superseded_by:
+---
+
+# Two layers on one shared medium
+
+Covers D1 to D6 and D8 of [concept 2.1](../concept/vision.md).
+
+## Problem
+
+AI agents can work in every discipline of software development, not only in coding. People do too, but few teams have
+a person for each discipline. It has to be settled how the two sides are arranged, where they meet, and where the
+truth is when people talk in many tools and agents write in parallel.
+
+## Decision
+
+There is a human layer and an AI layer, each with its own space for communication. Both work on one shared medium, the
+repository. The AI layer covers every discipline; a human role may be missing. A human role and its AI counterpart are
+linked by review. The medium is organized by change.
+
+| # | Decision |
+| --- | --- |
+| D1 | Two layers (human and AI), each with its own communication space |
+| D2 | Exchange Space and Routing Space share one medium |
+| D3 | The AI layer covers every discipline; human roles are optional |
+| D4 | Human role ↔ AI counterpart is a review relationship |
+| D5 | The shared medium lives in the repo; artifacts in external tools are linked with a snapshot or hash |
+| D6 | The medium holds accepted artifacts, work in progress, interactions and review records |
+| D8 | The medium is organized by change; each artifact records its owning discipline; closed changes consolidate into current truth — in git: D61 |
+
+## Options turned down
+
+- **Truth in the tools where people work,** such as a ticket system or a design tool. A review could then not say what
+  exactly it saw. Those tools are linked, with a snapshot or a hash (D5).
+- **Truth in one folder per scope,** as in SpecOrigin v1. It is replaced by current truth for each discipline, which
+  changes only through a change (D8).
+
+The sources record no other options for the two layers themselves (D1 to D4). The survey of related work found no
+system that gives each discipline both a human and an AI side, so this is Aidrid's own position and not a proven
+pattern.
+
+## Cost
+
+- Every discipline needs an AI counterpart, also where nobody in the team can judge its work well. ADR 0003 says who
+  signs then.
+- People who never used git now depend on a repository. They need surfaces that hide it (ADR 0010).
+- Items from other tools have to be captured before they can be accepted (ADR 0004).
+
+## Related
+
+- [Concept](../concept/vision.md), sections 2.1 to 2.4
+- [Design principles](../concept/design-principles.md) 5 and 13
+- [Survey of related work](../concept/research/sota-2026-12-28.md)
+- [ADR 0012](0012-branches-records-and-repositories-in-git.md): the medium in git

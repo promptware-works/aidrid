@@ -827,7 +827,9 @@ something, so it has an audience, and its answer is external content.
 
 ## 3. Decisions
 
-The decisions of concept 2.1. They become decision records (ADRs) in this repository (OP7).
+The decisions of concept 2.1. They are also written as [decision records](../adr/README.md), grouped by topic, with the
+reasons, the options turned down and the cost. The records are proposed; until the maintainer accepts them, this table
+counts (OP7).
 
 | # | Decision |
 | --- | --- |
@@ -960,6 +962,6 @@ internal records.
 | # | Point | Status |
 | --- | --- | --- |
 | OP5 | Concrete values: budgets, severity thresholds, drift-check schedule. Starting values exist for the chain cap, rounds, attempts and waiting times; they are not based on evidence, and use will calibrate them | deferred to implementation |
-| OP7 | Decision records | next: the decisions become ADRs in this repository's `docs/adr/`, using the repo-defaults template, numbered from 0001, with status `Proposed` until the maintainer accepts (DEF-003.R6) |
+| OP7 | Decision records | drafted on 2026-12-29 as [records 0001 to 0015](../adr/README.md), with status `Proposed` until the maintainer accepts (DEF-003.R6); after that they replace the table in section 3 |
 | OP11 | Enforcing narrowed capabilities. D56 and D96 need real enforcement per runtime (tool grants, sandboxing, egress control, outbound proxy) and, with D64, branch protection per git host. Instructions to an agent are not enough, because injection can defeat them. | open: implementation design |
 | OP12 | Saving intermediate states of long runs, so that a lost run does not start from the beginning (D81) | open: implementation design |
