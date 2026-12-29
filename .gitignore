@@ -2,3 +2,12 @@
 outputs/
 __pycache__/
 .DS_Store
+
+# archive directories
+docs/concept/figures/archive/
+docs/implementation/figures/archive/
+docs/concept/archive/
+docs/implementation/archive/
+
+# tmp directories
+tmp/
