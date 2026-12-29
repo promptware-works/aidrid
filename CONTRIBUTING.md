@@ -16,8 +16,9 @@ These instructions apply to people and AI agents alike.
 
 ## Decisions
 
-Choices that others will have to follow are recorded in [docs/adr](docs/adr/). To propose one, copy
-[the template](docs/adr/TEMPLATE.md) and leave its status as `Proposed`.
+Choices that others will have to follow are recorded in [docs/decisions](docs/decisions/README.md), which also
+says whether a choice is a design decision (DDR) or an architecture decision (ADR). To propose one, copy
+[the template](docs/decisions/TEMPLATE.md) and leave its status as `Proposed`.
 
 ## Maintainers
 

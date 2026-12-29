@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# Versions, inputs and stale
+# DDR-0004: Versions, inputs and stale
 
 Covers D17, D20 to D24 and D48 of [concept 2.1](../concept/vision.md).
 
@@ -62,4 +62,4 @@ is checked again and signed. Items from other tools are accepted as snapshots.
 
 - [Concept](../concept/vision.md), sections 2.7 and 2.8
 - [How it works](../concept/how-it-works.md): SUC-03
-- [ADR 0005](0005-closing-and-concurrent-changes.md): stale artifacts keep a change from closing
+- [DDR-0005](DDR-0005-closing-and-concurrent-changes.md): stale artifacts keep a change from closing

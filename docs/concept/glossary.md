@@ -25,6 +25,10 @@ allows it, and starts a fresh discipline-agent instance for each. (D79)
 **AI layer.** The agents, skills, plugins and clusters of all disciplines, and the Routing Space they work through. It
 covers every discipline. (D1, D3)
 
+**Architecture decision record (ADR).** A record of a lasting choice about how Aidrid is built: technology, components,
+formats, protocols. It follows the *design decision records*. Not the same as the architecture decisions that the
+discipline arch writes in a project that uses Aidrid.
+
 **Attempt.** One try at a run, by one provider under one lease. Each attempt writes its own branch,
 `run/CH-042/R-17/a2`; only the attempt that writes the completion record counts, and its branch is then promoted to the
 counterpart's working branch. (D81)
@@ -95,6 +99,10 @@ each. A discipline with no person and no stand-in cannot accept anything. (D16)
 In git: the change branch's diff against the collecting branch. (D25, D65)
 
 **Deputy.** The person who takes over a change when its owner is absent, named when the change opens. (D89)
+
+**Design decision record (DDR).** A record of a lasting choice about how Aidrid works. It is part of the concept and
+holds however Aidrid is built. Contrast with *architecture decision record*. "Design" means the design of Aidrid here,
+not the discipline uxui.
 
 **Direct session.** A person's own assistant in the terminal or IDE, loaded with the skills of a discipline. It has the
 rights of the person and is not the AI counterpart; what it helps to write is the person's draft. (D50, D87)

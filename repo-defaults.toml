@@ -4,7 +4,7 @@ source  = "https://github.com/promptware-works/repo-defaults"
 version = "v0.6.0"          # a release published there, never a branch
 kind    = "hybrid"          # code and agents, equally (DEF-002)
 traits  = []
-adr_dir = "docs/adr"        # where this repository keeps its own decisions
+adr_dir = "docs/decisions"  # where this repository keeps its own decisions, DDRs and ADRs
 
 # The addresses that may appear in commits (DEF-016.R6): GitHub's private addresses, its own address for merges,
 # and the address that the AI tool used here gives in Co-authored-by.

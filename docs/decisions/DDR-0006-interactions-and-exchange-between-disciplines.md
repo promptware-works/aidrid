@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# Interactions and exchange between disciplines
+# DDR-0006: Interactions and exchange between disciplines
 
 Covers D29 to D31, D36, D80 and D88 of [concept 2.1](../concept/vision.md).
 
@@ -63,5 +63,5 @@ questions do not block: the run goes on with a stated assumption.
 
 - [Concept](../concept/vision.md), section 2.10
 - [How it works](../concept/how-it-works.md): AUC-02, AUC-03 and HUC-04
-- [ADR 0007](0007-dispatcher-providers-and-configuration.md): what happens to a request once it is recorded
-- [ADR 0010](0010-channels-surfaces-conversations-and-commands.md): conversations between a person and an agent
+- [DDR-0007](DDR-0007-dispatcher-providers-and-configuration.md): what happens to a request once it is recorded
+- [DDR-0010](DDR-0010-channels-surfaces-conversations-and-commands.md): conversations between a person and an agent

@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# Branches, records and repositories in git
+# DDR-0012: Branches, records and repositories in git
 
 Covers D61, D64, D66, D83 and D84 of [concept 2.1](../concept/vision.md).
 
@@ -64,5 +64,5 @@ such branches yet, so it needs none now.
 
 - [Concept](../concept/vision.md), sections 2.4, 2.16 and 2.19
 - [How it works](../concept/how-it-works.md): section 2 and HUC-07
-- [ADR 0005](0005-closing-and-concurrent-changes.md): when a change may close
-- [ADR 0013](0013-audiences-who-may-see-what.md): what may not be in a public repository
+- [DDR-0005](DDR-0005-closing-and-concurrent-changes.md): when a change may close
+- [DDR-0013](DDR-0013-audiences-who-may-see-what.md): what may not be in a public repository

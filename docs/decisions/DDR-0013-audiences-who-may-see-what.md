@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# Audiences: who may see what
+# DDR-0013: Audiences: who may see what
 
 Covers D92 to D95 of [concept 2.1](../concept/vision.md).
 
@@ -59,4 +59,4 @@ audience.
 
 - [Concept](../concept/vision.md), section 2.20
 - [How it works](../concept/how-it-works.md), section 6
-- [ADR 0011](0011-trust-boundary-and-residual-risk.md): the trust level, the other half of the question
+- [DDR-0011](DDR-0011-trust-boundary-and-residual-risk.md): the trust level, the other half of the question

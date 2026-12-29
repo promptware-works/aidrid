@@ -2,7 +2,8 @@
 
 What Aidrid is and how people and AI agents work together in it. How it can be built is described in
 [implementation](../implementation/README.md). The decisions are listed in section 3 of the concept. The
-[decision records](../adr/README.md) add the reasons; they are proposed and replace that list once they are accepted.
+[design decision records](../decisions/README.md) add the reasons; they are proposed and replace that list once they
+are accepted.
 
 | Read | Document | Answers | Status |
 | --- | --- | --- | --- |

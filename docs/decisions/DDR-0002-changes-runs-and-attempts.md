@@ -7,7 +7,7 @@ supersedes:
 superseded_by:
 ---
 
-# Changes, runs and attempts
+# DDR-0002: Changes, runs and attempts
 
 Covers D9 to D12, D32, D62, D81, D82 and D90 of [concept 2.1](../concept/vision.md).
 
@@ -62,4 +62,4 @@ done either everything or nothing.
 
 - [Concept](../concept/vision.md), sections 2.5 and 2.10
 - [How it works](../concept/how-it-works.md): AUC-01, AUC-05 and SUC-01
-- [ADR 0008](0008-autonomy-escalation-bounds-and-intervention.md): how the owner steers and stops a change
+- [DDR-0008](DDR-0008-autonomy-escalation-bounds-and-intervention.md): how the owner steers and stops a change
