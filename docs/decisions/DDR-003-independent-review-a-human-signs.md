@@ -9,7 +9,7 @@ superseded_by:
 
 # DDR-003: Independent review, a human signs
 
-Covers D4, D7, D13 to D16, D18, D19, D38, D46, D51 and D91 of [concept 2.1](../concept/vision.md).
+Covers D4, D7, D13 to D16, D18, D19, D38, D46, D51, D91 and D108 of [concept 2.1](../concept/vision.md).
 
 ## Problem
 
@@ -53,6 +53,7 @@ of its holder or stand-in. This is part of the baseline too (D70, DDR-011).
 | D46 | Sign where you can see: signing, closing and governance changes only on surfaces that show the exact version; the signature binds to that hash |
 | D51 | A person may hold several roles; surfaces take roles from the coverage map; every signature records its role (holder, stand-in, owner, deputy, closer, settings approver) |
 | D91 | A person may sign a draft they asked for, after an isolated agent review; a team policy may switch this review off or demand a second person |
+| D108 | A signature, also one that closes a change or approves settings, counts only with a confirmation by the person that no agent can give, not even with the rights and credentials of a direct session, for example with a hardware key or a separate sign-in in the web view; part of the baseline |
 
 ## Options turned down
 
@@ -75,6 +76,8 @@ of its holder or stand-in. This is part of the baseline too (D70, DDR-011).
 - **One role for everyone who signs in place of the owner,** such as "for the owner". It would hide what D51 is meant to
   show: a deputy acts because someone is absent, a closer because the settings say so, and a settings approver does not
   act for the owner at all.
+- **The assistant signs once the person has agreed in the session.** The session has the rights of the person, so
+  injected text could make it sign without asking. An instruction to the agent does not prevent that (D108).
 - **Every author signs their own draft,** as D15 said until 2026-12-29. Someone could then accept work in a discipline
   that they do not hold, past its holder.
 
@@ -88,6 +91,7 @@ of its holder or stand-in. This is part of the baseline too (D70, DDR-011).
 - No second person has to see a draft that a holder or stand-in wrote for their own discipline: an AI reviews it and
   the author signs. So the baseline is not SLSA's two-party review; a team that needs that has to say so in its
   policy.
+- Each signature needs one more step outside the session (D108). How this is enforced is open (concept OP11).
 - A signature does not prove that someone read carefully. DDR-011 describes the risk that remains.
 
 ## Related
@@ -107,3 +111,5 @@ of its holder or stand-in. This is part of the baseline too (D70, DDR-011).
 - **2026-12-30, D51:** three roles added. *Deputy*: closes for an absent owner (D89). *Closer*: closes because the
   settings name this role (D26). *Settings approver*: signs a change to `.aidrid/`, which belongs to no discipline
   (D39). Until then a signature knew only holder, stand-in and owner. Decided by the maintainer.
+- **2026-12-30, D108:** new. A direct session can sign with the rights of the person, so injected text could forge a
+  signature. Decided by the maintainer with the new assessment of the residual risk (DDR-011).

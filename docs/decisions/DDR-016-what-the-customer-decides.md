@@ -27,7 +27,7 @@ and the ones that decide who may do or see what need two signatures.
 | --- | --- |
 | D39 | The project configuration in `.aidrid/` changes only through a change. Its governance parts (coverage map, review rules, minimum autonomy modes, escalation points, lists of channels, AI services, external systems and security-relevant content) need two human signatures, one in a solo team: one from a person who may merge into the collecting branch, the other from any other person in the coverage map. The other settings need one. Loosening notifies every human; the first version is approved by whoever may merge into the collecting branch |
 | D98 | A project is connected by a change request that adds `.aidrid/`, approved by whoever may merge into the collecting branch; existing content is scanned and marked `inherited`: valid as an input, trust level internal, never reviewed; what the scan blocks is quarantined |
-| D100 | The baseline of the business processes: review and signing (D7, D13 to D15, D18, D46), the two signatures for governance settings (D39), the baseline escalation points (D35), the rules on security (D70, D93), one owner per change (D32), the close gate (D26), and that silence is never an answer (D88). The customer may tighten these rules, never loosen them |
+| D100 | The baseline of the business processes: review and signing (D7, D13 to D15, D18, D46, D108), the two signatures for governance settings (D39), the baseline escalation points (D35), the rules on security (D70, D93), one owner per change (D32), the close gate (D26), and that silence is never an answer (D88). The customer may tighten these rules, never loosen them |
 | D101 | Default waiting times for a blocking question: a reminder after one working day, the stand-in after two, the change owner after three |
 | D102 | Default limits: ten agent requests in a chain, three rounds between two disciplines, a notice to the owner at 80 percent of the budget |
 | D103 | Default: a run proposes at most three new changes |
@@ -121,3 +121,8 @@ not the customer's; they are in the control repository.
 - [DDR-009](DDR-009-disciplines-coordinator-and-business-processes.md): what a business process is (D97)
 - [DDR-013](DDR-013-audiences-who-may-see-what.md): a public project can be connected only with a restricted
   repository
+
+## Amendments
+
+- **2026-12-30, D100:** the baseline also holds D108, the confirmation of a signature that no agent can give (DDR-003).
+  Decided by the maintainer.

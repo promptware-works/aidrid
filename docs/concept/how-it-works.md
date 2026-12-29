@@ -290,7 +290,7 @@ a channel must be translated into the medium.
 - Which tools and models may be used for it, because content leaves through them: section 6.
 - The session records the external content that it opens, such as a customer's ticket. The draft is then tainted like
   any other (D54, D70). The session itself keeps the rights of the person; this is part of the residual risk (concept
-  section 2.18).
+  section 2.18). It cannot sign: that needs a confirmation that no agent can give (D108).
 
 **How a direct session starts, and how it relates to a change.**
 
@@ -467,7 +467,8 @@ Figure 7: HUC-05, review and sign a draft.
    signs, or the person who signs also asked for the draft (see below), an isolated review by an agent runs first
    (D38).
 2. The person sees the delta, its inputs and the findings, for one exact version (D10, D25).
-3. They sign, ask for changes, which becomes a request to the discipline, or edit the draft themselves.
+3. They sign, ask for changes, which becomes a request to the discipline, or edit the draft themselves. A signature
+   needs a confirmation by the person that no agent can give, for example with a hardware key (D108).
 4. Signing writes the signature record and merges into the change branch with a `Reviewed-by:` trailer. If the merge
    would bring in anything that the signature does not name, such as another draft on the same branch, it is refused
    (D63).

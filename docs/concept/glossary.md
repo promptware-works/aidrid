@@ -242,7 +242,8 @@ running, but keeps the mark of its external origin. (D55, D71)
 new external system, sec signs as holder or stand-in. (D39, D51, D96)
 
 **Signature.** A record that a named person, in a named role (holder, stand-in, owner, *deputy*, *closer* or *settings
-approver*), accepted an exact version. Authoritative in the repository, whatever the git host shows. (D46, D51, D63)
+approver*), accepted an exact version. Authoritative in the repository, whatever the git host shows.
+It counts only with a confirmation by the person that no agent can give. (D46, D51, D63, D108)
 
 **Snapshot.** A copy of an item from an external tool, captured into the repository at review, with link, tool version
 and hash. What is accepted is the snapshot. (D21, D22)
