@@ -1,10 +1,10 @@
 # aidrid
 
-**AI Driven Development: people and AI agents building software together, each discipline with a human role and
+**AI-Driven Development: people and AI agents building software together, each discipline with a human role and
 an AI counterpart.**
 
-> **Status: not started.** The concept is being prepared and will be added here as decision records once it is
-> accepted. There is no code and no release yet.
+> **Status: concept.** The [concept](docs/concept/README.md) is accepted in version 2.1; its decisions are now being
+> written as decision records. There is no code and no release yet.
 
 ## Parts of this repository
 
